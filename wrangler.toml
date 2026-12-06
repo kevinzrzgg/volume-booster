@@ -40,6 +40,11 @@ binding = "CF_VERSION_METADATA"
 
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-a4a5b4b5-2f2-volume-booster.shipsite-preview.dev"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "volume-booster-preview"
+database_id = "711667ee-0a3f-4c0a-a2b7-5e4e4dbd9d9c"
 SHIPSITE_ENVIRONMENT = "preview"
 
 [env.production]
@@ -60,4 +65,9 @@ binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-a4a5b4b5-2f2-volume-booster.shipsite-preview.dev"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "volume-booster-production"
+database_id = "9e1e427e-a2d2-4d86-a334-e9942c1676e7"
 SHIPSITE_ENVIRONMENT = "production"

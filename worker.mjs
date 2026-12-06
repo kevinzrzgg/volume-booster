@@ -110,13 +110,76 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// Rate limit, per IP, in the isolate's memory: 5 messages per 10 minutes.
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
+const RATE_LIMIT_MAX = 5;
+const rateBuckets = new Map();
+
+function ipHash(request) {
+  const ip = request.headers.get("cf-connecting-ip") ?? "";
+  // Salted so the stored value is not the IP itself; the salt is deployment-local.
+  let h = 0x811c9dc5;
+  const text = `vb-contact-salt:${ip}`;
+  for (let i = 0; i < text.length; i++) {
+    h ^= text.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h.toString(16);
+}
+
+function rateLimited(request) {
+  const now = Date.now();
+  const key = ipHash(request);
+  const hits = (rateBuckets.get(key) ?? []).filter((t) => now - t < RATE_LIMIT_WINDOW_MS);
+  hits.push(now);
+  rateBuckets.set(key, hits);
+  return hits.length > RATE_LIMIT_MAX;
+}
+
+async function handleContact(request, env) {
+  if (request.method !== "POST") {
+    return json({ error: "method_not_allowed" }, 405);
+  }
+  if (!env.DB) {
+    return json({ error: "storage_unavailable" }, 503);
+  }
+  if (rateLimited(request)) {
+    return json({ error: "too_many_requests" }, 429);
+  }
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ error: "invalid_json" }, 400);
+  }
+  const name = String(body.name ?? "").trim();
+  const email = String(body.email ?? "").trim();
+  const message = String(body.message ?? "").trim();
+  if (!name || name.length > 120) return json({ error: "invalid_name" }, 400);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 200) return json({ error: "invalid_email" }, 400);
+  if (!message || message.length > 4000) return json({ error: "invalid_message" }, 400);
+  await env.DB.prepare(
+    "INSERT INTO contact_messages (name, email, message) VALUES (?, ?, ?)"
+  ).bind(name, email, message).run();
+  return json({ ok: true }, 201);
+}
+
+function json(data, status) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { "content-type": "application/json; charset=utf-8" },
+  });
+}
+
 export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    const requestUrl = new URL(request.url);
+    if (requestUrl.pathname === "/api/_site/contact") return handleContact(request, env);
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
-    const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
+    const cacheControl = cacheControlFor(requestUrl.pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
     // The assets layer answers a miss (404) with no Content-Type header at
     // all. Paired with the nosniff header this worker always sets, firefox

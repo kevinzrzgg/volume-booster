@@ -10,45 +10,64 @@
 // `uiStringsFor(language)` to its "use client" tool as a prop; the tool
 // renders `t.someKey`. This module imports nothing, so a client component
 // that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  // chrome
+  skipToContent: "Skip to content",
+  navAbout: "About",
+  navContact: "Contact",
+
+  // tool
+  dropTitle: "Choose an audio or video file",
+  dropHint: "MP3, WAV, M4A, FLAC, MP4 or WebM",
+  dropButton: "Choose file",
+  dropChange: "Choose a different file",
+  notReady: "Choose a file first",
+  working: "Reading your file…",
+  encodingMp3: "Encoding MP3…",
+  encodingWav: "Encoding WAV…",
+  downloadMp3: "Download MP3",
+  downloadWav: "Download WAV",
+  playOriginal: "Play original",
+  playBoosted: "Play boosted",
+  pause: "Pause",
+  gainLabel: "Gain",
+  limiterOn: "limiter on",
+  presetsLabel: "Gain presets",
+  meterLabel: "Level — green is clean, amber is near the limit",
+  meterSafe: "Level meter at a safe level",
+  meterHot: "Level meter running into the amber range",
+  safeCap: "Safe limit for this file",
+  origPeak: "Original peak",
+  boostedPeak: "Boosted peak",
+  loudness: "Loudness",
+  appliedGain: "Applied gain",
+  hotWarning: "Above 300% the limiter works hard — listen for dullness before you save.",
+  videoNote: "Video sound extracted — the download keeps the audio as MP3 or WAV.",
+  errDecode: "This file could not be decoded in your browser. Try MP3, WAV, M4A, MP4 or WebM.",
+  errTooLarge: "This file is over 200 MB. Trim it or pick a smaller one.",
+  waveLabel: "Waveform of your file",
+  footLine: "Processed on your device — nothing is uploaded.",
+
+  // contact form
+  formEmail: "Your email",
+  formMessage: "Message",
+  formSend: "Send message",
+  formSending: "Sending…",
+  formSent: "Message stored — thank you. We read every message and reply where a reply is useful.",
+  formError: "The message could not be stored. Write to hello@volumebooster.app instead.",
+  formHint: "Tell us what you tried to boost and what went wrong, if something did.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
 export type UiStrings = Record<UiStringKey, string>;
 
 /** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
-};
+ * for that market, not translated word for word. A key left out shows the
+ * primary text. */
+const secondary: Record<string, Partial<UiStrings>> = {};
 
-/** The strings of one language, the primary text filling any key it lacks. */
 export function uiStringsFor(language: string): UiStrings {
-  const code = (language || "").trim().toLowerCase();
-  const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
-  return { ...primary, ...own } as UiStrings;
-}
-
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
-export function formatMessage(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
-}
-
-/** A number as this language writes it (1,234.5 or 1.234,5). */
-export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
-  return new Intl.NumberFormat(language || "en", options).format(value);
-}
-
-/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
-export function formatPrice(amount: number, currency: string, language: string): string {
-  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
+  return { ...primary, ...(secondary[language] ?? {}) };
 }

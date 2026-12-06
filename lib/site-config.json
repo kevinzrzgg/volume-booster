@@ -694,6 +694,7 @@
 },
   "fontLinks": ["https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;700&display=swap"],
   "ogImage": "/images/console-faders.png",
+  "contactEmail": "hello@volumebooster.app",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
   {
