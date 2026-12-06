@@ -62,6 +62,7 @@
   --text: #f1efe8;
   --text-quiet: #b9bfb4;
   --accent: #ffb52e;
+  --accent-strong: #ffd166;
   --accent-deep: #e69f1d;
   --safe: #4cd97b;
   --edge: #6f7d72;
@@ -882,6 +883,30 @@ main a.btn-primary {
 }
 
 .dl-note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-soft);
+  grid-column: 1 / -1;
+}
+
+.linklike {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 4px 0;
+  min-height: 24px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.linklike:hover {
+  color: var(--accent-strong);
+}
+
+.sample-credit {
   margin: 0;
   font-size: 13px;
   color: var(--ink-soft);

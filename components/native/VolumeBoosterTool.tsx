@@ -136,6 +136,23 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
     [gain, driveMeter, stopPlayback],
   );
 
+  const loadSample = useCallback(async () => {
+    try {
+      setError("");
+      const res = await fetch("/examples/scott-joplin-maple-leaf-rag.mp3");
+      if (!res.ok) throw new Error(String(res.status));
+      const blob = await res.blob();
+      const file = new File([blob], "scott-joplin-maple-leaf-rag.mp3", { type: "audio/mpeg" });
+      const dt = new DataTransfer();
+      dt.items.add(file);
+      if (fileInputRef.current) fileInputRef.current.files = dt.files;
+      await decodeRef.current?.(file);
+    } catch {
+      setError(t.errDecode);
+      setPhase("error");
+    }
+  }, [t]);
+
   const decode = useCallback(
     async (file: File) => {
       const sig = `${file.name}:${file.size}:${file.lastModified}`;
@@ -268,37 +285,63 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
 
   const hotWarning = analysis !== null && gain > AMBER_GAIN_PCT;
 
-  const download = async (format: "mp3" | "wav") => {
+  // Each format encodes as its own job, in parallel: pressing WAV then MP3
+  // while a render runs gives each press its own download as soon as that
+  // format is ready, so a slow MP3 never delays (or gets blamed on) the WAV.
+  const jobsRef = useRef<{ wav?: Promise<void>; mp3?: Promise<void> }>({});
+  const renderedRef = useRef<{ gain: number; rendered: AudioBuffer } | null>(null);
+  const decodeRef = useRef<((file: File) => Promise<void>) | null>(null);
+
+  const download = (format: "mp3" | "wav") => {
     const buffer = bufferRef.current;
-    if (!buffer || phase === "rendering" || phase === "encoding") return;
-    setPhase("encoding");
+    if (!buffer) return;
+    if (jobsRef.current[format]) return; // this format is already being prepared
+    const startJobs = Object.keys(jobsRef.current).length;
+    if (startJobs === 0) setPhase("encoding");
     setBusyLabel(format === "mp3" ? t.encodingMp3 : t.encodingWav);
-    try {
-      const rendered = await renderBoosted(buffer, gain);
-      let blob: Blob;
-      if (format === "wav") {
-        blob = new Blob([encodeWav(rendered).buffer as ArrayBuffer], { type: "audio/wav" });
-      } else {
-        const mp3 = await encodeMp3(rendered, 192, (r) => setBusyLabel(`${t.encodingMp3} ${Math.round(r * 100)}%`));
-        blob = new Blob([mp3.buffer as ArrayBuffer], { type: "audio/mpeg" });
+    const job = (async () => {
+      try {
+        let rendered: AudioBuffer;
+        const cached = renderedRef.current;
+        if (cached && cached.gain === gain) {
+          rendered = cached.rendered;
+        } else {
+          rendered = await renderBoosted(buffer, gain);
+          renderedRef.current = { gain, rendered };
+        }
+        let blob: Blob;
+        if (format === "wav") {
+          blob = new Blob([encodeWav(rendered).buffer as ArrayBuffer], { type: "audio/wav" });
+        } else {
+          const mp3 = await encodeMp3(rendered, 192, (r) => setBusyLabel(`${t.encodingMp3} ${Math.round(r * 100)}%`));
+          blob = new Blob([mp3.buffer as ArrayBuffer], { type: "audio/mpeg" });
+        }
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        const base = fileName.replace(/\.[^.]+$/, "") || "boosted";
+        a.href = url;
+        a.download = `${base}-boosted-${gain}.${format}`;
+        a.click();
+        setResultUrl((old) => {
+          if (old) URL.revokeObjectURL(old);
+          return url;
+        });
+        setBoostedPeakDb(20 * Math.log10(Math.max(bufferPeak(rendered), 1e-6)));
+      } catch {
+        setError(t.errDecode);
+        setPhase("error");
+      } finally {
+        delete jobsRef.current[format];
+        if (!jobsRef.current.wav && !jobsRef.current.mp3 && phaseRef.current === "encoding") setPhase("done");
       }
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      const base = fileName.replace(/\.[^.]+$/, "") || "boosted";
-      a.href = url;
-      a.download = `${base}-boosted-${gain}.${format}`;
-      a.click();
-      setResultUrl((old) => {
-        if (old) URL.revokeObjectURL(old);
-        return url;
-      });
-      setBoostedPeakDb(20 * Math.log10(Math.max(bufferPeak(rendered), 1e-6)));
-      setPhase("done");
-    } catch {
-      setError(t.errDecode);
-      setPhase("error");
-    }
+    })();
+    jobsRef.current[format] = job;
   };
+
+  decodeRef.current = decode;
+  // Tracks the phase for the job bookkeeping above without re-creating `download`.
+  const phaseRef = useRef(phase);
+  phaseRef.current = phase;
 
   const meterClass = hotWarning || (analysis !== null && gain > AMBER_GAIN_PCT) ? "m-hot" : "m-idle";
 
@@ -351,7 +394,15 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
             <label htmlFor="source" className="btn btn-ghost">
               {decoded ? t.dropChange : t.dropButton}
             </label>
+            {!decoded && (
+              <button type="button" className="linklike" data-shipsite-example="" onClick={() => void loadSample()}>
+                {t.trySample}
+              </button>
+            )}
           </div>
+          <p className="sample-credit" data-shipsite-example-credit="">
+            {t.sampleCredit}
+          </p>
           {analysis && (
             <dl className="readouts">
               <div className="readout">
@@ -443,25 +494,24 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
             <button
               type="button"
               className="btn btn-primary"
-              data-tool-primary="download-mp3"
+              data-tool-primary="download-wav"
               data-jtbd-action=""
               data-busy={phase === "rendering" || phase === "encoding" || undefined}
               aria-busy={phase === "rendering" || phase === "encoding" || undefined}
               aria-disabled={!fileName || phase === "rendering" || phase === "encoding" || undefined}
               onClick={() => {
-                if (phase === "rendering" || phase === "encoding") return;
-                if (decoded) void download("mp3");
+                if (decoded) void download("wav");
                 else if (fileName) {
                   const f = fileInputRef.current?.files?.[0];
                   if (f) void decode(f);
                 } else fileInputRef.current?.click();
               }}
             >
-              {phase === "rendering" || phase === "encoding" ? busyLabel : fileName ? t.downloadMp3 : t.notReady}
+              {phase === "rendering" || phase === "encoding" ? busyLabel : decoded ? t.downloadWav : fileName ? t.prepare : t.notReady}
             </button>
             {decoded && (
-              <button type="button" className="btn btn-ghost" onClick={() => phase !== "rendering" && phase !== "encoding" && void download("wav")}>
-                {phase === "encoding" && busyLabel.includes("WAV") ? busyLabel : t.downloadWav}
+              <button type="button" className="btn btn-ghost" onClick={() => void download("mp3")}>
+                {t.downloadMp3}
               </button>
             )}
             <button
