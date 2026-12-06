@@ -140,6 +140,7 @@ try {
     }
     // Contact form: fill and check the status line answers.
     await page.goto(URL_BASE + "/contact/", { waitUntil: "load" });
+    await page.fill('input[name="name"]', "Verify Live");
     await page.fill('input[name="email"]', "verify-live@example.com");
     await page.fill('textarea[name="message"]', "verify-live functional test message");
     await Promise.all([

@@ -164,6 +164,39 @@ async function handleContact(request, env) {
   return json({ ok: true }, 201);
 }
 
+// POST /api/_site/events — the site's own anonymous event log. Browser-sent
+// rows get an "evt_" id; the payment-authoritative names the contract
+// reserves are refused with a 400 and stored nothing: a page cannot vouch
+// for a payment, so those four names never enter the log from a browser.
+const RESERVED_EVENT_NAMES = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
+
+async function handleEvents(request, env) {
+  if (!env.DB) return json({ error: "no_database" }, 503);
+  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ error: "invalid_json" }, 400);
+  }
+  const name = String(body.name ?? "").trim();
+  if (!name || name.length > 60 || RESERVED_EVENT_NAMES.has(name)) return json({ error: "invalid_name" }, 400);
+  let props = null;
+  if (body.props != null) {
+    try {
+      props = JSON.stringify(body.props).slice(0, 2000);
+    } catch {
+      return json({ error: "invalid_props" }, 400);
+    }
+  }
+  const path = typeof body.path === "string" ? body.path.slice(0, 200) : null;
+  const id = "evt_" + Array.from({ length: 16 }, () => "0123456789abcdef"[Math.floor(Math.random() * 16)]).join("");
+  await env.DB.prepare("INSERT INTO shipsite_events (id, name, props, path) VALUES (?, ?, ?, ?)")
+    .bind(id, name, props, path)
+    .run();
+  return json({ ok: true }, 201);
+}
+
 function json(data, status) {
   return new Response(JSON.stringify(data), {
     status,
@@ -177,6 +210,7 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const requestUrl = new URL(request.url);
     if (requestUrl.pathname === "/api/_site/contact") return handleContact(request, env);
+    if (requestUrl.pathname === "/api/_site/events") return handleEvents(request, env);
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(requestUrl.pathname, response.status);

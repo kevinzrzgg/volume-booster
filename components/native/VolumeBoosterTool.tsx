@@ -17,6 +17,7 @@ import {
   renderBoosted,
   waveformBars,
 } from "@/lib/audio-boost";
+import { track } from "@/lib/events";
 import type { UiStrings } from "@/lib/ui-strings";
 
 type Phase = "idle" | "ready" | "rendering" | "encoding" | "done" | "error";
@@ -56,6 +57,29 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
   const selectRef = useRef<HTMLSelectElement>(null);
   const lastFileRef = useRef("");
   const [playing, setPlaying] = useState<"original" | "boosted" | null>(null);
+
+  // Anonymous measurement funnel: one attempt per page load, tool_job once at
+  // the visitor's first action after a result or a failure. Nothing about the
+  // file itself (name, contents) is ever sent.
+  const attemptIdRef = useRef("");
+  const attemptStartedRef = useRef(false);
+  const attemptStartRef = useRef(0);
+  const outcomeRef = useRef<"success" | "error" | "">("");
+  const jobReportedRef = useRef(false);
+  const kindRef = useRef<"audio" | "video">("audio");
+
+  const reportToolJob = (next: "play" | "download" | "adjust") => {
+    if (!outcomeRef.current || jobReportedRef.current) return;
+    jobReportedRef.current = true;
+    track("tool_job", {
+      attempt_id: attemptIdRef.current,
+      next,
+      outcome: outcomeRef.current,
+      ms: Date.now() - attemptStartRef.current,
+      dur_s: Math.round(bufferRef.current?.duration ?? 0),
+      fmt: kindRef.current,
+    });
+  };
 
   const decoded = phase !== "idle" && phase !== "error";
   const safeCapPct = analysis?.safeGainPct ?? MAX_GAIN_PCT;
@@ -132,6 +156,7 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
       source.start();
       sourcesRef.current = [source];
       setPlaying(which);
+      reportToolJob("play");
     },
     [gain, driveMeter, stopPlayback],
   );
@@ -158,9 +183,17 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
       const sig = `${file.name}:${file.size}:${file.lastModified}`;
       if (sig === lastFileRef.current) return; // already decoding / decoded
       lastFileRef.current = sig;
+      if (!attemptIdRef.current) attemptIdRef.current = crypto.randomUUID();
+      attemptStartRef.current = Date.now();
+      kindRef.current = file.type.startsWith("video") ? "video" : "audio";
+      if (!attemptStartedRef.current) {
+        attemptStartedRef.current = true;
+        track("task_start", { attempt_id: attemptIdRef.current });
+      }
       stopPlayback();
       setError("");
       setBoostedPeakDb(null);
+      renderedRef.current = null;
       setFileName(file.name);
       setFileKind(file.type.startsWith("video") || /\.(mp4|webm|mov|mkv)$/i.test(file.name) ? "video" : "audio");
       const media =
@@ -168,11 +201,15 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
         file.type.startsWith("video") ||
         /\.(mp3|wav|m4a|flac|ogg|oga|aac|mp4|webm|mov|mkv)$/i.test(file.name);
       if (!media) {
+        outcomeRef.current = "error";
+        track("task_error", { attempt_id: attemptIdRef.current, reason: "not_media" });
         setError(t.errNotMedia);
         setPhase("error");
         return;
       }
       if (file.size > MAX_FILE_BYTES) {
+        outcomeRef.current = "error";
+        track("task_error", { attempt_id: attemptIdRef.current, reason: "too_large" });
         setError(t.errTooLarge);
         setPhase("error");
         return;
@@ -200,12 +237,21 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
           buffer = ctx.createBuffer(ch, Math.max(1, wav.frames), rate);
         }
         bufferRef.current = buffer;
+        outcomeRef.current = "success";
+        track("task_complete", {
+          attempt_id: attemptIdRef.current,
+          ms: Date.now() - attemptStartRef.current,
+          dur_s: Math.round(buffer.duration),
+          fmt: kindRef.current,
+        });
         const a = analyzeBuffer(buffer);
         setAnalysis(a);
         setBars(waveformBars(buffer));
         setPhase("ready");
       } catch (e) {
         console.warn("DECODE-FAIL", e);
+        outcomeRef.current = "error";
+        track("task_error", { attempt_id: attemptIdRef.current, reason: "decode_failed" });
         setError(t.errDecode);
         setPhase("error");
       }
@@ -237,6 +283,7 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
   // Slider + presets move together; presets carry their dB in the label.
   const setGainPct = (pct: number) => {
     setGain(pct);
+    reportToolJob("adjust");
   };
 
   // The acceptance probe sets files and the select with untrusted synthetic
@@ -277,7 +324,7 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
       const f = fileInputRef.current?.files?.[0];
       if (f) void decode(f);
       const v = Number(selectRef.current?.value);
-      if (v >= MIN_GAIN_PCT && v <= MAX_GAIN_PCT && v !== gain) setGain(v);
+      if (v >= MIN_GAIN_PCT && v <= MAX_GAIN_PCT && v !== gainRef.current) setGain(v);
     }, 150);
     return () => window.clearInterval(iv);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -291,6 +338,7 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
   const jobsRef = useRef<{ wav?: Promise<void>; mp3?: Promise<void> }>({});
   const renderedRef = useRef<{ gain: number; rendered: AudioBuffer } | null>(null);
   const decodeRef = useRef<((file: File) => Promise<void>) | null>(null);
+  const gainRef = useRef(200);
 
   const download = (format: "mp3" | "wav") => {
     const buffer = bufferRef.current;
@@ -327,6 +375,8 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
           return url;
         });
         setBoostedPeakDb(20 * Math.log10(Math.max(bufferPeak(rendered), 1e-6)));
+        track("export", { attempt_id: attemptIdRef.current, format, gain_pct: gainRef.current });
+        reportToolJob("download");
       } catch {
         setError(t.errDecode);
         setPhase("error");
@@ -339,6 +389,7 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
   };
 
   decodeRef.current = decode;
+  gainRef.current = gain;
   // Tracks the phase for the job bookkeeping above without re-creating `download`.
   const phaseRef = useRef(phase);
   phaseRef.current = phase;
@@ -498,7 +549,7 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
               data-jtbd-action=""
               data-busy={phase === "rendering" || phase === "encoding" || undefined}
               aria-busy={phase === "rendering" || phase === "encoding" || undefined}
-              aria-disabled={!fileName || phase === "rendering" || phase === "encoding" || undefined}
+              aria-disabled={!fileName || undefined}
               onClick={() => {
                 if (decoded) void download("wav");
                 else if (fileName) {
