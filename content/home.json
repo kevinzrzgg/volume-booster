@@ -1,0 +1,146 @@
+{
+  "title": "Volume Booster – Boost Audio & Video Online Free",
+  "description": "Boost quiet audio and video files right in your browser. Free, no sign-up, a limiter keeps the sound clean, and your file is never uploaded.",
+  "h1": "Volume Booster",
+  "heroText": "Turn up a quiet recording or video right here in your browser. Pick a file, raise the gain until it is loud enough, and download the result — free, with no sign-up, and the file never leaves your device. This volume booster adds a limiter that keeps loud parts from clipping. Your file is processed on your device and never uploaded; see the [privacy policy](/privacy/).",
+  "ctas": [
+    {
+      "label": "Boost a file now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How the boost works",
+      "body": "The tool reads your file, raises its level with a gain measured in decibels, and uses a limiter so the loudest peaks stay clean instead of breaking up.",
+      "steps": [
+        {
+          "title": "Choose a file",
+          "body": "Pick an audio or video recording from your device. Nothing is sent anywhere; the file is decoded in your browser."
+        },
+        {
+          "title": "Set the gain",
+          "body": "Raise the level in small steps. Each step makes the whole recording louder, not just the quiet moments."
+        },
+        {
+          "title": "Preview",
+          "body": "Listen before you save — with headphones on a quiet phone recording, you will hear distortion long before your speakers do."
+        },
+        {
+          "title": "Download",
+          "body": "Save the louder file straight from the page. It is ready the moment the progress bar fills."
+        }
+      ]
+    },
+    {
+      "id": "limits-and-safety",
+      "title": "Limits and safe volume",
+      "body": "Gain above the safe range distorts, so the tool warns you and engages the limiter automatically. Common quiet recordings need a boost of roughly 150–300%; beyond that, more gain adds crackle, not clarity.",
+      "items": [
+        {
+          "title": "Start low, protect your ears",
+          "body": "Boosted playback through headphones or speakers can be uncomfortably loud. You are responsible for safe listening — the [Terms of Service](/terms/) spell this out."
+        },
+        {
+          "title": "Made for files, not tabs",
+          "body": "A web page cannot change the volume of another browser tab, so this tool works on the files you give it, not on YouTube or Spotify as they play."
+        },
+        {
+          "title": "Quietest cases first",
+          "body": "Quiet voice memos, meeting recordings, phone videos and podcast takes recorded too softly are where a boost helps most. More on who runs this site: [About](/about/)."
+        }
+      ]
+    },
+    {
+      "id": "try-it",
+      "title": "Make it loud",
+      "body": "Your file is waiting. Pick one and hear the difference."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Which files can I boost?",
+      "answer": "Common audio files such as MP3 and WAV, most other formats your browser can play, and video files — the sound track is boosted and you download the result as an MP3."
+    },
+    {
+      "question": "Can it make a browser tab louder?",
+      "answer": "No. A web page cannot change the volume of another tab, so live tab boosting needs a browser extension. This tool boosts the files you choose instead."
+    },
+    {
+      "question": "Does it work on a phone?",
+      "answer": "Yes, in a modern browser on a phone or computer. Very long recordings depend on your device's memory. If a file will not process, tell us through the [contact form](/contact/)."
+    },
+    {
+      "question": "Will the result match streaming loudness?",
+      "answer": "No. Streaming platforms measure loudness in LUFS and set their own level. This tool raises your file's overall level; it does not re-master it to a streaming target."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Volume Booster",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any modern web browser",
+        "url": "https://site.example/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free online volume booster that raises the level of audio and video files in the browser, with a limiter to prevent clipping. Files are processed locally and never uploaded."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Volume Booster",
+            "item": "https://site.example/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which files can I boost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Common audio files such as MP3 and WAV, most other formats your browser can play, and video files — the sound track is boosted and you download the result as an MP3."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can it make a browser tab louder?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. A web page cannot change the volume of another tab, so live tab boosting needs a browser extension. This tool boosts the files you choose instead."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it work on a phone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, in a modern browser on a phone or computer. Very long recordings depend on your device's memory. If a file will not process, tell us through the contact form."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will the result match streaming loudness?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Streaming platforms measure loudness in LUFS and set their own level. This tool raises your file's overall level; it does not re-master it to a streaming target."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

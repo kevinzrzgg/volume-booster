@@ -1,0 +1,60 @@
+{
+  "title": "Terms of Service – Volume Booster",
+  "description": "Terms for using Volume Booster: the tool is provided as is, safe listening is your responsibility, and your files remain yours.",
+  "h1": "Terms of Service",
+  "heroText": "Short terms for a simple tool: use it freely, and know where your responsibilities begin.",
+  "ctas": [
+    {
+      "label": "Boost a file now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "About",
+      "href": "/about/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-service",
+      "title": "The service",
+      "body": "Volume Booster is a free web tool that amplifies audio and video files in your browser. It is provided as is, and we do not guarantee a particular audio result — how much a recording can be boosted without distortion depends on the recording itself."
+    },
+    {
+      "id": "safe-listening",
+      "title": "Safe listening",
+      "body": "Boosted audio can reach uncomfortable levels. You are responsible for your hearing and your speakers or headphones; start at low playback volume after boosting."
+    },
+    {
+      "id": "your-files",
+      "title": "Your files",
+      "body": "You keep all rights to the files you boost, and you are responsible for having the right to use them. The site never receives or stores them."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Do not use the tool to prepare material that breaks the law or anyone's rights, and do not attempt to disrupt the site. We may limit or end access for misuse. The independent tool is not affiliated with Google, Chrome or any named competitor."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Terms of Service – Volume Booster",
+        "url": "https://site.example/terms/"
+      },
+      {
+        "@type": "Organization",
+        "name": "Volume Booster",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "WebSite",
+        "name": "Volume Booster",
+        "url": "https://site.example/"
+      }
+    ]
+  }
+}

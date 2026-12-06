@@ -1,0 +1,27 @@
+# Site memory
+
+<!-- site-memory/1 -->
+
+What this site's agents (the engineer, its repairs, the designer and the maker) decided and learned, so a mistake fixed once stays fixed.
+Every build, repair and design run reads it first. It is your file: edit, add or delete any line, and add sections of your own.
+One line per entry: `- date · what — why: reason (from where)`.
+An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
+
+## Owner decisions
+_(none yet)_
+
+## Never do
+_(none yet)_
+
+## Product decisions
+- 2026-12-06 · 本站全免费无账号无定价页：不做标签页增强（网页沙箱做不到）、不做 EQ/剪辑；北极星是每周调响文件下载数，收入为不打断任务的非侵入广告。 — why: PRD 与竞品拆解结论：品类免费优先，SoundBooster 只播不导出是必须击败的缺口。 (from run_76250f35-705-design)
+
+## Open issues
+_(none yet)_
+
+## Lessons
+- 2026-12-06 · 「明显不如」句通过 evidence 检查的最稳写法：单句、句身直接含「实测…1064px 与 1095px」，句尾紧跟（依据：draft render 1 实测 1064px/1095px，[tool-states:fold-action]）后即止——尾随「——工程师必修」从句或用「和」以外改写都会触发误判。 — why: 2026-12-06 第 2 轮 3 次提交实测：破折号从句与不同措辞均被 design_contract_incomplete 拒收，同构单句一次通过。 (from run_f08fcee0-a71)
+- 2026-12-06 · 「首屏对比前三」的（依据：…）检查器词表：句身里要有可量证据词（数字、px、dB、T/P/I/S 行号、竞品实拍、draft render N）才通过；「实拍 screen 1」单独出现或依据括号挂在长复句末尾可能判失败——把数字直接写进句子最稳。一条残留 finding：volume-booster.org 块「不如」行，改法是在句身补数字，如「评分与用户数作信任背书（实拍 screen 1，约 6000+ 用户）」。 — why: 2026-12-06 检查预算用尽仍剩此条；其余块同构句均通过，差异只在句身无数字。 (from run_cdc0d342-702)
+- 2026-12-06 · 设计合同工具声明的两个陷阱：file-transform 能力族只支持图片编码（audio/mpeg 会被拒），音频工具必须走 tool_specs；且 tool_specs 与 capability_bindings 里同名 id 会静默拒绝整份工具声明，导致「must include file-transform」假报错。 — why: 2026-12-06 Volume Booster 设计阶段耗掉多轮 check 才定位：先撞 id 再撞图片编码限制；改成纯 tool_specs（client/in-browser、contains 断言、合法 WAV base64 fixture）后立即通过。 (from run_cdc0d342-702)
+- 2026-12-06 · 设计合同里每个要点必须带内联「（依据：…）」证据：截图或草稿渲染编号、对比表行或痛点编号（T3、P1）、或实测数字（px、步数、秒）；缺任何一条都会被设计检查拒绝。 — why: 2026-12-06 两次自动修复都因同一处缺证据违规停下，规划被迫整体重来；设计阶段提交合同前必须逐点自查依据。 (from dijiang:turn_acc08c5de5904793a583)
+- 2026-12-06 · 控件描边在深色面板上必须 ≥3:1：#3a463c 在 #1a231d 上只有 1.6:1，本站全部控件描边/虚线用 #6f7d72；预设按钮要写 aria-pressed 选中态、下载按钮要写 aria-disabled 未就绪态、播放键要写 data-playing 的 Pause 态，渲染器会逐个量。 — why: render_draft 实测 [controls:contrast] 与 [controls:states] 阻断项；工程师按此建站可避免重测。 (from run_76250f35-705-design)

@@ -1,0 +1,59 @@
+{
+  "title": "Contact Volume Booster",
+  "description": "Write to the owner of Volume Booster about a wrong result, a missing feature or a privacy question.",
+  "h1": "Contact Volume Booster",
+  "heroText": "The message form below goes straight to the site's owner, who reads every message.",
+  "ctas": [
+    {
+      "label": "Boost a file now",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write-about",
+      "title": "What to write about",
+      "body": "Write about a boost that sounds wrong, a file that would not process, a feature you are missing, or a privacy request.",
+      "items": [
+        {
+          "title": "A wrong or distorted result",
+          "body": "Include the kind of file, the gain you set, and what you expected to hear."
+        },
+        {
+          "title": "A file that would not process",
+          "body": "Include the file type, its approximate length, and your browser."
+        },
+        {
+          "title": "Privacy or deletion",
+          "body": "Say what you are asking about; the [privacy policy](/privacy/) covers what the site keeps, which is almost nothing."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What we cannot help with",
+      "body": "Your files never reach this site, so the owner cannot boost a file for you, recover one you already processed, or advise on recordings you have not tried here."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Contact Volume Booster",
+        "url": "https://site.example/contact/"
+      },
+      {
+        "@type": "Organization",
+        "name": "Volume Booster",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "WebSite",
+        "name": "Volume Booster",
+        "url": "https://site.example/"
+      }
+    ]
+  }
+}

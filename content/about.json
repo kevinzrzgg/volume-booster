@@ -1,0 +1,50 @@
+{
+  "title": "About Volume Booster",
+  "description": "Who runs Volume Booster, how the boost works in your browser, and what the tool does not do.",
+  "h1": "About Volume Booster",
+  "heroText": "Volume Booster is a free tool for one job: making a quiet audio or video recording loud enough to use, without installing anything or uploading the file.",
+  "ctas": [
+    {
+      "label": "Boost a file now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-a-result-is-made",
+      "title": "How a result is made",
+      "body": "The tool reads the file you choose, raises its level and applies a limiter, all with the browser's own audio engine on your device. What comes back is a louder file you download immediately. It needs a recent browser; nothing is installed and no copy of your file exists anywhere else."
+    },
+    {
+      "id": "what-it-does-not-do",
+      "title": "What it does not do",
+      "body": "It does not edit or trim recordings, it does not change the volume of browser tabs or other apps, and there is no account: open the page and use it."
+    },
+    {
+      "id": "who-runs-it",
+      "title": "Who runs it",
+      "body": "Volume Booster is an independent site run by its owner, with no affiliation to Google, Chrome or any named competitor. Questions and problem reports reach the owner through the [contact form](/contact/); the [privacy policy](/privacy/) explains what the site does and does not store."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "About Volume Booster",
+        "url": "https://site.example/about/"
+      },
+      {
+        "@type": "Organization",
+        "name": "Volume Booster",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "WebSite",
+        "name": "Volume Booster",
+        "url": "https://site.example/"
+      }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "title": "Privacy Policy – Volume Booster",
+  "description": "Volume Booster collects no personal data. Files are processed in your browser and never uploaded; analytics are aggregate and cookieless.",
+  "h1": "Privacy Policy",
+  "heroText": "This site is built to need as little of your data as possible: no account, no uploaded files, no advertising cookies.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "files",
+      "title": "Your files",
+      "body": "The audio and video files you boost are decoded, amplified and saved entirely in your browser. They are never transmitted to a server, never stored by the site, and disappear when you close or reload the page."
+    },
+    {
+      "id": "data-we-collect",
+      "title": "Data we collect",
+      "body": "We collect no personal information: no names, no email addresses, no accounts. The site counts page views and tool interactions in aggregate, without cookies and without device storage, so the counts cannot be linked to you."
+    },
+    {
+      "id": "no-sale",
+      "title": "No sale of personal information",
+      "body": "We do not sell or share personal information, because we do not collect it. If the site ever adds cookies or third-party analytics, this policy will be updated and your consent asked first."
+    },
+    {
+      "id": "contact",
+      "title": "Contact",
+      "body": "Questions about this policy go through the [contact form](/contact/). The [Terms of Service](/terms/) cover the use of the tool itself."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Privacy Policy – Volume Booster",
+        "url": "https://site.example/privacy/"
+      },
+      {
+        "@type": "Organization",
+        "name": "Volume Booster",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "WebSite",
+        "name": "Volume Booster",
+        "url": "https://site.example/"
+      }
+    ]
+  }
+}
