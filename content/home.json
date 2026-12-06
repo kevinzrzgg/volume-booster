@@ -14,31 +14,35 @@
     {
       "id": "how-it-works",
       "title": "How the boost works",
-      "body": "The tool reads your file, raises its level with a gain measured in decibels, and uses a limiter so the loudest peaks stay clean instead of breaking up.",
+      "body": "Drop in a file and the tool decodes it locally, reads its true peak, applies the gain you chose and keeps a limiter on at all times so the loudest peaks stay clean instead of breaking up. The preview renders in your browser — no upload, no account, no server queue.",
       "steps": [
         {
           "title": "Choose a file",
-          "body": "Pick an audio or video recording from your device. Nothing is sent anywhere; the file is decoded in your browser."
+          "body": "Pick an audio or video recording from your device — MP3, WAV, M4A, FLAC, or an MP4/WebM video whose sound track you want louder. Nothing is sent anywhere; the file is decoded in your browser."
         },
         {
           "title": "Set the gain",
-          "body": "Raise the level in small steps. Each step makes the whole recording louder, not just the quiet moments."
+          "body": "Choose a boost from the presets: 100% (+0.0 dB) is no change, and each step raises the whole file — 150% is +3.5 dB, 200% is +6.0 dB, 300% is +9.5 dB, 600% is +15.6 dB and is marked as the level that may distort."
         },
         {
           "title": "Preview",
-          "body": "Listen before you save — with headphones on a quiet phone recording, you will hear distortion long before your speakers do."
+          "body": "The tool measures your file's original peak and shows the boosted peak beside it, draws the waveform, and runs a live level meter while you listen. Flip the A/B switch to hear the original and the boosted take back to back."
         },
         {
           "title": "Download",
-          "body": "Save the louder file straight from the page. It is ready the moment the progress bar fills."
+          "body": "Save the louder file as MP3 or WAV straight from the page. It is rendered locally and is ready the moment the progress bar fills."
         }
       ]
     },
     {
       "id": "limits-and-safety",
       "title": "Limits and safe volume",
-      "body": "Gain above the safe range distorts, so the tool warns you and engages the limiter automatically. Common quiet recordings need a boost of roughly 150–300%; beyond that, more gain adds crackle, not clarity.",
+      "body": "Gain above the safe range distorts, so the limiter is on by default and cannot be silently switched off, and the tool warns you before you push past 300%. Common quiet recordings need a boost of roughly 150–300%; beyond that, more gain adds crackle, not clarity.",
       "items": [
+        {
+          "title": "The safe limit is measured, not guessed",
+          "body": "The tool reads your file's actual peak level and works out from it how far the gain can go before clipping. When a preset would push the boosted peak past the digital ceiling, the level meter turns amber and the limiter catches the peaks instead of letting them break up."
+        },
         {
           "title": "Start low, protect your ears",
           "body": "Boosted playback through headphones or speakers can be uncomfortably loud. You are responsible for safe listening — the [Terms of Service](/terms/) spell this out."
@@ -56,13 +60,21 @@
     {
       "id": "try-it",
       "title": "Make it loud",
-      "body": "Your file is waiting. Pick one and hear the difference."
+      "body": "Your file is waiting. Pick one, set the gain, hear the difference, and download it louder — it never leaves your device."
     }
   ],
   "faq": [
     {
       "question": "Which files can I boost?",
-      "answer": "Common audio files such as MP3 and WAV, most other formats your browser can play, and video files — the sound track is boosted and you download the result as an MP3."
+      "answer": "Common audio files such as MP3, WAV, M4A and FLAC, most other formats your browser can play, and video files in MP4 or WebM — the sound track is boosted and you download the result as an MP3 or WAV file."
+    },
+    {
+      "question": "How much louder should I go?",
+      "answer": "Start at 150–200% and listen with the A/B switch. Each preset shows its gain in decibels: 150% is +3.5 dB, 200% is +6.0 dB, 300% is +9.5 dB. The tool also measures your file's own peak, so you can see exactly how close to the digital ceiling each setting puts you."
+    },
+    {
+      "question": "Will the boosted file clip or distort?",
+      "answer": "A limiter is on by default and stays on: it catches the peaks that would otherwise clip. Up to about 300% most material stays clean; at 600% (+15.6 dB) the tool warns you that the result may distort, because squeezing that much level out of a quiet file costs fidelity."
     },
     {
       "question": "Can it make a browser tab louder?",
@@ -70,11 +82,15 @@
     },
     {
       "question": "Does it work on a phone?",
-      "answer": "Yes, in a modern browser on a phone or computer. Very long recordings depend on your device's memory. If a file will not process, tell us through the [contact form](/contact/)."
+      "answer": "Yes, in a modern browser on a phone or computer — the upload card, gain presets and download all fit a phone's first screen. Very long recordings depend on your device's memory. If a file will not process, tell us through the [contact form](/contact/)."
+    },
+    {
+      "question": "Do I need an account, and where does my file go?",
+      "answer": "No account, no sign-up, no upload: decoding, boosting, previewing and MP3/WAV rendering all happen in your browser, and the file is saved from your own device. Nothing is sent to a server, and closing the tab clears everything."
     },
     {
       "question": "Will the result match streaming loudness?",
-      "answer": "No. Streaming platforms measure loudness in LUFS and set their own level. This tool raises your file's overall level; it does not re-master it to a streaming target."
+      "answer": "No. Streaming platforms measure loudness in LUFS and set their own level. This tool raises your file's overall level and shows you the real peak numbers; it does not re-master it to a streaming target."
     }
   ],
   "schema": {
