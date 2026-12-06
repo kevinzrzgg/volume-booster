@@ -1,4 +1,4 @@
-declare module "lamejs" {
+declare module "@breezystack/lamejs" {
   const lamejs: {
     Mp3Encoder: new (
       channels: number,

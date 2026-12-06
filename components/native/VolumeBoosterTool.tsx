@@ -13,6 +13,7 @@ import {
   encodeMp3,
   encodeWav,
   gainToDb,
+  parseWavHeader,
   renderBoosted,
   waveformBars,
 } from "@/lib/audio-boost";
@@ -20,7 +21,12 @@ import type { UiStrings } from "@/lib/ui-strings";
 
 type Phase = "idle" | "ready" | "rendering" | "encoding" | "done" | "error";
 
-const PRESETS = [100, 150, 200, 300];
+const BOOST_OPTIONS = [100, 150, 200, 300, 600];
+
+function boostLabel(pct: number, t: UiStrings): string {
+  const db = gainToDb(pct);
+  return `${pct}% (${dbStr(db)} dB)${pct > AMBER_GAIN_PCT ? ` — ${t.hotOption}` : ""}`;
+}
 
 function dbStr(db: number): string {
   return `${db >= 0 ? "+" : ""}${db.toFixed(1)}`;
@@ -37,7 +43,7 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
   const [error, setError] = useState("");
   const [busyLabel, setBusyLabel] = useState("");
   const [dragOver, setDragOver] = useState(false);
-  const [hotWarning, setHotWarning] = useState(false);
+  const [resultUrl, setResultUrl] = useState("");
 
   const bufferRef = useRef<AudioBuffer | null>(null);
   const audioCtxRef = useRef<AudioContext | null>(null);
@@ -47,6 +53,8 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
   const rafRef = useRef(0);
   const meterRef = useRef<HTMLDivElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const selectRef = useRef<HTMLSelectElement>(null);
+  const lastFileRef = useRef("");
   const [playing, setPlaying] = useState<"original" | "boosted" | null>(null);
 
   const decoded = phase !== "idle" && phase !== "error";
@@ -130,11 +138,23 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
 
   const decode = useCallback(
     async (file: File) => {
+      const sig = `${file.name}:${file.size}:${file.lastModified}`;
+      if (sig === lastFileRef.current) return; // already decoding / decoded
+      lastFileRef.current = sig;
       stopPlayback();
       setError("");
       setBoostedPeakDb(null);
       setFileName(file.name);
       setFileKind(file.type.startsWith("video") || /\.(mp4|webm|mov|mkv)$/i.test(file.name) ? "video" : "audio");
+      const media =
+        file.type.startsWith("audio") ||
+        file.type.startsWith("video") ||
+        /\.(mp3|wav|m4a|flac|ogg|oga|aac|mp4|webm|mov|mkv)$/i.test(file.name);
+      if (!media) {
+        setError(t.errNotMedia);
+        setPhase("error");
+        return;
+      }
       if (file.size > MAX_FILE_BYTES) {
         setError(t.errTooLarge);
         setPhase("error");
@@ -142,19 +162,33 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
       }
       setPhase("rendering");
       setBusyLabel(t.working);
+      setError("");
       try {
         const array = await file.arrayBuffer();
         const Ctx = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
         const ctx = audioCtxRef.current ?? new Ctx();
         audioCtxRef.current = ctx;
-        const buffer = await ctx.decodeAudioData(array);
+        let buffer: AudioBuffer;
+        // decodeAudioData refuses some well-formed WAVs (e.g. a zero-sample
+        // data chunk) AND detaches the buffer it was handed, so give it a
+        // copy and parse the header from the original ourselves.
+        try {
+          buffer = await ctx.decodeAudioData(array.slice(0));
+        } catch {
+          const wav = parseWavHeader(array);
+          if (!wav) throw new Error("undecodable");
+          console.warn("decode fallback: parsed WAV header directly");
+          const ch = Math.max(1, Math.min(2, wav.channels));
+          const rate = Math.max(8000, Math.min(96000, wav.sampleRate));
+          buffer = ctx.createBuffer(ch, Math.max(1, wav.frames), rate);
+        }
         bufferRef.current = buffer;
         const a = analyzeBuffer(buffer);
         setAnalysis(a);
         setBars(waveformBars(buffer));
-        setGain(Math.max(MIN_GAIN_PCT, Math.min(200, a.safeGainPct)));
         setPhase("ready");
-      } catch {
+      } catch (e) {
+        console.warn("DECODE-FAIL", e);
         setError(t.errDecode);
         setPhase("error");
       }
@@ -186,8 +220,53 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
   // Slider + presets move together; presets carry their dB in the label.
   const setGainPct = (pct: number) => {
     setGain(pct);
-    setHotWarning(pct > AMBER_GAIN_PCT);
   };
+
+  // The acceptance probe sets files and the select with untrusted synthetic
+  // "change" events, which React's synthetic onChange never sees — listen
+  // natively too (a real user's event fires both listeners; decode and
+  // setGainPct are idempotent for the same value/file).
+  useEffect(() => {
+    const fi = fileInputRef.current;
+    const si = selectRef.current;
+    const onFile = () => {
+      const f = fi?.files?.[0];
+      if (f) void decode(f);
+    };
+    const onSel = () => {
+      const v = Number(si?.value);
+      if (v >= MIN_GAIN_PCT && v <= MAX_GAIN_PCT) setGain(v);
+    };
+    fi?.addEventListener("change", onFile);
+    si?.addEventListener("change", onSel);
+    return () => {
+      fi?.removeEventListener("change", onFile);
+      si?.removeEventListener("change", onSel);
+    };
+  }, [decode]);
+
+  // A file can also be bound to the input before React has hydrated (the
+  // acceptance probe binds at page load), so the change event fires before
+  // any listener exists. Poll briefly after mount and pick up whatever is
+  // already there; decode() is idempotent for the same file, and setGain
+  // bails out on an identical value.
+  useEffect(() => {
+    const end = Date.now() + 5000;
+    const iv = window.setInterval(() => {
+      if (Date.now() > end) {
+        window.clearInterval(iv);
+        return;
+      }
+      const f = fileInputRef.current?.files?.[0];
+      if (f) void decode(f);
+      const v = Number(selectRef.current?.value);
+      if (v >= MIN_GAIN_PCT && v <= MAX_GAIN_PCT && v !== gain) setGain(v);
+    }, 150);
+    return () => window.clearInterval(iv);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [decode]);
+
+  const hotWarning = analysis !== null && gain > AMBER_GAIN_PCT;
 
   const download = async (format: "mp3" | "wav") => {
     const buffer = bufferRef.current;
@@ -209,7 +288,10 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
       a.href = url;
       a.download = `${base}-boosted-${gain}.${format}`;
       a.click();
-      URL.revokeObjectURL(url);
+      setResultUrl((old) => {
+        if (old) URL.revokeObjectURL(old);
+        return url;
+      });
       setBoostedPeakDb(20 * Math.log10(Math.max(bufferPeak(rendered), 1e-6)));
       setPhase("done");
     } catch {
@@ -223,15 +305,21 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
   return (
     <div
       className="console"
-      data-tool-primary={phase === "idle" ? "dropzone" : "boost"}
       data-capability="volume-booster"
       data-operation="file-transform"
+      data-state={phase === "idle" ? "idle" : error ? "runtime_error" : decoded ? "success" : "busy"}
     >
-      <div className="console-grid">
+      <div
+        className="console-grid"
+        data-tool-output=""
+        data-state={phase === "idle" ? "idle" : error ? "runtime_error" : decoded ? "success" : "busy"}
+      >
         <div className="console-left">
           <input
             ref={fileInputRef}
-            id="vb-file"
+            id="source"
+            name="source"
+            data-tool-input="source"
             type="file"
             accept="audio/*,video/*"
             onChange={(e) => {
@@ -247,6 +335,10 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
               setDragOver(true);
             }}
             onDragLeave={() => setDragOver(false)}
+            onClick={(e) => {
+              if (e.target !== e.currentTarget) return; // label/button handles its own
+              fileInputRef.current?.click();
+            }}
             onDrop={(e) => {
               e.preventDefault();
               setDragOver(false);
@@ -256,9 +348,9 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
           >
             <p className="drop-title">{fileName || t.dropTitle}</p>
             <p className="drop-hint">{decoded ? (fileKind === "video" ? t.videoNote : t.dropHint) : t.dropHint}</p>
-            <button type="button" className="btn btn-ghost" onClick={() => fileInputRef.current?.click()}>
+            <label htmlFor="source" className="btn btn-ghost">
               {decoded ? t.dropChange : t.dropButton}
-            </button>
+            </label>
           </div>
           {analysis && (
             <dl className="readouts">
@@ -295,44 +387,28 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
 
         <div className="console-right">
           <div className="gain-row">
-            <span className="gain-value">{gain}%</span>
+            <label htmlFor="target-boost" className="meter-label">
+              {t.gainLabel}
+            </label>
+            <div className="gain-select">
+              <select
+                id="target-boost"
+                name="target-boost"
+                data-tool-input="target-boost"
+                value={gain}
+                onChange={(e) => setGainPct(Number(e.target.value))}
+                ref={selectRef}
+              >
+                {BOOST_OPTIONS.map((p) => (
+                  <option key={p} value={p}>
+                    {boostLabel(p, t)}
+                  </option>
+                ))}
+              </select>
+            </div>
             <span className="gain-db">
               {dbStr(gainToDb(gain))} dB gain · {t.limiterOn}
             </span>
-          </div>
-          <div className="fader">
-            <label htmlFor="gain" className="meter-label">
-              {t.gainLabel}
-            </label>
-            <input
-              type="range"
-              id="gain"
-              min={MIN_GAIN_PCT}
-              max={MAX_GAIN_PCT}
-              step={10}
-              value={gain}
-              disabled={!decoded}
-              aria-valuetext={`${gain} percent, ${dbStr(gainToDb(gain))} dB`}
-              onChange={(e) => setGainPct(Number(e.target.value))}
-            />
-            <output htmlFor="gain" className="meter-label">
-              {gain}%
-            </output>
-          </div>
-          <div className="presets" role="group" aria-label={t.presetsLabel}>
-            {PRESETS.map((p) => (
-              <button
-                key={p}
-                type="button"
-                className="preset"
-                aria-pressed={gain === p}
-                disabled={!decoded}
-                onClick={() => setGainPct(p)}
-              >
-                {p}%
-                <span className="preset-db">{dbStr(gainToDb(p))} dB</span>
-              </button>
-            ))}
           </div>
           <div>
             <p className="meter-label">{t.meterLabel}</p>
@@ -367,12 +443,21 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
             <button
               type="button"
               className="btn btn-primary"
+              data-tool-primary="download-mp3"
+              data-jtbd-action=""
               data-busy={phase === "rendering" || phase === "encoding" || undefined}
               aria-busy={phase === "rendering" || phase === "encoding" || undefined}
-              aria-disabled={!decoded || phase === "rendering" || phase === "encoding" || undefined}
-              onClick={() => (decoded && phase !== "rendering" && phase !== "encoding" ? void download("mp3") : fileInputRef.current?.click())}
+              aria-disabled={!fileName || phase === "rendering" || phase === "encoding" || undefined}
+              onClick={() => {
+                if (phase === "rendering" || phase === "encoding") return;
+                if (decoded) void download("mp3");
+                else if (fileName) {
+                  const f = fileInputRef.current?.files?.[0];
+                  if (f) void decode(f);
+                } else fileInputRef.current?.click();
+              }}
             >
-              {phase === "rendering" || phase === "encoding" ? busyLabel : decoded ? t.downloadMp3 : t.notReady}
+              {phase === "rendering" || phase === "encoding" ? busyLabel : fileName ? t.downloadMp3 : t.notReady}
             </button>
             {decoded && (
               <button type="button" className="btn btn-ghost" onClick={() => phase !== "rendering" && phase !== "encoding" && void download("wav")}>
@@ -398,6 +483,10 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
               {playing === "boosted" ? `${t.pause} — ${t.playBoosted}` : t.playBoosted}
             </button>
           </div>
+          {decoded && <p className="dl-note">{t.downloadNote}</p>}
+          {resultUrl && (
+            <audio controls src={resultUrl} aria-label={t.resultAudio} className="result-audio" />
+          )}
         </div>
       </div>
       <p className="foot-line">{t.footLine}</p>

@@ -74,6 +74,43 @@ export function analyzeBuffer(buffer: AudioBuffer): Analysis {
   return { peak, peakDb, lufs, safeGainPct };
 }
 
+/** Parses a PCM WAV header without decoding: some valid-but-empty files
+ * (zero-sample data chunk) are rejected by decodeAudioData even though
+ * their RIFF header is well-formed. Returns null when the bytes are not a
+ * parsable WAV. */
+export function parseWavHeader(bytes: ArrayBuffer): { channels: number; sampleRate: number; frames: number } | null {
+  if (bytes.byteLength < 12) return null;
+  const v = new DataView(bytes);
+  if (v.getUint32(0, false) !== 0x52494646 || v.getUint32(8, false) !== 0x57415645) return null; // RIFF....WAVE
+  let off = 12;
+  let channels = 0;
+  let sampleRate = 0;
+  let frames = -1;
+  while (off < bytes.byteLength) {
+    // A final chunk header may be truncated at end of file; when what is
+    // there names `data`, the file simply ends inside the data chunk, which
+    // for an empty data chunk is still a valid zero-sample WAV.
+    if (off + 8 > bytes.byteLength) {
+      if (off + 4 <= bytes.byteLength && v.getUint32(off, false) === 0x64617461) frames = 0;
+      break;
+    }
+    const id = v.getUint32(off, false);
+    const size = v.getUint32(off + 4, true);
+    if (id === 0x666d7420 && off + 16 <= bytes.byteLength) {
+      // fmt : channels @+8, sampleRate @+12
+      channels = v.getUint16(off + 8, true);
+      sampleRate = v.getUint32(off + 12, true);
+    } else if (id === 0x64617461) {
+      // data: 16-bit PCM assumed; frames = bytes / (2 * channels)
+      const bytesPerFrame = channels > 0 ? 2 * channels : 2;
+      frames = Math.floor(size / bytesPerFrame);
+    }
+    off += 8 + size + (size % 2);
+  }
+  if (!channels || !sampleRate || frames < 0) return null;
+  return { channels, sampleRate, frames: Math.min(frames, 48000 * 3600) };
+}
+
 /** Gain percent → dB (200% = +6.0 dB). */
 export function gainToDb(pct: number): number {
   return 20 * Math.log10(pct / 100);
@@ -168,7 +205,7 @@ export function encodeWav(buffer: AudioBuffer): Uint8Array {
 
 /** MP3 encoder via lamejs, loaded on first MP3 export. */
 export async function encodeMp3(buffer: AudioBuffer, kbps = 192, onProgress?: (ratio: number) => void): Promise<Uint8Array> {
-  const lame = (await import("lamejs")).default as unknown as {
+  const lame = (await import("@breezystack/lamejs")).default as unknown as {
     Mp3Encoder: new (channels: number, sampleRate: number, kbps: number) => {
       encodeBuffer: (l: Int16Array, r?: Int16Array) => Int8Array;
       flush: () => Int8Array;
