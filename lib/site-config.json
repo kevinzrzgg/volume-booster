@@ -166,6 +166,17 @@
       "navLabel": "Loudness Normalizer",
       "lastModified": "2026-12-07",
       "canonical": "/loudness-normalizer/"
+    },
+    {
+      "path": "/why-audio-clips/",
+      "contentKey": "why-audio-clips",
+      "role": "guide",
+      "title": "Why Audio Clips: Distortion Explained + Fix",
+      "description": "Learn what audio clipping is, why boosting gain past 0 dB causes distortion, and fix clipped files free in your browser — no upload, no install.",
+      "index": true,
+      "navLabel": "Why Audio Clips",
+      "lastModified": "2026-12-07",
+      "canonical": "/why-audio-clips/"
     }
   ],
   "nav": [
@@ -176,6 +187,10 @@
     {
       "label": "Loudness Normalizer",
       "href": "/loudness-normalizer/"
+    },
+    {
+      "label": "Why Audio Clips",
+      "href": "/why-audio-clips/"
     }
   ],
   "navGroups": [],
@@ -734,6 +749,10 @@
         {
           "label": "Loudness Normalizer",
           "href": "/loudness-normalizer/"
+        },
+        {
+          "label": "Why Audio Clips",
+          "href": "/why-audio-clips/"
         }
       ]
     },

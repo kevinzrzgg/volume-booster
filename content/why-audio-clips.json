@@ -1,0 +1,73 @@
+{
+  "title": "Why Audio Clips: Distortion Explained + Fix",
+  "description": "Learn what audio clipping is, why boosting gain past 0 dB causes distortion, and fix clipped files free in your browser — no upload, no install.",
+  "h1": "Why Audio Clips — and How to Fix It",
+  "heroText": "Clipping happens when a signal is pushed past its peak: the tops of the waveform get flattened, and that flattening is the harsh distortion you hear. The fix is to boost with a limiter that catches the peaks — which is exactly what the Volume Booster tool does, right in your browser.",
+  "ctas": [
+    {
+      "label": "Boost a file without clipping",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-clipping-works",
+      "title": "Gain, peaks and the limiter",
+      "body": "Every recording has a peak — its loudest instant, measured in decibels (dB). Digital audio has a hard ceiling at 0 dB: there is simply nowhere louder to go. When you apply gain and the loudest parts would pass 0 dB, they get shaved flat instead, and that shaving is clipping — the crackling, breaking-up distortion at the loud moments.",
+      "items": [
+        {
+          "title": "Gain is the multiplier",
+          "body": "Gain raises the whole file by the same amount. If a file already peaks close to 0 dB, almost any boost will clip it — the file has no headroom left."
+        },
+        {
+          "title": "The limiter is the safety net",
+          "body": "A limiter watches the peaks as gain is applied and holds them just under 0 dB, so the file gets louder overall while the loudest instants stop short of distortion."
+        }
+      ]
+    },
+    {
+      "id": "how-to-boost-safely",
+      "title": "Boost without clipping in three steps",
+      "body": "The tool does the hard part for you: the limiter is always on, so no setting you choose can produce a clipped output.",
+      "items": [
+        {
+          "title": "1. Choose your file",
+          "body": "Pick an audio or video file. Everything happens locally in your browser — the file never leaves your device."
+        },
+        {
+          "title": "2. Set the boost",
+          "body": "The tool shows the file's measured peak and a safe limit as you adjust. Push gain as far as you like up to the honest maximum of 600%; the limiter holds the peaks so louder never turns into broken."
+        },
+        {
+          "title": "3. Download",
+          "body": "Listen to the result, then download a louder, unclipped file as MP3 or WAV — both export without clipping."
+        }
+      ]
+    },
+    {
+      "id": "before-and-after",
+      "title": "A before-and-after you can see",
+      "body": "This is what a real file processed by the tool looks like. The meter reading below is from the tool's own output, not an illustration."
+    },
+    {
+      "id": "clipping-vs-loudness",
+      "title": "Clipping is not a loudness target",
+      "body": "Preventing clipping answers one question: how loud can this file get before it breaks? That is a different question from \"how loud should it be?\" — which is what [loudness normalization](/loudness-normalizer/) answers, bringing a file to a measured LUFS target. If you are preparing audio for a platform with a loudness spec, normalize first and boost after; the two work well together."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can clipping already in a file be repaired?",
+      "answer": "Not really. Once a waveform is flattened, the detail that was there is gone — a repair tool can only smooth the edges. Prevention is the practical fix: boost with a limiter so the clipping never happens in the first place."
+    },
+    {
+      "question": "How much gain is safe?",
+      "answer": "It depends on the file's peak: a quiet recording has room, one that already peaks near 0 dB has almost none. The tool shows the measured peak and a safe limit as you adjust, and the limiter makes the boost safe at any setting up to its maximum of 600%."
+    },
+    {
+      "question": "Do MP3 and WAV exports stay unclipped?",
+      "answer": "Yes. Both export formats come out of the same limited signal, so neither format reintroduces clipping. If you are weighing formats, WAV keeps the full quality; MP3 keeps the file small."
+    }
+  ]
+}

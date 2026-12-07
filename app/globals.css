@@ -1014,3 +1014,18 @@ main a.btn-primary {
   color: var(--ink-soft);
   grid-column: 1 / -1;
 }
+
+/* Before-and-after meter figure on the Why Audio Clips guide */
+.before-after-figure {
+  display: grid;
+  gap: 14px;
+  margin: 18px 0 0;
+}
+
+.before-after-figure .figure-label {
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-quiet);
+  margin: 0 0 6px;
+}
