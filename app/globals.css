@@ -162,6 +162,46 @@ select:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
   top: 0;
 }
 
+/* Header bar (site-head markup): brand left, nav right, one row */
+.site-head {
+  background: var(--surface);
+}
+
+.site-head-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  min-height: 56px;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.site-nav a {
+  color: var(--text-quiet);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 8px 2px;
+}
+
+.site-nav a:hover {
+  color: var(--text);
+}
+
+.site-nav a[aria-current="page"] {
+  color: var(--accent);
+}
+
+.ledstrip {
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--safe));
+}
+
 /* Header / footer */
 .site-header {
   background: var(--surface);
@@ -851,6 +891,53 @@ input[type=range]:focus-visible {
   .lede {
     order: 4;
     margin-top: 24px;
+  }
+}
+
+/* Phone: compress the header and hero so the boost console's primary
+   control sits inside the first viewport (390 x 844). Desktop untouched. */
+@media (max-width: 600px) {
+  .site-head-in {
+    min-height: 48px;
+  }
+
+  .brand {
+    font-size: 20px;
+  }
+
+  .brand .mark {
+    width: 24px;
+    height: 24px;
+  }
+
+  .site-nav {
+    gap: 14px;
+  }
+
+  .site-nav a {
+    font-size: 14px;
+    padding: 6px 2px;
+  }
+
+  .hero {
+    padding-block: 14px 0;
+  }
+
+  .hero h1 {
+    font-size: 40px;
+  }
+
+  .console {
+    padding: 16px;
+  }
+
+  .dropzone {
+    padding: 18px 16px;
+  }
+
+  .btn {
+    height: 44px;
+    padding: 0 20px;
   }
 }
 

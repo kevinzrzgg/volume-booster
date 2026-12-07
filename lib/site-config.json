@@ -764,5 +764,8 @@
       ]
     }
   ],
-  "footerNote": "Volume Booster is an independent free tool run by its owner, with no affiliation to Google, Chrome or any competitor named here. Boosted playback can be loud — listen at a safe volume. Reach us at hello@volumebooster.app or through the contact form."
+  "footerNote": "Volume Booster is an independent free tool run by its owner, with no affiliation to Google, Chrome or any competitor named here. Boosted playback can be loud — listen at a safe volume. Reach us at hello@volumebooster.app or through the contact form.",
+  "analyticsTags": {
+    "ga4": "G-42QTD6F8KX"
+  }
 }
