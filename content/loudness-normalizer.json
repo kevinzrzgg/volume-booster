@@ -1,0 +1,59 @@
+{
+  "title": "Loudness Normalizer – Normalize Audio Online Free",
+  "description": "Normalize audio loudness to an even, consistent level right in your browser. LUFS analysis, target presets, no upload, no clipping — free, nothing to install.",
+  "h1": "Loudness Normalizer",
+  "heroText": "Measure your file's loudness, apply gain to a target level, and download the normalized file — all in your browser, with the audio never leaving your device.",
+  "ctas": [
+    {
+      "label": "Normalize a file now",
+      "href": "/loudness-normalizer/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Normalize a file now",
+      "body": "The same on-device engine that powers our volume booster, preset here for loudness normalization. Drop in your file and it analyses the loudness in LUFS, applies the gain needed to hit your target, and hands you the download. The default target is −16 LUFS, and −14 LUFS is there as the preset for YouTube and podcasts. If pushing peaks past the safe ceiling, the limiter catches them — the tool warns you when the target would do that."
+    },
+    {
+      "id": "how-it-works",
+      "title": "Normalization vs. boosting",
+      "body": "A loudness normalizer is not the same as just turning things up. It measures how loud your file actually is — in LUFS, a loudness unit that mirrors how ears perceive level — and then evens out the gain so quiet and loud parts sit at one consistent level, and different files land at the same target. Boosting raises everything by the same amount; normalizing aims the whole file at a measured level."
+    },
+    {
+      "id": "no-clipping",
+      "title": "No clipping, no distortion",
+      "body": "Normalization is gain, and gain can push a file's peaks past the headroom a format allows — that's clipping, the harsh crackle of distortion. The limiter stays on here for exactly that reason: when the target would push peaks too high, it holds them back, so the output stays clean and free of distortion. The loudness measurement and the safe gain ceiling both come from the file itself, which is why the tool warns you rather than guessing."
+    },
+    {
+      "id": "privacy",
+      "title": "Your file stays on your device",
+      "body": "Analysis and gain are computed by your browser's own audio engine. The file is never uploaded, there's no account to make, and nothing to install — open the page, normalize, download."
+    },
+    {
+      "id": "limits",
+      "title": "What it works with",
+      "body": "It handles the common audio formats — MP3, WAV and the formats the home tool supports. Because the measurement and the safe ceiling come from the file itself, a very quiet file simply gets what gain its headroom allows; the tool tells you when the target you picked would exceed it."
+    },
+    {
+      "id": "next",
+      "title": "Ready to even out your file?",
+      "body": "Pick your target and [normalize it now](/loudness-normalizer/). If you'd rather just make a file as loud as possible instead of hitting a level, the [volume booster](/) does that; for video files the same booster takes the sound track of an MP4 or WebM, and raising a file's level as far as its headroom allows is exactly what the limiter is there to keep clean. To understand why loud files distort, the clipping section above explains it."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I target −16 or −14 LUFS?",
+      "answer": "−16 LUFS is a good general target for spoken audio shared across platforms; −14 LUFS is the preset for YouTube and podcast platforms that expect that level. Pick −14 when you know the destination expects it."
+    },
+    {
+      "question": "Does normalization change the audio quality?",
+      "answer": "No. Normalization changes the level, not the recording itself — no re-encoding of the sound, no filtering. The only thing standing between gain and quality is clipping, and the limiter prevents that."
+    },
+    {
+      "question": "When should I normalize instead of just boosting louder?",
+      "answer": "Normalize when you need the file to sit at a known, consistent level — matching episodes, meeting uploads, platform targets. Boost when a file is simply too quiet and you want it as loud as it safely gets."
+    }
+  ]
+}

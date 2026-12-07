@@ -90,7 +90,7 @@
     },
     {
       "question": "Will the result match streaming loudness?",
-      "answer": "No. Streaming platforms measure loudness in LUFS and set their own level. This tool raises your file's overall level and shows you the real peak numbers; it does not re-master it to a streaming target."
+      "answer": "No. Streaming platforms measure loudness in LUFS and set their own level. This tool raises your file's overall level and shows you the real peak numbers; it does not re-master it to a streaming target. To bring a file to a measured LUFS target such as −16 or −14, use the [loudness normalizer](/loudness-normalizer/)."
     }
   ],
   "schema": {
@@ -152,7 +152,7 @@
             "name": "Will the result match streaming loudness?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Streaming platforms measure loudness in LUFS and set their own level. This tool raises your file's overall level; it does not re-master it to a streaming target."
+              "text": "No. Streaming platforms measure loudness in LUFS and set their own level. This tool raises your file's overall level; it does not re-master it to a streaming target. To bring a file to a measured LUFS target such as −16 or −14, use the loudness normalizer."
             }
           }
         ]
