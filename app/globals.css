@@ -227,7 +227,8 @@ select:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
   text-decoration: none;
 }
 
-.brand .mark {
+.brand .mark,
+.brand .brand-logo {
   width: 28px;
   height: 28px;
   border-radius: 7px;
@@ -235,6 +236,7 @@ select:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
   display: grid;
   place-items: center;
   color: var(--ink);
+  flex-shrink: 0;
 }
 
 .nav {
@@ -727,13 +729,13 @@ input[type=range]:focus-visible {
 }
 
 .hero {
-  padding-block: var(--space-section) 0;
+  padding-block: 20px 0;
   width: 100%;
 }
 
 .hero h1 {
   margin: 0;
-  font-size: var(--step-display);
+  font-size: clamp(24px, 3.4vw, 48px);
   line-height: 1.02;
   text-transform: uppercase;
   letter-spacing: .01em;
@@ -742,7 +744,7 @@ input[type=range]:focus-visible {
 .lede {
   order: 2;
   max-width: 72ch;
-  margin: 20px 0 24px;
+  margin: 8px 0 12px;
   color: var(--text-quiet);
   font-size: var(--type-lead);
   line-height: 1.5;
@@ -885,12 +887,12 @@ input[type=range]:focus-visible {
 
   /* Keep the tool in the phone's first screen: the lede drops below it */
   .hero {
-    padding-block: 32px 0;
+    padding-block: 10px 0;
   }
 
   .lede {
     order: 4;
-    margin-top: 24px;
+    margin-top: 16px;
   }
 }
 
@@ -899,32 +901,45 @@ input[type=range]:focus-visible {
 @media (max-width: 600px) {
   .site-head-in {
     min-height: 48px;
+    flex-wrap: wrap;
+    row-gap: 2px;
+    padding-block: 6px;
   }
 
   .brand {
-    font-size: 20px;
+    font-size: 15px;
+    gap: 8px;
+    flex-shrink: 0;
+    white-space: nowrap;
+    margin-right: auto;
   }
 
-  .brand .mark {
-    width: 24px;
-    height: 24px;
+  .brand .mark,
+  .brand .brand-logo {
+    width: 22px;
+    height: 22px;
   }
 
   .site-nav {
-    gap: 14px;
+    gap: 10px;
   }
 
   .site-nav a {
-    font-size: 14px;
-    padding: 6px 2px;
+    font-size: 12px;
+    padding: 6px 0;
+    white-space: nowrap;
+  }
+
+  .brand span {
+    white-space: nowrap;
   }
 
   .hero {
-    padding-block: 14px 0;
+    padding-block: 8px 0;
   }
 
   .hero h1 {
-    font-size: 40px;
+    font-size: 24px;
   }
 
   .console {
