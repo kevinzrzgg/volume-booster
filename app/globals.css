@@ -177,8 +177,10 @@ select:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
 
 .site-nav {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: center;
-  gap: 20px;
+  gap: 8px 20px;
 }
 
 .site-nav a {

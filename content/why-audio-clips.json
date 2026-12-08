@@ -1,8 +1,8 @@
 {
-  "title": "Why Audio Clips: Distortion Explained + Fix",
-  "description": "Learn what audio clipping is, why boosting gain past 0 dB causes distortion, and fix clipped files free in your browser — no upload, no install.",
+  "title": "What Is Audio Clipping? Why It Happens and How to Fix It",
+  "description": "Audio clipping explained: why boosting gain past 0 dB flattens waveform peaks and distorts the sound, and how to fix it free in your browser — no upload, no install.",
   "h1": "Why Audio Clips — and How to Fix It",
-  "heroText": "Clipping happens when a signal is pushed past its peak: the tops of the waveform get flattened, and that flattening is the harsh distortion you hear. The fix is to boost with a limiter that catches the peaks — which is exactly what the Volume Booster tool does, right in your browser.",
+  "heroText": "Audio clipping happens when a signal is pushed past its peak: the tops of the waveform get flattened, and that flattening is the harsh distortion you hear. The fix is to boost with a limiter that catches the peaks — which is exactly what the Volume Booster tool does, right in your browser.",
   "ctas": [
     {
       "label": "Boost a file without clipping",
@@ -63,7 +63,7 @@
     },
     {
       "question": "How much gain is safe?",
-      "answer": "It depends on the file's peak: a quiet recording has room, one that already peaks near 0 dB has almost none. The tool shows the measured peak and a safe limit as you adjust, and the limiter makes the boost safe at any setting up to its maximum of 600%."
+      "answer": "It depends on the file's headroom. A recording that peaks at −12 dB has about 12 dB of room — roughly a 4× boost — before its peaks reach 0 dB; one that already peaks at −0.5 dB has almost none. Past that headroom the limiter compresses the peaks rather than flattening them, which is why every setting stays safe."
     },
     {
       "question": "Do MP3 and WAV exports stay unclipped?",
