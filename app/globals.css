@@ -346,8 +346,8 @@ select:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
 }
 
 .btn-primary[aria-disabled="true"] {
-  background: #5d4d22;
-  color: #d8c58e;
+  background: var(--accent);
+  color: #5d470c;
   cursor: not-allowed;
 }
 

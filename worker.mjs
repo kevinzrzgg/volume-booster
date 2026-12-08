@@ -158,10 +158,24 @@ async function handleContact(request, env) {
   if (!name || name.length > 120) return json({ error: "invalid_name" }, 400);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 200) return json({ error: "invalid_email" }, 400);
   if (!message || message.length > 4000) return json({ error: "invalid_message" }, 400);
+  // The owner's Studio inbox reads shipsite_contact_messages: one row per
+  // message, id "msg_" + 16 hex, path the page it was sent from, payload a
+  // JSON object with the form's fields, created_at an ISO time.
+  const id = "msg_" + Array.from({ length: 16 }, () => "0123456789abcdef"[Math.floor(Math.random() * 16)]).join("");
+  const refererPath = (() => {
+    try {
+      const referer = request.headers.get("referer");
+      return referer ? new URL(referer).pathname.slice(0, 200) : null;
+    } catch { return null; }
+  })();
+  const path = typeof body.path === "string" && body.path.length > 0 && body.path.length <= 200
+    ? body.path
+    : refererPath;
+  const payload = JSON.stringify({ name, email, message }).slice(0, 8000);
   await env.DB.prepare(
-    "INSERT INTO contact_messages (name, email, message) VALUES (?, ?, ?)"
-  ).bind(name, email, message).run();
-  return json({ ok: true }, 201);
+    "INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)"
+  ).bind(id, path, payload, new Date().toISOString()).run();
+  return json({ ok: true, id }, 201);
 }
 
 // POST /api/_site/events — the site's own anonymous event log. Browser-sent
