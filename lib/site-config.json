@@ -177,6 +177,17 @@
       "navLabel": "Why Audio Clips",
       "lastModified": "2026-12-07",
       "canonical": "/why-audio-clips/"
+    },
+    {
+      "path": "/make-audio-louder/",
+      "contentKey": "make-audio-louder",
+      "role": "tool_variant",
+      "title": "Make Audio Louder Online Free – No Upload",
+      "description": "Raise the volume of any audio or video file in your browser. Free, no account, no upload — the file never leaves your device. Preview before you download.",
+      "index": true,
+      "navLabel": "Make audio louder",
+      "lastModified": "2026-12-08",
+      "canonical": "/make-audio-louder/"
     }
   ],
   "nav": [
@@ -187,6 +198,10 @@
     {
       "label": "Loudness Normalizer",
       "href": "/loudness-normalizer/"
+    },
+    {
+      "label": "Make audio louder",
+      "href": "/make-audio-louder/"
     },
     {
       "label": "Why Audio Clips",
@@ -749,6 +764,10 @@
         {
           "label": "Loudness Normalizer",
           "href": "/loudness-normalizer/"
+        },
+        {
+          "label": "Make audio louder",
+          "href": "/make-audio-louder/"
         },
         {
           "label": "Why Audio Clips",

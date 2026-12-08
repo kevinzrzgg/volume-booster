@@ -70,7 +70,7 @@
     },
     {
       "question": "How much louder should I go?",
-      "answer": "Start at 150–200% and listen with the A/B switch. Each preset shows its gain in decibels: 150% is +3.5 dB, 200% is +6.0 dB, 300% is +9.5 dB. The tool also measures your file's own peak, so you can see exactly how close to the digital ceiling each setting puts you."
+      "answer": "Start at 150–200% and listen with the A/B switch. Each preset shows its gain in decibels: 150% is +3.5 dB, 200% is +6.0 dB, 300% is +9.5 dB. The tool also measures your file's own peak, so you can see exactly how close to the digital ceiling each setting puts you. New to boosting? [Make audio louder online](/make-audio-louder/) walks through the whole job step by step."
     },
     {
       "question": "Will the boosted file clip or distort?",
