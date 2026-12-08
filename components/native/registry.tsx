@@ -9,6 +9,9 @@ import AboutPage from "./AboutPage";
 import ContactPage from "./ContactPage";
 import PrivacyPage from "./PrivacyPage";
 import TermsPage from "./TermsPage";
+import LoudnessNormalizerPage from "./LoudnessNormalizerPage";
+import MakeAudioLouderPage from "./MakeAudioLouderPage";
+import WhyAudioClipsPage from "./WhyAudioClipsPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -26,5 +29,8 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/contact/": ContactPage,
   "/privacy/": PrivacyPage,
   "/terms/": TermsPage,
+  "/loudness-normalizer/": LoudnessNormalizerPage,
+  "/make-audio-louder/": MakeAudioLouderPage,
+  "/why-audio-clips/": WhyAudioClipsPage,
 };
 

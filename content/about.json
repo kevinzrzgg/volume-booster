@@ -19,7 +19,7 @@
     {
       "id": "what-it-does-not-do",
       "title": "What it does not do",
-      "body": "It does not edit or trim recordings, it does not change the volume of browser tabs or other apps, and there is no account: open the page and use it."
+      "body": "It does not edit or trim recordings, it does not change the volume of browser tabs or other apps, and there is no account: open the page and use it. What it can do as a preset is [loudness normalization](/loudness-normalizer/): bringing a file to a measured LUFS target instead of as loud as it gets."
     },
     {
       "id": "who-runs-it",

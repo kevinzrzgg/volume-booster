@@ -162,6 +162,46 @@ select:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
   top: 0;
 }
 
+/* Header bar (site-head markup): brand left, nav right, one row */
+.site-head {
+  background: var(--surface);
+}
+
+.site-head-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  min-height: 56px;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.site-nav a {
+  color: var(--text-quiet);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 8px 2px;
+}
+
+.site-nav a:hover {
+  color: var(--text);
+}
+
+.site-nav a[aria-current="page"] {
+  color: var(--accent);
+}
+
+.ledstrip {
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--safe));
+}
+
 /* Header / footer */
 .site-header {
   background: var(--surface);
@@ -187,7 +227,8 @@ select:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
   text-decoration: none;
 }
 
-.brand .mark {
+.brand .mark,
+.brand .brand-logo {
   width: 28px;
   height: 28px;
   border-radius: 7px;
@@ -195,6 +236,7 @@ select:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
   display: grid;
   place-items: center;
   color: var(--ink);
+  flex-shrink: 0;
 }
 
 .nav {
@@ -687,13 +729,13 @@ input[type=range]:focus-visible {
 }
 
 .hero {
-  padding-block: var(--space-section) 0;
+  padding-block: 20px 0;
   width: 100%;
 }
 
 .hero h1 {
   margin: 0;
-  font-size: var(--step-display);
+  font-size: clamp(24px, 3.4vw, 48px);
   line-height: 1.02;
   text-transform: uppercase;
   letter-spacing: .01em;
@@ -702,7 +744,7 @@ input[type=range]:focus-visible {
 .lede {
   order: 2;
   max-width: 72ch;
-  margin: 20px 0 24px;
+  margin: 8px 0 12px;
   color: var(--text-quiet);
   font-size: var(--type-lead);
   line-height: 1.5;
@@ -845,12 +887,72 @@ input[type=range]:focus-visible {
 
   /* Keep the tool in the phone's first screen: the lede drops below it */
   .hero {
-    padding-block: 32px 0;
+    padding-block: 10px 0;
   }
 
   .lede {
     order: 4;
-    margin-top: 24px;
+    margin-top: 16px;
+  }
+}
+
+/* Phone: compress the header and hero so the boost console's primary
+   control sits inside the first viewport (390 x 844). Desktop untouched. */
+@media (max-width: 600px) {
+  .site-head-in {
+    min-height: 48px;
+    flex-wrap: wrap;
+    row-gap: 2px;
+    padding-block: 6px;
+  }
+
+  .brand {
+    font-size: 15px;
+    gap: 8px;
+    flex-shrink: 0;
+    white-space: nowrap;
+    margin-right: auto;
+  }
+
+  .brand .mark,
+  .brand .brand-logo {
+    width: 22px;
+    height: 22px;
+  }
+
+  .site-nav {
+    gap: 10px;
+  }
+
+  .site-nav a {
+    font-size: 12px;
+    padding: 6px 0;
+    white-space: nowrap;
+  }
+
+  .brand span {
+    white-space: nowrap;
+  }
+
+  .hero {
+    padding-block: 8px 0;
+  }
+
+  .hero h1 {
+    font-size: 24px;
+  }
+
+  .console {
+    padding: 16px;
+  }
+
+  .dropzone {
+    padding: 18px 16px;
+  }
+
+  .btn {
+    height: 44px;
+    padding: 0 20px;
   }
 }
 
@@ -911,4 +1013,19 @@ main a.btn-primary {
   font-size: 13px;
   color: var(--ink-soft);
   grid-column: 1 / -1;
+}
+
+/* Before-and-after meter figure on the Why Audio Clips guide */
+.before-after-figure {
+  display: grid;
+  gap: 14px;
+  margin: 18px 0 0;
+}
+
+.before-after-figure .figure-label {
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-quiet);
+  margin: 0 0 6px;
 }
