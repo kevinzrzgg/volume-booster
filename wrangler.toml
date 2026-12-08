@@ -45,7 +45,6 @@ NEXT_PUBLIC_SITE_URL = "https://prj-a4a5b4b5-2f2-volume-booster.shipsite-preview
 binding = "DB"
 database_name = "volume-booster-preview"
 database_id = "711667ee-0a3f-4c0a-a2b7-5e4e4dbd9d9c"
-SHIPSITE_ENVIRONMENT = "preview"
 
 [env.production]
 name = "shipsite-site-prj-a4a5b4b5-2f2-volume-booster"

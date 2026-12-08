@@ -23,6 +23,7 @@ export default function ContactForm({ action }: { action: string }) {
           name: String(data.get("name") ?? ""),
           email: String(data.get("email") ?? ""),
           message: String(data.get("message") ?? ""),
+          path: window.location.pathname,
         }),
       });
       const body = (await response.json().catch(() => null)) as { error?: string } | null;

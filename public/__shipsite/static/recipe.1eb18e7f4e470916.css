@@ -13,7 +13,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[
 .btn:active{transform:scale(.97)}
 .btn-primary{background:var(--accent);color:var(--ink)}
 .btn-primary:hover{background:#ffc14d}
-.btn-primary[aria-disabled="true"]{background:#5d4d22;color:#d8c58e;cursor:not-allowed}
+.btn-primary[aria-disabled="true"]{background:var(--accent);color:#5d470c;cursor:not-allowed}
 .btn-ghost{background:transparent;color:var(--text);border:2px solid var(--edge)}
 .btn-ghost:hover{border-color:var(--text)}
 .btn-ghost[data-playing="true"]{border-color:var(--accent);color:var(--accent)}
