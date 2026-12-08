@@ -409,19 +409,6 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
         data-state={phase === "idle" ? "idle" : error ? "runtime_error" : decoded ? "success" : "busy"}
       >
         <div className="console-left">
-          <input
-            ref={fileInputRef}
-            id="source"
-            name="source"
-            data-tool-input="source"
-            type="file"
-            accept="audio/*,video/*"
-            onChange={(e) => {
-              const f = e.target.files?.[0];
-              if (f) void decode(f);
-            }}
-            hidden
-          />
           <div
             className={`dropzone ${dragOver ? "drag-over" : ""} ${decoded ? "dz-loaded" : ""}`}
             onDragOver={(e) => {
@@ -430,7 +417,7 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
             }}
             onDragLeave={() => setDragOver(false)}
             onClick={(e) => {
-              if (e.target !== e.currentTarget) return; // label/button handles its own
+              if (e.target !== e.currentTarget) return;
               fileInputRef.current?.click();
             }}
             onDrop={(e) => {
@@ -442,9 +429,20 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
           >
             <p className="drop-title">{fileName || t.dropTitle}</p>
             <p className="drop-hint">{decoded ? (fileKind === "video" ? t.videoNote : t.dropHint) : t.dropHint}</p>
-            <label htmlFor="source" className="btn btn-ghost">
-              {decoded ? t.dropChange : t.dropButton}
-            </label>
+            <input
+              ref={fileInputRef}
+              id="source"
+              name="source"
+              data-tool-input="source"
+              type="file"
+              accept="audio/*,video/*"
+              className="file-input"
+              aria-label={decoded ? t.dropChange : t.dropButton}
+              onChange={(e) => {
+                const f = e.target.files?.[0];
+                if (f) void decode(f);
+              }}
+            />
             {!decoded && (
               <button type="button" className="linklike" data-shipsite-example="" onClick={() => void loadSample()}>
                 {t.trySample}
