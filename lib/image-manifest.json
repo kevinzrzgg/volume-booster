@@ -35,6 +35,32 @@
       }
     ]
   },
+  "/images/clipping-wave.png": {
+    "width": 1280,
+    "height": 800,
+    "variants": [
+      {
+        "src": "/images/derived/clipping-wave.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/clipping-wave.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/clipping-wave.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/clipping-wave.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  },
   "/images/concert-phone.png": {
     "width": 1880,
     "height": 1255,
@@ -107,6 +133,32 @@
       }
     ]
   },
+  "/images/formats-row.png": {
+    "width": 1280,
+    "height": 800,
+    "variants": [
+      {
+        "src": "/images/derived/formats-row.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/formats-row.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/formats-row.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/formats-row.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  },
   "/images/headphones-laptop.png": {
     "width": 867,
     "height": 1300,
@@ -119,6 +171,84 @@
       {
         "src": "/images/derived/headphones-laptop.w480.webp",
         "width": 480,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/loudness-meter.png": {
+    "width": 1280,
+    "height": 800,
+    "variants": [
+      {
+        "src": "/images/derived/loudness-meter.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/loudness-meter.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/loudness-meter.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/loudness-meter.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/mixer-faders.png": {
+    "width": 1280,
+    "height": 800,
+    "variants": [
+      {
+        "src": "/images/derived/mixer-faders.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/mixer-faders.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/mixer-faders.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/mixer-faders.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/phone-loudness-card.png": {
+    "width": 1280,
+    "height": 800,
+    "variants": [
+      {
+        "src": "/images/derived/phone-loudness-card.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/phone-loudness-card.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/phone-loudness-card.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/phone-loudness-card.w960.webp",
+        "width": 960,
         "format": "webp"
       }
     ]
@@ -155,6 +285,58 @@
       {
         "src": "/images/derived/quiet-recording.w1440.webp",
         "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/volume-slider-ui.png": {
+    "width": 1280,
+    "height": 800,
+    "variants": [
+      {
+        "src": "/images/derived/volume-slider-ui.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/volume-slider-ui.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/volume-slider-ui.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/volume-slider-ui.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/waveform-ceiling.png": {
+    "width": 1280,
+    "height": 800,
+    "variants": [
+      {
+        "src": "/images/derived/waveform-ceiling.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/waveform-ceiling.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/waveform-ceiling.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/waveform-ceiling.w960.webp",
+        "width": 960,
         "format": "webp"
       }
     ]

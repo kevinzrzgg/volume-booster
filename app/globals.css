@@ -1087,3 +1087,25 @@ main a.btn-primary {
   color: var(--text-quiet);
   margin: 0 0 6px;
 }
+
+/* Skip to main content: hidden until keyboard focus, always the first
+   tabbable element on the page (accessibility). */
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -48px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--panel, #1a231d);
+  color: var(--text-strong, #f2f5f0);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 120ms ease;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  top: 12px;
+}

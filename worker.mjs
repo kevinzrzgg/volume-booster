@@ -205,9 +205,21 @@ async function handleEvents(request, env) {
   }
   const path = typeof body.path === "string" ? body.path.slice(0, 200) : null;
   const id = "evt_" + Array.from({ length: 16 }, () => "0123456789abcdef"[Math.floor(Math.random() * 16)]).join("");
-  await env.DB.prepare("INSERT INTO shipsite_events (id, name, props, path) VALUES (?, ?, ?, ?)")
-    .bind(id, name, props, path)
-    .run();
+  const insert = () =>
+    env.DB.prepare("INSERT INTO shipsite_events (id, name, props, path) VALUES (?, ?, ?, ?)")
+      .bind(id, name, props, path)
+      .run();
+  try {
+    await insert();
+  } catch (err) {
+    // A fresh D1 may not have the events table yet (e.g. a smoke environment
+    // that has not had migrations applied): create it and retry once rather
+    // than answering a visitor's first event with a 500.
+    if (!/no such table/i.test(String(err))) throw err;
+    await env.DB.prepare("CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, props TEXT, path TEXT, created_at TEXT NOT NULL DEFAULT (datetime('now')))").run();
+    await env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_shipsite_events_name ON shipsite_events (name, created_at)").run();
+    await insert();
+  }
   return json({ ok: true }, 201);
 }
 

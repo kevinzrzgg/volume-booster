@@ -1,177 +1,402 @@
 {
-  "version": 1,
-  "updatedAt": "2026-12-06T12:41:51.214Z",
-  "assets": {
-    "/images/about-studio.png": {
-      "path": "/images/about-studio.png",
-      "width": 1880,
-      "height": 1253,
-      "orientation": "landscape",
-      "dominantColors": [
-        "#2a2b2c",
-        "#383938",
-        "#414345",
-        "#616355",
-        "#959178"
-      ],
-      "contentDescription": "A green laptop, bright green headphones, a computer mouse, and a clay cup with a metal straw arranged on a table covered with a blue heart-patterned cloth, in an outdoor daylight setting.",
-      "subjectTags": [
-        "laptop",
-        "headphones",
-        "desk",
-        "workspace",
-        "outdoor",
-        "daylight"
-      ],
-      "composition": "full-scene",
-      "textDensity": "none",
-      "qualityScore": 82,
-      "suitableRoles": [
-        "hero-subject",
-        "section-media",
-        "gallery-media",
-        "atmospheric-background"
-      ],
-      "usage": "page",
-      "annotator": "vlm",
-      "annotatedAt": "2026-12-06T12:41:51.214Z",
-      "sourceEtag": "42b188d47535da2af194bf6660ac0e99"
-    },
-    "/images/concert-phone.png": {
-      "path": "/images/concert-phone.png",
-      "width": 1880,
-      "height": 1255,
-      "orientation": "landscape",
-      "dominantColors": [
-        "#040609",
-        "#1b1416",
-        "#251919",
-        "#391a1a",
-        "#050d11"
-      ],
-      "contentDescription": "A hand holds a phone recording a dimly lit concert stage; blurred audience members also hold up phones amid red and teal stage lighting.",
-      "subjectTags": [
-        "concert",
-        "smartphone",
-        "recording",
-        "crowd",
-        "stage-lights"
-      ],
-      "composition": "full-scene",
-      "textDensity": "some",
-      "qualityScore": 82,
-      "suitableRoles": [
-        "hero-subject",
-        "section-media",
-        "gallery-media",
-        "atmospheric-background"
-      ],
-      "usage": "page",
-      "annotator": "vlm",
-      "annotatedAt": "2026-12-06T12:41:51.214Z",
-      "sourceEtag": "f4e1fdf32ac22d8dadd8226b3de917f5"
-    },
-    "/images/console-faders.png": {
-      "path": "/images/console-faders.png",
-      "width": 1820,
-      "height": 1300,
-      "orientation": "landscape",
-      "dominantColors": [
-        "#79635a",
-        "#8d7467",
-        "#957668",
-        "#6c5852",
-        "#876e62"
-      ],
-      "contentDescription": "Close-up of mixing console faders with numeric scale markings, blurred buttons and red and green indicator lights in the background.",
-      "subjectTags": [
-        "audio",
-        "mixing-console",
-        "faders",
-        "music-equipment",
-        "close-up"
-      ],
-      "composition": "full-scene",
-      "textDensity": "some",
-      "qualityScore": 85,
-      "suitableRoles": [
-        "section-media",
-        "gallery-media",
-        "atmospheric-background"
-      ],
-      "usage": "page",
-      "annotator": "vlm",
-      "annotatedAt": "2026-12-06T12:41:51.214Z",
-      "sourceEtag": "89be7d9b4432b49ee0a72d94f7dd2355"
-    },
-    "/images/headphones-laptop.png": {
-      "path": "/images/headphones-laptop.png",
-      "width": 867,
-      "height": 1300,
-      "orientation": "portrait",
-      "dominantColors": [
-        "#091215",
-        "#1d2426",
-        "#5a5b5b",
-        "#9c9794",
-        "#76756c"
-      ],
-      "contentDescription": "Black over-ear headphones rest beside an open laptop on a light wooden desk, with a potted snake plant and white railing behind.",
-      "subjectTags": [
-        "headphones",
-        "laptop",
-        "desk",
-        "plant",
-        "workspace"
-      ],
-      "composition": "full-scene",
-      "textDensity": "none",
-      "qualityScore": 85,
-      "suitableRoles": [
-        "section-media",
-        "gallery-media",
-        "atmospheric-background"
-      ],
-      "usage": "page",
-      "annotator": "vlm",
-      "annotatedAt": "2026-12-06T12:41:51.214Z",
-      "sourceEtag": "a619f11b4ec9c9fdd453f8bbdcb6a417"
-    },
-    "/images/quiet-recording.png": {
-      "path": "/images/quiet-recording.png",
-      "width": 1880,
-      "height": 1253,
-      "orientation": "landscape",
-      "dominantColors": [
-        "#b4b8b3",
-        "#b2b3ac",
-        "#c7cccb",
-        "#a79485",
-        "#b9c4be"
-      ],
-      "contentDescription": "A bearded man in a navy blazer leans on a wooden railing in a modern office atrium, speaking a voice memo into a phone held near his mouth.",
-      "subjectTags": [
-        "person",
-        "smartphone",
-        "voice-memo",
-        "office",
-        "business"
-      ],
-      "composition": "full-scene",
-      "textDensity": "none",
-      "qualityScore": 90,
-      "suitableRoles": [
-        "hero-subject",
-        "section-media",
-        "gallery-media"
-      ],
-      "usage": "page",
-      "annotator": "vlm",
-      "annotatedAt": "2026-12-06T12:41:51.214Z",
-      "sourceEtag": "6b4349b82d376abba591a78f2653e36e"
-    }
+ "version": 1,
+ "updatedAt": "2026-12-09T18:43:47.094Z",
+ "assets": {
+  "/images/about-studio.png": {
+   "path": "/images/about-studio.png",
+   "width": 1880,
+   "height": 1253,
+   "orientation": "landscape",
+   "dominantColors": [
+    "#2a2b2c",
+    "#383938",
+    "#414345",
+    "#616355",
+    "#959178"
+   ],
+   "contentDescription": "A green laptop, bright green headphones, a computer mouse, and a clay cup with a metal straw arranged on a table covered with a blue heart-patterned cloth, in an outdoor daylight setting.",
+   "subjectTags": [
+    "laptop",
+    "headphones",
+    "desk",
+    "workspace",
+    "outdoor",
+    "daylight"
+   ],
+   "composition": "full-scene",
+   "textDensity": "none",
+   "qualityScore": 82,
+   "suitableRoles": [
+    "hero-subject",
+    "section-media",
+    "gallery-media",
+    "atmospheric-background"
+   ],
+   "usage": "page",
+   "annotator": "vlm",
+   "annotatedAt": "2026-12-06T12:41:51.214Z",
+   "sourceEtag": "42b188d47535da2af194bf6660ac0e99"
   },
-  "vision": {
-    "lastVlmSuccessAt": "2026-12-06T12:41:51.214Z"
+  "/images/concert-phone.png": {
+   "path": "/images/concert-phone.png",
+   "width": 1880,
+   "height": 1255,
+   "orientation": "landscape",
+   "dominantColors": [
+    "#040609",
+    "#1b1416",
+    "#251919",
+    "#391a1a",
+    "#050d11"
+   ],
+   "contentDescription": "A hand holds a phone recording a dimly lit concert stage; blurred audience members also hold up phones amid red and teal stage lighting.",
+   "subjectTags": [
+    "concert",
+    "smartphone",
+    "recording",
+    "crowd",
+    "stage-lights"
+   ],
+   "composition": "full-scene",
+   "textDensity": "some",
+   "qualityScore": 82,
+   "suitableRoles": [
+    "hero-subject",
+    "section-media",
+    "gallery-media",
+    "atmospheric-background"
+   ],
+   "usage": "page",
+   "annotator": "vlm",
+   "annotatedAt": "2026-12-06T12:41:51.214Z",
+   "sourceEtag": "f4e1fdf32ac22d8dadd8226b3de917f5"
+  },
+  "/images/console-faders.png": {
+   "path": "/images/console-faders.png",
+   "width": 1820,
+   "height": 1300,
+   "orientation": "landscape",
+   "dominantColors": [
+    "#79635a",
+    "#8d7467",
+    "#957668",
+    "#6c5852",
+    "#876e62"
+   ],
+   "contentDescription": "Close-up of mixing console faders with numeric scale markings, blurred buttons and red and green indicator lights in the background.",
+   "subjectTags": [
+    "audio",
+    "mixing-console",
+    "faders",
+    "music-equipment",
+    "close-up"
+   ],
+   "composition": "full-scene",
+   "textDensity": "some",
+   "qualityScore": 85,
+   "suitableRoles": [
+    "section-media",
+    "gallery-media",
+    "atmospheric-background"
+   ],
+   "usage": "page",
+   "annotator": "vlm",
+   "annotatedAt": "2026-12-06T12:41:51.214Z",
+   "sourceEtag": "89be7d9b4432b49ee0a72d94f7dd2355"
+  },
+  "/images/headphones-laptop.png": {
+   "path": "/images/headphones-laptop.png",
+   "width": 867,
+   "height": 1300,
+   "orientation": "portrait",
+   "dominantColors": [
+    "#091215",
+    "#1d2426",
+    "#5a5b5b",
+    "#9c9794",
+    "#76756c"
+   ],
+   "contentDescription": "Black over-ear headphones rest beside an open laptop on a light wooden desk, with a potted snake plant and white railing behind.",
+   "subjectTags": [
+    "headphones",
+    "laptop",
+    "desk",
+    "plant",
+    "workspace"
+   ],
+   "composition": "full-scene",
+   "textDensity": "none",
+   "qualityScore": 85,
+   "suitableRoles": [
+    "section-media",
+    "gallery-media",
+    "atmospheric-background"
+   ],
+   "usage": "page",
+   "annotator": "vlm",
+   "annotatedAt": "2026-12-06T12:41:51.214Z",
+   "sourceEtag": "a619f11b4ec9c9fdd453f8bbdcb6a417"
+  },
+  "/images/quiet-recording.png": {
+   "path": "/images/quiet-recording.png",
+   "width": 1880,
+   "height": 1253,
+   "orientation": "landscape",
+   "dominantColors": [
+    "#b4b8b3",
+    "#b2b3ac",
+    "#c7cccb",
+    "#a79485",
+    "#b9c4be"
+   ],
+   "contentDescription": "A bearded man in a navy blazer leans on a wooden railing in a modern office atrium, speaking a voice memo into a phone held near his mouth.",
+   "subjectTags": [
+    "person",
+    "smartphone",
+    "voice-memo",
+    "office",
+    "business"
+   ],
+   "composition": "full-scene",
+   "textDensity": "none",
+   "qualityScore": 90,
+   "suitableRoles": [
+    "hero-subject",
+    "section-media",
+    "gallery-media"
+   ],
+   "usage": "page",
+   "annotator": "vlm",
+   "annotatedAt": "2026-12-06T12:41:51.214Z",
+   "sourceEtag": "6b4349b82d376abba591a78f2653e36e"
+  },
+  "/images/volume-slider-ui.png": {
+   "path": "/images/volume-slider-ui.png",
+   "width": 1280,
+   "height": 800,
+   "orientation": "landscape",
+   "dominantColors": [
+    "#1a231d",
+    "#2a3a2e",
+    "#6f7d72",
+    "#a8c7a1",
+    "#e8efe6"
+   ],
+   "contentDescription": "A vector-style product graphic of the boost control: one slider, a decibel readout and a play button.",
+   "subjectTags": [
+    "ui",
+    "slider",
+    "volume",
+    "panel",
+    "dark-green"
+   ],
+   "composition": "full-scene",
+   "textDensity": "none",
+   "qualityScore": 88,
+   "suitableRoles": [
+    "hero-subject",
+    "section-media",
+    "gallery-media",
+    "promo-source"
+   ],
+   "usage": "asset-pool",
+   "annotator": "code",
+   "annotatedAt": "2026-12-09T18:43:47.093Z"
+  },
+  "/images/waveform-ceiling.png": {
+   "path": "/images/waveform-ceiling.png",
+   "width": 1280,
+   "height": 800,
+   "orientation": "landscape",
+   "dominantColors": [
+    "#1a231d",
+    "#2a3a2e",
+    "#6f7d72",
+    "#a8c7a1",
+    "#e8efe6"
+   ],
+   "contentDescription": "A vector-style diagram of a waveform pushing against the digital ceiling.",
+   "subjectTags": [
+    "waveform",
+    "clipping",
+    "loudness",
+    "diagram"
+   ],
+   "composition": "full-scene",
+   "textDensity": "none",
+   "qualityScore": 88,
+   "suitableRoles": [
+    "hero-subject",
+    "section-media",
+    "gallery-media",
+    "promo-source"
+   ],
+   "usage": "asset-pool",
+   "annotator": "code",
+   "annotatedAt": "2026-12-09T18:43:47.093Z"
+  },
+  "/images/phone-loudness-card.png": {
+   "path": "/images/phone-loudness-card.png",
+   "width": 1280,
+   "height": 800,
+   "orientation": "landscape",
+   "dominantColors": [
+    "#1a231d",
+    "#2a3a2e",
+    "#6f7d72",
+    "#a8c7a1",
+    "#e8efe6"
+   ],
+   "contentDescription": "A vector-style phone mockup of the result share card.",
+   "subjectTags": [
+    "smartphone",
+    "share-card",
+    "waveform",
+    "mockup"
+   ],
+   "composition": "full-scene",
+   "textDensity": "none",
+   "qualityScore": 88,
+   "suitableRoles": [
+    "hero-subject",
+    "section-media",
+    "gallery-media",
+    "promo-source"
+   ],
+   "usage": "asset-pool",
+   "annotator": "code",
+   "annotatedAt": "2026-12-09T18:43:47.093Z"
+  },
+  "/images/mixer-faders.png": {
+   "path": "/images/mixer-faders.png",
+   "width": 1280,
+   "height": 800,
+   "orientation": "landscape",
+   "dominantColors": [
+    "#1a231d",
+    "#2a3a2e",
+    "#6f7d72",
+    "#a8c7a1",
+    "#e8efe6"
+   ],
+   "contentDescription": "A vector-style graphic of mixer fader rows.",
+   "subjectTags": [
+    "mixer",
+    "faders",
+    "console",
+    "audio"
+   ],
+   "composition": "full-scene",
+   "textDensity": "none",
+   "qualityScore": 88,
+   "suitableRoles": [
+    "hero-subject",
+    "section-media",
+    "gallery-media",
+    "promo-source"
+   ],
+   "usage": "asset-pool",
+   "annotator": "code",
+   "annotatedAt": "2026-12-09T18:43:47.094Z"
+  },
+  "/images/loudness-meter.png": {
+   "path": "/images/loudness-meter.png",
+   "width": 1280,
+   "height": 800,
+   "orientation": "landscape",
+   "dominantColors": [
+    "#1a231d",
+    "#2a3a2e",
+    "#6f7d72",
+    "#a8c7a1",
+    "#e8efe6"
+   ],
+   "contentDescription": "A vector-style before and after loudness meter graphic.",
+   "subjectTags": [
+    "meter",
+    "loudness",
+    "comparison",
+    "diagram"
+   ],
+   "composition": "full-scene",
+   "textDensity": "none",
+   "qualityScore": 88,
+   "suitableRoles": [
+    "hero-subject",
+    "section-media",
+    "gallery-media",
+    "promo-source"
+   ],
+   "usage": "asset-pool",
+   "annotator": "code",
+   "annotatedAt": "2026-12-09T18:43:47.094Z"
+  },
+  "/images/formats-row.png": {
+   "path": "/images/formats-row.png",
+   "width": 1280,
+   "height": 800,
+   "orientation": "landscape",
+   "dominantColors": [
+    "#1a231d",
+    "#2a3a2e",
+    "#6f7d72",
+    "#a8c7a1",
+    "#e8efe6"
+   ],
+   "contentDescription": "A vector-style graphic of supported audio and video format chips.",
+   "subjectTags": [
+    "formats",
+    "chips",
+    "ui",
+    "grid"
+   ],
+   "composition": "full-scene",
+   "textDensity": "light",
+   "qualityScore": 88,
+   "suitableRoles": [
+    "hero-subject",
+    "section-media",
+    "gallery-media",
+    "promo-source"
+   ],
+   "usage": "asset-pool",
+   "annotator": "code",
+   "annotatedAt": "2026-12-09T18:43:47.094Z"
+  },
+  "/images/clipping-wave.png": {
+   "path": "/images/clipping-wave.png",
+   "width": 1280,
+   "height": 800,
+   "orientation": "landscape",
+   "dominantColors": [
+    "#1a231d",
+    "#2a3a2e",
+    "#6f7d72",
+    "#a8c7a1",
+    "#e8efe6"
+   ],
+   "contentDescription": "A vector-style close-up diagram of clipped wave peaks.",
+   "subjectTags": [
+    "waveform",
+    "clipping",
+    "diagram",
+    "sine"
+   ],
+   "composition": "full-scene",
+   "textDensity": "none",
+   "qualityScore": 88,
+   "suitableRoles": [
+    "hero-subject",
+    "section-media",
+    "gallery-media",
+    "promo-source"
+   ],
+   "usage": "asset-pool",
+   "annotator": "code",
+   "annotatedAt": "2026-12-09T18:43:47.094Z"
   }
+ },
+ "vision": {
+  "lastVlmSuccessAt": "2026-12-06T12:41:51.214Z"
+ }
 }
