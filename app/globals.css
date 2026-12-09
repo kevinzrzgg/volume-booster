@@ -322,6 +322,28 @@ select:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
   text-decoration: underline;
 }
 
+/* Hero call-to-action row: one group, buttons at one height on every width */
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: stretch;
+  margin-top: 20px;
+}
+
+.cta-row .btn-primary,
+.cta-row .btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  font-weight: 600;
+  min-height: 48px;
+  padding: 0 28px;
+  border-radius: var(--radius-btn);
+  text-decoration: none;
+}
+
 /* Buttons */
 .btn {
   font: inherit;
