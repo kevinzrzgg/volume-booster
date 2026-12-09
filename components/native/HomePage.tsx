@@ -34,7 +34,7 @@ export default function HomePage({ content }: NativeRouteProps) {
               <ol className="steps">
                 {section.steps.map((step, index) => (
                   <li key={step.title ?? index}>
-                    <strong>{step.title}</strong>
+                    <strong>{step.title}</strong>{" "}
                     {step.body ? <span>{md(step.body)}</span> : null}
                   </li>
                 ))}

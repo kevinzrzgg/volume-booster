@@ -21,7 +21,7 @@ export default function AboutPage({ content }: NativeRouteProps) {
               <ol className="steps">
                 {section.steps.map((step, index) => (
                   <li key={step.title ?? index}>
-                    <strong>{step.title}</strong>
+                    <strong>{step.title}</strong>{" "}
                     {step.body ? <span>{md(step.body)}</span> : null}
                   </li>
                 ))}
@@ -31,7 +31,7 @@ export default function AboutPage({ content }: NativeRouteProps) {
               <ul className="point-list">
                 {section.items.map((item, index) => (
                   <li key={item.title ?? index}>
-                    <strong>{item.title}</strong>
+                    <strong>{item.title}</strong>{" "}
                     {item.body ? <span>{md(item.body)}</span> : null}
                   </li>
                 ))}
