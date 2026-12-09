@@ -1,13 +1,11 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { md } from "@/components/site/md";
 import Link from "next/link";
-import VolumeBoosterTool from "./VolumeBoosterTool";
-import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 
-/** Make Audio Louder: the on-device gain + limiter engine, preset for making quiet files louder. */
+/** Make Audio Louder: the guide. It teaches the task and hands the reader to
+ * the tool, which lives in one place on the homepage (/#tool). */
 export default function MakeAudioLouderPage({ content }: NativeRouteProps) {
-  const t = uiStringsFor("en");
   return (
     <>
       <SiteHeader />
@@ -22,8 +20,10 @@ export default function MakeAudioLouderPage({ content }: NativeRouteProps) {
             <h2 id={`${section.id}-title`}>{section.title}</h2>
             {section.body ? <p className="prose-p">{md(section.body)}</p> : null}
             {section.id === "tool" ? (
-              <div className="console" data-tool="volume-booster">
-                <VolumeBoosterTool t={t} />
+              <div className="cta-row">
+                <Link className="btn-primary" href="/#tool">
+                  Choose a file first
+                </Link>
               </div>
             ) : null}
             {section.items?.length ? (
@@ -56,6 +56,14 @@ export default function MakeAudioLouderPage({ content }: NativeRouteProps) {
             </div>
           </section>
         ) : null}
+        <section className="section closing" aria-label="Start boosting">
+          <p className="prose-p">Convinced? Pick a file and hear the louder result before you download it.</p>
+          <div className="cta-row">
+            <Link className="btn-primary" href="/#tool">
+              Choose a file first
+            </Link>
+          </div>
+        </section>
         </article>
       </main>
       <SiteFooter />
