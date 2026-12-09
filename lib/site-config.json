@@ -188,6 +188,17 @@
       "navLabel": "Make audio louder",
       "lastModified": "2026-12-08",
       "canonical": "/make-audio-louder/"
+    },
+    {
+      "path": "/extension-or-online/",
+      "contentKey": "extension-or-online",
+      "role": "compare",
+      "title": "Volume Booster Extension vs Online Tool: Which One Do You Need",
+      "description": "A browser extension boosts tab playback only; an online volume booster fixes quiet files you can download. Compare both and pick the right one for your job.",
+      "index": true,
+      "navLabel": "Extension or online",
+      "lastModified": "2026-12-09",
+      "canonical": "/extension-or-online/"
     }
   ],
   "nav": [
@@ -772,6 +783,10 @@
         {
           "label": "Why Audio Clips",
           "href": "/why-audio-clips/"
+        },
+        {
+          "label": "Extension or online",
+          "href": "/extension-or-online/"
         }
       ]
     },
