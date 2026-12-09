@@ -2,13 +2,13 @@
   "title": "Make Audio Louder Online Free – No Upload",
   "description": "Raise the volume of any audio or video file in your browser. Free, no account, no upload — the file never leaves your device. Preview before you download.",
   "h1": "Make Audio Louder Online — Free, No Upload",
-  "heroText": "Raise the volume of any audio or video file right in your browser. Your file never leaves your device — no upload, no account, no watermark, and free to use as much as you like. Hear the louder result before you download it.",
+  "heroText": "Raise the volume of any audio or video file right in your browser — no upload, no account, free. Hear the louder result before you download it.",
   "ctas": [],
   "sections": [
     {
       "id": "tool",
       "title": "Boost the volume now",
-      "body": "This is the site's on-device gain and limiter engine, preset for making quiet files louder. Pick a file, move the gain, and listen to the result before you commit to a download. Nothing is uploaded — the boosting happens inside your browser."
+      "body": "The tool lives on the homepage: choose a file, set the gain, listen, and download the louder result — nothing is uploaded."
     },
     {
       "id": "how-to",
@@ -51,7 +51,7 @@
     {
       "id": "next",
       "title": "Ready to turn it up?",
-      "body": "Scroll back to the tool, drop in your file, and [boost it now](#tool) — you'll hear the difference before you download."
+      "body": "Open the [tool](/#tool), drop in your file, and boost it now — you'll hear the difference before you download."
     }
   ],
   "faq": [
