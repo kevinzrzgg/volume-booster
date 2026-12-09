@@ -1,5 +1,6 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { md } from "@/components/site/md";
+import Link from "next/link";
 import VolumeBoosterTool from "./VolumeBoosterTool";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
@@ -36,6 +37,12 @@ export default function MakeAudioLouderPage({ content }: NativeRouteProps) {
             ) : null}
           </section>
         ))}
+        <section className="section closing" aria-label="Related page">
+          <p className="prose-p">
+            Deciding between a browser extension and an online tool?{" "}
+            <Link href="/extension-or-online/">Volume Booster extension or online tool</Link> compares both.
+          </p>
+        </section>
         {content.faq?.length ? (
           <section className="section" aria-labelledby="faq-title">
             <h2 id="faq-title">Questions about making audio louder</h2>

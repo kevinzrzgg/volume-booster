@@ -1,5 +1,6 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { md } from "@/components/site/md";
+import Link from "next/link";
 import type { NativeRouteProps } from "./registry";
 
 /** Why Audio Clips: the guide page on what clipping is, why gain past 0 dB
@@ -86,6 +87,10 @@ export default function WhyAudioClipsPage({ content }: NativeRouteProps) {
             <a className="btn-primary" href={primaryCta?.href ?? "/"}>
               {primaryCta?.label ?? "Boost a file now"}
             </a>
+          </p>
+          <p className="prose-p">
+            Working out whether a browser extension or an online tool is right for your job?{" "}
+            <Link href="/extension-or-online/">Volume Booster extension or online tool</Link> compares both.
           </p>
         </section>
         </article>
