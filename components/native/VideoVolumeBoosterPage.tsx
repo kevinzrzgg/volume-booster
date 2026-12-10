@@ -22,7 +22,7 @@ export default function VideoVolumeBoosterPage({ content }: NativeRouteProps) {
               <ul className="point-list">
                 {section.items.map((item) => (
                   <li key={item.title}>
-                    <strong>{item.title}</strong>
+                    {" "}
                     <span>{md(item.body)}</span>
                   </li>
                 ))}
