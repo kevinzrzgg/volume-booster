@@ -20,6 +20,7 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
+- 2026-12-09 · POST /api/_site/events (worker.mjs handleEvents) now self-heals: on "no such table: shipsite_events" it runs CREATE TABLE IF NOT EXISTS + index (two separate prepare().run() calls — env.DB.exec with a multi-statement str — why: QA's real visitor run completed a download but the event record held no visit: the smoke D1 lacked the migration; the 500 broke visit tracking site-wide until the Worker-side fix (run verified: full shipsite-check PASSED, run_build_check PASSED). (from run_bafe4d73-eaa)
 - 2026-12-06 · 「明显不如」句通过 evidence 检查的最稳写法：单句、句身直接含「实测…1064px 与 1095px」，句尾紧跟（依据：draft render 1 实测 1064px/1095px，[tool-states:fold-action]）后即止——尾随「——工程师必修」从句或用「和」以外改写都会触发误判。 — why: 2026-12-06 第 2 轮 3 次提交实测：破折号从句与不同措辞均被 design_contract_incomplete 拒收，同构单句一次通过。 (from run_f08fcee0-a71)
 - 2026-12-06 · 「首屏对比前三」的（依据：…）检查器词表：句身里要有可量证据词（数字、px、dB、T/P/I/S 行号、竞品实拍、draft render N）才通过；「实拍 screen 1」单独出现或依据括号挂在长复句末尾可能判失败——把数字直接写进句子最稳。一条残留 finding：volume-booster.org 块「不如」行，改法是在句身补数字，如「评分与用户数作信任背书（实拍 screen 1，约 6000+ 用户）」。 — why: 2026-12-06 检查预算用尽仍剩此条；其余块同构句均通过，差异只在句身无数字。 (from run_cdc0d342-702)
 - 2026-12-06 · 设计合同工具声明的两个陷阱：file-transform 能力族只支持图片编码（audio/mpeg 会被拒），音频工具必须走 tool_specs；且 tool_specs 与 capability_bindings 里同名 id 会静默拒绝整份工具声明，导致「must include file-transform」假报错。 — why: 2026-12-06 Volume Booster 设计阶段耗掉多轮 check 才定位：先撞 id 再撞图片编码限制；改成纯 tool_specs（client/in-browser、contains 断言、合法 WAV base64 fixture）后立即通过。 (from run_cdc0d342-702)

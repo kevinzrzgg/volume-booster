@@ -1,0 +1,78 @@
+{
+  "title": "Video Volume Booster – Make a Quiet Video Louder Online",
+  "description": "Boost a quiet MP4 or WebM's sound directly in your browser and download the louder video. No upload, no account, free — with a limiter so peaks stay clean.",
+  "h1": "Video Volume Booster – Make a Quiet Video Louder",
+  "heroText": "Pick a quiet MP4 or WebM, boost its sound in your browser, and download the louder video. The file never leaves your device, there's no account, and it's free.",
+  "ctas": [
+    {
+      "label": "Boost a video now",
+      "href": "/video-volume-booster/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Boost a video's sound now",
+      "body": "The on-device booster is preset here for video: it raises the sound track of an MP4 or WebM right in your browser and hands you the louder video to download. Processing happens locally, so the file is never uploaded, there's no account to make, and nothing to install."
+    },
+    {
+      "id": "baked-in",
+      "title": "Louder in the file, not just on playback",
+      "body": "Browser extensions and player volume sliders only turn the sound up while you watch — anyone else who opens the video, or any player at default volume, hears the same quiet file. Here the gain is baked into the downloaded file itself: the video you save is genuinely louder, wherever it's played and whoever plays it."
+    },
+    {
+      "id": "who",
+      "title": "Who it's for",
+      "body": "It's made for the videos that come back too quiet to hear properly: phone clips recorded far from the action, screen recordings with faint narration, dashcam footage with distant voices, and meeting recordings where the speaker barely registers. If you find yourself at max volume and still straining, this fixes the file instead of the playback."
+    },
+    {
+      "id": "controls",
+      "title": "The controls",
+      "body": "Pick your video, choose a gain preset, compare, download:",
+      "items": [
+        {
+          "title": "Gain presets",
+          "body": "100% (no change), 150% (+3.5 dB), 200% (+6 dB), 300% (+9.5 dB) and 600% (+15.6 dB). Start low and preview before committing."
+        },
+        {
+          "title": "A/B preview",
+          "body": "Listen to the original and the boosted version side by side so you can judge the gain before you download."
+        },
+        {
+          "title": "Download",
+          "body": "Save the boosted video with the gain applied — no watermark, no sign-up step."
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "title": "Loud without clipping",
+      "body": "Turning sound up pushes its peaks toward the ceiling the format allows — go past it and you get clipping, the harsh crackle of distortion. The limiter stays on so boosted peaks stay clean even at high gains, and if you pick a preset that would push past the safe range, the page warns you first and you decide. Why Audio Clips explains what's happening and why the limiter matters."
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it works, step by step",
+      "body": "First, pick your video — an MP4 or WebM works. Second, choose a gain preset; 150% is a sensible start for a slightly quiet clip, 300% for one you can barely hear. Third, preview the boosted sound against the original with the A/B toggle and adjust if needed. Fourth, download the louder video. The sound comes out as the boosted audio track in your video, and you can also export audio only if that's all you need. Honest limits: the picture quality is untouched but the file is re-encoded on export, very quiet sources have a noise floor that gets louder with everything else, and a boost that would clip is held back by the limiter rather than magically cleaned up. Phone processing works, but very large files take a patient wait."
+    },
+    {
+      "id": "next",
+      "title": "Boost your video's sound",
+      "body": "Scroll up, pick your quiet video, and boost it now. Working with an audio-only file instead — a voice memo or podcast recording? [Make audio louder](/make-audio-louder/) covers that job, and if you need the level matched to a target rather than simply louder, the [loudness normalizer](/loudness-normalizer/) measures and aims the file at a consistent level."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the picture change?",
+      "answer": "No. Only the audio track is boosted — the picture is left exactly as it is. You get the same video, just with louder sound."
+    },
+    {
+      "question": "Which formats are supported?",
+      "answer": "MP4 and WebM in. The output can be the same video with a louder sound track, or audio only if you prefer."
+    },
+    {
+      "question": "How loud can I go safely?",
+      "answer": "Presets go up to 600% (+15.6 dB), but how far a specific file can go depends on its own peaks and headroom. The limiter keeps peaks clean at any setting, and the page warns before you push past the safe range — beyond that, we won't claim a magic ceiling a file may not have."
+    }
+  ]
+}
