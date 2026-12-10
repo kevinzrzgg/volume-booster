@@ -253,6 +253,110 @@
       }
     ]
   },
+  "/images/promo-before-after.png": {
+    "width": 1200,
+    "height": 630,
+    "variants": [
+      {
+        "src": "/images/derived/promo-before-after.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/promo-before-after.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/promo-before-after.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/promo-before-after.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/promo-gain-presets.png": {
+    "width": 1200,
+    "height": 630,
+    "variants": [
+      {
+        "src": "/images/derived/promo-gain-presets.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/promo-gain-presets.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/promo-gain-presets.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/promo-gain-presets.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/promo-limiter-card.png": {
+    "width": 1200,
+    "height": 630,
+    "variants": [
+      {
+        "src": "/images/derived/promo-limiter-card.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/promo-limiter-card.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/promo-limiter-card.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/promo-limiter-card.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/promo-wave-hero.png": {
+    "width": 1200,
+    "height": 630,
+    "variants": [
+      {
+        "src": "/images/derived/promo-wave-hero.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/promo-wave-hero.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/promo-wave-hero.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/promo-wave-hero.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  },
   "/images/quiet-recording.png": {
     "width": 1880,
     "height": 1253,

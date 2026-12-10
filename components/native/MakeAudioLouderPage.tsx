@@ -30,7 +30,7 @@ export default function MakeAudioLouderPage({ content }: NativeRouteProps) {
               <ol className="point-list">
                 {section.items.map((item) => (
                   <li key={item.title}>
-                    <strong>{item.title}</strong> — {md(item.body)}
+                     — {md(item.body)}
                   </li>
                 ))}
               </ol>
