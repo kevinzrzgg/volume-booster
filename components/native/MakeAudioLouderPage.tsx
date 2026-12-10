@@ -42,6 +42,11 @@ export default function MakeAudioLouderPage({ content }: NativeRouteProps) {
             Deciding between a browser extension and an online tool?{" "}
             <Link href="/extension-or-online/">Volume Booster extension or online tool</Link> compares both.
           </p>
+          <p className="prose-p">
+            Quiet <em>video</em> instead of a quiet audio file? The{" "}
+            <Link href="/video-volume-booster/">video volume booster</Link> raises an MP4 or WebM's
+            sound track in your browser the same way.
+          </p>
         </section>
         {content.faq?.length ? (
           <section className="section" aria-labelledby="faq-title">

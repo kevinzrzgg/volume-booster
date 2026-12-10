@@ -10,6 +10,7 @@ import ContactPage from "./ContactPage";
 import PrivacyPage from "./PrivacyPage";
 import TermsPage from "./TermsPage";
 import LoudnessNormalizerPage from "./LoudnessNormalizerPage";
+import VideoVolumeBoosterPage from "./VideoVolumeBoosterPage";
 import MakeAudioLouderPage from "./MakeAudioLouderPage";
 import WhyAudioClipsPage from "./WhyAudioClipsPage";
 import ExtensionOrOnlinePage from "./ExtensionOrOnlinePage";
@@ -31,6 +32,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/privacy/": PrivacyPage,
   "/terms/": TermsPage,
   "/loudness-normalizer/": LoudnessNormalizerPage,
+  "/video-volume-booster/": VideoVolumeBoosterPage,
   "/make-audio-louder/": MakeAudioLouderPage,
   "/why-audio-clips/": WhyAudioClipsPage,
   "/extension-or-online/": ExtensionOrOnlinePage,

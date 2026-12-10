@@ -199,6 +199,17 @@
       "navLabel": "Extension or online",
       "lastModified": "2026-12-09",
       "canonical": "/extension-or-online/"
+    },
+    {
+      "path": "/video-volume-booster/",
+      "contentKey": "video-volume-booster",
+      "role": "tool_variant",
+      "title": "Video Volume Booster – Make a Quiet Video Louder Online",
+      "description": "Boost a quiet MP4 or WebM's sound directly in your browser and download the louder video. No upload, no account, free — with a limiter so peaks stay clean.",
+      "index": true,
+      "navLabel": "Video volume booster",
+      "lastModified": "2026-12-10",
+      "canonical": "/video-volume-booster/"
     }
   ],
   "nav": [
@@ -213,6 +224,10 @@
     {
       "label": "Make audio louder",
       "href": "/make-audio-louder/"
+    },
+    {
+      "label": "Video volume booster",
+      "href": "/video-volume-booster/"
     },
     {
       "label": "Why Audio Clips",
