@@ -66,7 +66,7 @@
   "faq": [
     {
       "question": "Which files can I boost?",
-      "answer": "Common audio files (MP3, WAV, M4A, FLAC) and video files with a sound track (MP4, WebM). The file is decoded in your browser and never uploaded."
+      "answer": "Any file your browser can play, up to 200 MB. A larger one is refused before decoding starts — trim it, or split a long recording, and try again. Decoding happens on your device, so a file near that limit needs enough free memory to hold the whole recording."
     },
     {
       "question": "Is this the same as turning my phone volume all the way up?",
@@ -108,7 +108,7 @@
             "name": "Which files can I boost?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Common audio files such as MP3 and WAV, most other formats your browser can play, and video files — the sound track is boosted and you download the result as an MP3."
+              "text": "Any file your browser can play, up to 200 MB. A larger one is refused before decoding starts — trim it, or split a long recording, and try again. Decoding happens on your device, so a file near that limit needs enough free memory to hold the whole recording."
             }
           },
           {
