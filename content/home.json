@@ -2,7 +2,7 @@
   "title": "Volume Booster – Boost Audio & Video Online Free",
   "description": "Boost quiet audio and video files right in your browser. Free, no sign-up, a limiter keeps the sound clean, and your file is never uploaded.",
   "h1": "Volume Booster",
-  "heroText": "Turn up a quiet recording or video right in your browser — pick a file, raise the gain, download it louder.",
+  "heroText": "Turn up a quiet recording or video right in your browser — pick a file, raise the gain, download it louder. This makes the file itself louder, not your phone or computer volume slider.",
   "ctas": [
     {
       "label": "Boost a file now",
@@ -66,31 +66,11 @@
   "faq": [
     {
       "question": "Which files can I boost?",
-      "answer": "Common audio files such as MP3, WAV, M4A and FLAC, most other formats your browser can play, and video files in MP4 or WebM — the sound track is boosted and you download the result as an MP3 or WAV file."
+      "answer": "Common audio files (MP3, WAV, M4A, FLAC) and video files with a sound track (MP4, WebM). The file is decoded in your browser and never uploaded."
     },
     {
-      "question": "How much louder should I go?",
-      "answer": "Start at 150–200% and listen with the A/B switch. Each preset shows its gain in decibels: 150% is +3.5 dB, 200% is +6.0 dB, 300% is +9.5 dB. The tool also measures your file's own peak, so you can see exactly how close to the digital ceiling each setting puts you. New to boosting? [Make audio louder online](/make-audio-louder/) walks through the whole job step by step."
-    },
-    {
-      "question": "Will the boosted file clip or distort?",
-      "answer": "A limiter is on by default and stays on: it catches the peaks that would otherwise clip. Up to about 300% most material stays clean; at 600% (+15.6 dB) the tool warns you that the result may distort, because squeezing that much level out of a quiet file costs fidelity."
-    },
-    {
-      "question": "Can it make a browser tab louder?",
-      "answer": "No. A web page cannot change the volume of another tab, so live tab boosting needs a browser extension. This tool boosts the files you choose instead."
-    },
-    {
-      "question": "Does it work on a phone?",
-      "answer": "Yes, in a modern browser on a phone or computer — the upload card, gain presets and download all fit a phone's first screen. Very long recordings depend on your device's memory. If a file will not process, tell us through the [contact form](/contact/)."
-    },
-    {
-      "question": "Do I need an account, and where does my file go?",
-      "answer": "No account, no sign-up, no upload: decoding, boosting, previewing and MP3/WAV rendering all happen in your browser, and the file is saved from your own device. Nothing is sent to a server, and closing the tab clears everything."
-    },
-    {
-      "question": "Will the result match streaming loudness?",
-      "answer": "No. Streaming platforms measure loudness in LUFS and set their own level. This tool raises your file's overall level and shows you the real peak numbers; it does not re-master it to a streaming target. To bring a file to a measured LUFS target such as −16 or −14, use the [loudness normalizer](/loudness-normalizer/)."
+      "question": "Is this the same as turning my phone volume all the way up?",
+      "answer": "No. A phone or computer volume slider only makes playback louder on that device. This tool raises the recording itself, so the file you download is louder everywhere you play it. It does not change your device volume, and it cannot boost other apps or browser tabs while they play."
     }
   ],
   "schema": {
