@@ -1,8 +1,8 @@
 {
   "title": "Loudness Normalizer – Normalize Audio Online Free",
-  "description": "Normalize audio loudness to an even, consistent level right in your browser. LUFS analysis, target presets, no upload, no clipping — free, nothing to install.",
+  "description": "A loudness normalizer that measures LUFS, applies your target, and downloads the file in your browser. Free, no upload, nothing to install.",
   "h1": "Loudness Normalizer",
-  "heroText": "Measure your file's loudness, apply gain to a target level, and download the normalized file — all in your browser, with the audio never leaving your device.",
+  "heroText": "This loudness normalizer measures your file, applies gain to a target level, and downloads the result — in your browser, with the audio never leaving your device.",
   "ctas": [
     {
       "label": "Normalize a file now",
@@ -14,7 +14,7 @@
     {
       "id": "tool",
       "title": "Normalize a file now",
-      "body": "The same on-device engine that powers our volume booster, preset here for loudness normalization. Drop in your file and it analyses the loudness in LUFS, applies the gain needed to hit your target, and hands you the download. The default target is −16 LUFS, and −14 LUFS is there as the preset for YouTube and podcasts. If pushing peaks past the safe ceiling, the limiter catches them — the tool warns you when the target would do that."
+      "body": "Drop in a file. The loudness normalizer shows its LUFS, applies the gain for your target, and downloads the result. Default is −16 LUFS; −14 LUFS is the YouTube and podcast preset. If the target would clip, you get a warning and the download stays available."
     },
     {
       "id": "how-it-works",
@@ -23,8 +23,8 @@
     },
     {
       "id": "no-clipping",
-      "title": "No clipping, no distortion",
-      "body": "Normalization is gain, and gain can push a file's peaks past the headroom a format allows — that's clipping, the harsh crackle of distortion. The limiter stays on here for exactly that reason: when the target would push peaks too high, it holds them back, so the output stays clean and free of distortion. The loudness measurement and the safe gain ceiling both come from the file itself, which is why the tool warns you rather than guessing."
+      "title": "A target that would clip only warns",
+      "body": "If the target would push peaks past 0 dBFS, the page says so and what the limiter will do. The download stays enabled. A quieter target, or a file with more headroom, is the cleaner choice — you decide."
     },
     {
       "id": "privacy",
@@ -39,7 +39,7 @@
     {
       "id": "next",
       "title": "Ready to even out your file?",
-      "body": "Pick your target and [normalize it now](/loudness-normalizer/). If you'd rather just make a file as loud as possible instead of hitting a level, the [volume booster](/) does that — [make audio louder online](/make-audio-louder/) walks that job through step by step; for video files the same booster takes the sound track of an MP4 or WebM, and raising a file's level as far as its headroom allows is exactly what the limiter is there to keep clean. To understand why loud files distort, [Why Audio Clips](/why-audio-clips/) explains it — and how the limiter keeps a boost safe. Quiet video instead of quiet audio? The [video volume booster](/video-volume-booster/) lifts an MP4 or WebM's sound track the same way."
+      "body": "The loudness normalizer is at the top of this page. If you'd rather just make a file as loud as possible, [make audio louder online](/make-audio-louder/). Quiet video? The [video volume booster](/video-volume-booster/) lifts an MP4 or WebM sound track. [Why Audio Clips](/why-audio-clips/) explains distortion."
     }
   ],
   "faq": [

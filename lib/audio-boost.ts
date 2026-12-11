@@ -166,6 +166,15 @@ export async function renderBoosted(buffer: AudioBuffer, gainPct: number): Promi
   return ctx.startRendering();
 }
 
+/** Target loudness presets a loudness normalizer offers, in LUFS. */
+export const LOUDNESS_TARGETS = [-16, -14, -23] as const;
+
+/** Gain percent that lands the file's measured loudness on `targetLufs`. */
+export function gainPctForTarget(measuredLufs: number, targetLufs: number): number {
+  const deltaDb = targetLufs - measuredLufs;
+  return Math.round(100 * Math.pow(10, deltaDb / 20));
+}
+
 /** 16-bit PCM WAV (RIFF) encoder. */
 export function encodeWav(buffer: AudioBuffer): Uint8Array {
   const channels = buffer.numberOfChannels;
