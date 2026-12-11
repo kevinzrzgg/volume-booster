@@ -11,6 +11,7 @@ import { shareCard } from "../lib/share-card";
 // stays pinned and only reads the map.
 import { nativeRoutes } from "./native/registry";
 import { PageViewTracker } from "./PageViewTracker";
+import { AnalyticsTags } from "./AnalyticsTags";
 
 function isPlaceholderHost(host: string): boolean {
   return /\.example(?:\.com)?$/i.test(host) || host.endsWith(".example");
@@ -420,6 +421,9 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
             code (owner 2026-11-20); QA measures each outcome. */}
         <a href="#main" className="skip-link">Skip to main content</a>
         <PageViewTracker />
+        {/* Root layout's fragment never wraps this document (PageRenderer owns
+            <html>), so the production analytics tags mount here. */}
+        <AnalyticsTags />
         {NativeInterior ? <NativeInterior route={route} content={content} config={pageConfig(renderConfig)} /> : null}
       </body>
     </html>
