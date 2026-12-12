@@ -398,16 +398,9 @@ select:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
 }
 
 .btn-primary[aria-disabled="true"] {
-  background: var(--accent);
-  color: #5d470c;
+  background: #5d4d22;
+  color: #d8c58e;
   cursor: not-allowed;
-}
-
-/* Not-ready copy inside the tool: the words start on the shared left edge,
-   not 28px inside a padded button. */
-.actions-row .btn-primary[aria-disabled="true"] {
-  padding-left: 0;
-  justify-content: flex-start;
 }
 
 .btn-ghost {
