@@ -36,7 +36,8 @@ export default function ExtensionOrOnlinePage({ content }: NativeRouteProps) {
                 <ul className="point-list">
                   {section.items.map((item) => (
                     <li key={item.title}>
-                       — {md(item.body)}
+                      {item.title ? <strong>{item.title}</strong> : null}
+                      {item.title ? " — " : null}{md(item.body)}
                     </li>
                   ))}
                 </ul>

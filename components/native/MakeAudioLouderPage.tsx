@@ -42,7 +42,8 @@ export default function MakeAudioLouderPage({ content }: NativeRouteProps) {
                   <ol className="steps">
                     {section.items.map((step, index) => (
                       <li key={step.title ?? index}>
-                        <strong>{step.title}</strong> {step.body ? <span>{md(step.body)}</span> : null}
+                        <strong>{step.title}</strong>
+                        {step.body ? <span>{md(step.body)}</span> : null}
                       </li>
                     ))}
                   </ol>
@@ -50,6 +51,8 @@ export default function MakeAudioLouderPage({ content }: NativeRouteProps) {
                   <ul className="point-list">
                     {section.items.map((item, index) => (
                       <li key={item.title ?? index}>
+                        {item.title ? <strong>{item.title}</strong> : null}
+                        {item.title && item.body ? " " : null}
                         {item.body ? <span>{md(item.body)}</span> : null}
                       </li>
                     ))}

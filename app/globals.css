@@ -80,6 +80,7 @@
   --space-section: 64px;
   --space-group: 32px;
   --space-related: 16px;
+  --space-2xs: 8px;
   --type-display: var(--step-display);
   --type-title: var(--step-h2);
   --type-heading: var(--step-h3);
@@ -666,18 +667,38 @@ input[type=range]:focus-visible {
   margin-top: var(--space-related);
 }
 
-/* Numbered how-to: each step reads as its own point */
+/* Numbered how-to: each step reads as its own point.
+   Title and body stack, and the gap between items is a spacing-scale
+   token (16px, more than 0.4em at the body size) so a long item never
+   sits flush against the next one. */
 .steps {
   display: flex;
   flex-direction: column;
-  gap: 0.5em;
+  gap: var(--space-related);
   margin: var(--space-related) 0 0;
   padding: 0;
   list-style: none;
+  max-width: var(--measure);
 }
 
 .steps li {
   margin: 0;
+  display: grid;
+  gap: var(--space-2xs);
+  padding: var(--space-related) 0;
+  border-top: 1px solid var(--edge);
+}
+
+.steps li strong {
+  display: block;
+  font-size: var(--step-h3);
+  line-height: 1.3;
+}
+
+.steps li span {
+  display: block;
+  line-height: 1.55;
+  max-width: 62ch;
 }
 
 /* Tool console panel */
