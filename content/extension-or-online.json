@@ -84,7 +84,7 @@
     {
       "id": "next-steps",
       "title": "Free online tools for files",
-      "body": "If a file is your job, two free tools cover it:",
+      "body": "If a file is your job, two free tools cover it. The rest of this page is the volume booster extension decision in more detail: what it changes, what a maxed device slider does not, and when a volume booster online is the shorter path.",
       "items": [
         {
           "title": "Make audio louder",
@@ -95,6 +95,36 @@
           "body": "Matching loudness across files — bringing each one to a measured target — is the [loudness normalizer](/loudness-normalizer/)'s job, and pairs well with boosting."
         }
       ]
+    },
+    {
+      "id": "what-an-extension-changes",
+      "title": "What an extension actually changes",
+      "body": "A volume booster extension sits in the playback path of the tab you are watching. It multiplies the sound the player is already sending to your speakers, after the file has been decoded. The bytes on disk, in a download folder, or in a message you send someone else are the same quiet recording they were before you installed it. That is why a tab can sound fine and the file you later share still sounds soft."
+    },
+    {
+      "id": "device-slider",
+      "title": "Maxing the device slider is not a boost",
+      "body": "A phone or computer volume control only scales playback on that one device. Slide it to the top and the recording is unchanged: a colleague, a car, or another phone still hears the quiet take. A volume booster online that rewrites the file is the opposite job — the download carries the extra level with it."
+    },
+    {
+      "id": "ads-permissions-phones",
+      "title": "Ads, permissions and phones that fail",
+      "body": "Store listings for a volume booster extension often ask for broad site access, and some free builds insert their own ads into pages you open. Phone browsers usually cannot install the same add-on at all, so a quiet voice memo on a phone has no extension path. The file tool on this site needs no install and no extra permission: the file stays on the device."
+    },
+    {
+      "id": "boost-starts-late",
+      "title": "When the boost starts late",
+      "body": "An extension has to notice that a tab started playing, then attach its gain. On a slow page, or after the player reloads an ad, the first seconds can stay at the site's own level and only then jump. A file you process once does not have that delay: the louder version is already in the download before anyone presses play."
+    },
+    {
+      "id": "distortion-one-line",
+      "title": "Distortion: one line, then the clipping page",
+      "body": "Extra gain can push peaks into harsh distortion. How that happens, and how a limiter holds the peaks, is covered on [why audio clips](/why-audio-clips/) — not repeated here."
+    },
+    {
+      "id": "boost-the-file",
+      "title": "Boost the file on this page",
+      "body": "在本页用浏览器把音频或视频文件本身调响，限幅防破音，不拉满设备音量. Open the Volume Booster tool, choose the audio or video file, set the gain, and download the louder copy. The boost is written into the file with a limiter so peaks do not break up, and the device volume slider stays where you left it. Nothing on this page asks you to pay or install anything."
     }
   ],
   "faq": [

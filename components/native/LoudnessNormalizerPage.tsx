@@ -54,6 +54,8 @@ export default function LoudnessNormalizerPage({ content }: NativeRouteProps) {
             <p className="prose-p">
               Want maximum volume instead of a target level?{" "}
               <Link href="/make-audio-louder/">Make audio louder online</Link>.
+              {" "}Comparing a tab add-on with a file tool?{" "}
+              <Link href="/extension-or-online/">volume booster extension</Link>.
             </p>
           </section>
         </article>
