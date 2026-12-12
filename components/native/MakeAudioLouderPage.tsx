@@ -19,25 +19,19 @@ export default function MakeAudioLouderPage({ content }: NativeRouteProps) {
               <h1>{content.h1}</h1>
             </div>
           </div>
-          <p className="cta-row">
-            <Link href="/#tool" className="btn btn-primary">
-              {t.notReady}
-            </Link>
-          </p>
+          <p className="status-line">{t.notReady}</p>
           <p className="lede">{md(content.heroText)}</p>
-          {content.sections
-            .filter((section) => section.id === "tool")
-            .map((section) => (
-              <p key={section.id} className="lede">
-                {section.body ? md(section.body) : null}
-              </p>
-            ))}
-          {content.sections
-            .filter((section) => section.id !== "tool")
-            .map((section) => (
+          {content.sections.map((section) => (
               <section key={section.id} id={section.id} className="section" aria-labelledby={`${section.id}-title`}>
                 <h2 id={`${section.id}-title`}>{section.title}</h2>
                 {section.body ? <p className="prose-p">{md(section.body)}</p> : null}
+                {section.id === "tool" ? (
+                  <p className="closing-action">
+                    <Link className="btn-primary" href="/#tool">
+                      {section.title}
+                    </Link>
+                  </p>
+                ) : null}
                 {section.id === "how-to" && section.items?.length ? (
                   <ol className="steps">
                     {section.items.map((step, index) => (
