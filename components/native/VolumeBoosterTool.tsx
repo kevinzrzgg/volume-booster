@@ -444,11 +444,6 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
                 if (f) void decode(f);
               }}
             />
-            {!decoded && (
-              <button type="button" className="linklike" data-shipsite-example="" onClick={() => void loadSample()}>
-                {t.trySample}
-              </button>
-            )}
           </div>
           {analysis && (
             <dl className="readouts">
@@ -572,6 +567,11 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
         <summary>{t.moreOptions}</summary>
         {moreOpen && (
           <div className="more-body">
+            {!decoded && (
+              <button type="button" className="linklike" data-shipsite-example="" onClick={() => void loadSample()}>
+                {t.trySample}
+              </button>
+            )}
             <p className="sample-credit" data-shipsite-example-credit="">
               {t.sampleCredit}
             </p>
