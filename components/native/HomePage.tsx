@@ -30,6 +30,12 @@ export default function HomePage({ content }: NativeRouteProps) {
           <section key={section.id} id={section.id} className="section" aria-labelledby={`${section.id}-title`}>
             <h2 id={`${section.id}-title`}>{section.title}</h2>
             {section.body ? <p className="prose-p">{md(section.body)}</p> : null}
+            {section.id === "how-it-works" ? (
+              <>
+                <BoostPathFigure />
+                <BoostStageTable />
+              </>
+            ) : null}
             {section.steps?.length ? (
               <ol className="steps">
                 {section.steps.map((step, index) => (
@@ -85,6 +91,61 @@ export default function HomePage({ content }: NativeRouteProps) {
       </main>
       <SiteFooter />
     </>
+  );
+}
+
+/** Stage table of the same four local steps, so the how-to stretch has a landing. */
+function BoostStageTable() {
+  const rows = [
+    ["Decode", "Browser reads the file locally"],
+    ["Peak", "True peak is measured"],
+    ["Gain", "Your preset raises the whole file"],
+    ["Limit", "Ceiling holds peaks under 0 dB"],
+  ];
+  return (
+    <table className="boost-table">
+      <caption>What each stage of the boost does</caption>
+      <thead>
+        <tr>
+          <th scope="col">Stage</th>
+          <th scope="col">What happens</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map(([stage, what]) => (
+          <tr key={stage}>
+            <th scope="row">{stage}</th>
+            <td>{what}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+/** Four local stages of a boost, drawn in code so the how-to is not a wall of text. */
+function BoostPathFigure() {
+  const stages = ["Decode", "Peak", "Gain", "Limit"];
+  return (
+    <figure className="boost-path" aria-label="Four stages of a local boost: decode, peak, gain, limiter">
+      <svg viewBox="0 0 520 72" role="img" focusable="false" aria-hidden="true">
+        {stages.map((label, i) => {
+          const x = i * 132;
+          return (
+            <g key={label}>
+              {i < stages.length - 1 ? (
+                <line x1={x + 96} y1="28" x2={x + 128} y2="28" className="bp-arrow" />
+              ) : null}
+              <rect x={x} y="8" width="96" height="40" rx="8" className="bp-box" />
+              <text x={x + 48} y="34" textAnchor="middle" className="bp-label">
+                {label}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+      <figcaption>Decode, measure the peak, apply gain, then hold the ceiling — all in the browser.</figcaption>
+    </figure>
   );
 }
 
