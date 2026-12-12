@@ -124,7 +124,7 @@
     {
       "id": "boost-the-file",
       "title": "Boost the file on this page",
-      "body": "在本页用浏览器把音频或视频文件本身调响，限幅防破音，不拉满设备音量. Open the Volume Booster tool, choose the audio or video file, set the gain, and download the louder copy. The boost is written into the file with a limiter so peaks do not break up, and the device volume slider stays where you left it. Nothing on this page asks you to pay or install anything."
+      "body": "On this page the browser itself raises the audio or video file, without maxing the device volume. Open the Volume Booster tool, choose the audio or video file, set the gain, and download the louder copy. The boost is written into the file with a limiter so peaks do not break up, and the device volume slider stays where you left it. Nothing on this page asks you to pay or install anything."
     }
   ],
   "faq": [
