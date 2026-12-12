@@ -1,6 +1,6 @@
+import Link from "next/link";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { md } from "@/components/site/md";
-import Link from "next/link";
 import type { NativeRouteProps } from "./registry";
 
 /** Extension or online: the honest comparison page. Content only — the same
@@ -56,6 +56,16 @@ export default function ExtensionOrOnlinePage({ content }: NativeRouteProps) {
               </div>
             </section>
           ) : null}
+          <section className="section closing" id="boost" aria-label="Boost a file">
+            <p className="prose-p">
+              The tool itself is on the homepage. Open it and boost the file there.
+            </p>
+            <p className="closing-action">
+              <Link className="btn-primary" href="/">
+                Boost a file now
+              </Link>
+            </p>
+          </section>
         </article>
       </main>
       <SiteFooter />

@@ -59,7 +59,7 @@ export default function MakeAudioLouderPage({ content }: NativeRouteProps) {
           <section className="section closing" aria-label="Related page">
             <p className="prose-p">
               Deciding between a browser extension and an online tool?{" "}
-              <Link href="/extension-or-online/">Volume Booster extension or online tool</Link> compares both.
+              <Link href="/extension-or-online/">volume booster extension</Link> or an online tool — this page compares both.
             </p>
             <p className="prose-p">
               Quiet <em>video</em> instead of a quiet audio file? The{" "}

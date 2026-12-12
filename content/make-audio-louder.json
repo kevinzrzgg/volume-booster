@@ -1,14 +1,14 @@
 {
   "title": "Make Audio Louder Online Free – No Upload",
-  "description": "Make audio louder online in your browser. Free, no account, no upload — the file never leaves your device. Preview before you download.",
+  "description": "Raise the volume of any audio or video file in your browser. Free, no account, no upload — the file never leaves your device. Preview before you download.",
   "h1": "Make Audio Louder Online — Free, No Upload",
-  "heroText": "Make audio louder online right here — no upload, no account, free. Hear the louder result before you download it.",
+  "heroText": "Raise the volume of any audio or video file right in your browser — no upload, no account, free. Hear the louder result before you download it.",
   "ctas": [],
   "sections": [
     {
       "id": "tool",
-      "title": "Make audio louder online",
-      "body": "Choose a file, set the gain, listen, and download the louder result — nothing is uploaded."
+      "title": "Boost the volume now",
+      "body": "The tool lives on the homepage: choose a file, set the gain, listen, and download the louder result — nothing is uploaded."
     },
     {
       "id": "how-to",
@@ -16,27 +16,27 @@
       "body": "The whole job takes four steps, and none of them involves installing anything or waiting on an upload bar.",
       "items": [
         {
-          "title": "1. Choose a file",
-          "body": "Pick or drop an audio or video file."
+          "title": "1. Choose or drag in your file",
+          "body": "Click the file picker or drag a file straight onto the tool. It accepts the common audio formats — MP3, WAV, M4A, OGG and FLAC — as well as video files in MP4 or WebM. If you dropped a video, the tool works on the sound track and gives the audio back with the picture untouched, so a quiet phone recording or a downloaded clip works just as well as a podcast file."
         },
         {
-          "title": "2. Set the gain",
-          "body": "Move the slider, or tap a preset."
+          "title": "2. Move the gain slider — or pick a preset",
+          "body": "The gain slider runs from 0% to 600%. A percentage is easy to grasp but gain is really a matter of decibels, so the slider shows the dB value alongside it: doubling the level is roughly +6 dB, and the full 600% is close to +16 dB. If you don't want to think in numbers at all, a preset like 200% is one click away — a sensible starting point for a recording that came out too quiet."
         },
         {
-          "title": "3. Listen",
-          "body": "Play the louder version on this page."
+          "title": "3. Check the peak meter before you download",
+          "body": "As you raise the gain, watch the peak meter. It shows how close the loudest moments of your file come to the ceiling a digital format allows. Push too far and peaks would clip into that harsh crackling distortion — so when the gain you've chosen would do that, the tool shows a safe-limit warning. You can pull the slider back until the warning clears, or leave the limiter to hold the peaks for you."
         },
         {
-          "title": "4. Download",
-          "body": "Save the louder file. Nothing was uploaded."
+          "title": "4. Listen, then download",
+          "body": "Play the louder version right in the page before you take it. If it still isn't loud enough, move the gain further; if it's too hot, ease off. Happy with it? Download the result — audio comes back as an MP3 or WAV, and video keeps its original picture with the boosted sound track. The whole loop, from picking the file to saving it, happens on one screen."
         }
       ]
     },
     {
       "id": "gain-vs-loudness",
       "title": "Gain vs. loudness, in plain terms",
-      "body": "Gain is how far the tool turns the level up, in decibels. Loudness is what you hear, in LUFS. For one too-quiet file, gain is the right control, and the limiter holds peaks so they do not clip. The ceiling is 600%."
+      "body": "Gain is the amount the tool turns the level up, measured in decibels — a fixed multiplication applied to the whole file. Loudness is what your ears actually perceive, measured in LUFS; two files at the same gain can land at different loudness depending on how they were recorded. For making one too-quiet file usable, gain is the right control. The limiter is on by default here, so loud peaks don't clip into distortion as you turn things up. The honest ceiling is 600%: beyond that, digital audio simply runs out of room, and any tool claiming to boost a file a thousand percent or more is selling marketing, not decibels."
     },
     {
       "id": "privacy",
@@ -51,7 +51,7 @@
     {
       "id": "next",
       "title": "Ready to turn it up?",
-      "body": "The tool is at the top of this page: drop in your file and make audio louder online before you download. Working on a quiet video? The [video volume booster](/video-volume-booster/) is the same engine with the video preset."
+      "body": "Open the [tool](/#tool), drop in your file, and boost it now — you'll hear the difference before you download. Working on a quiet video specifically? The [video volume booster](/video-volume-booster/) is the same engine with the video preset."
     }
   ],
   "faq": [
