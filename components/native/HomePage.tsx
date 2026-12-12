@@ -20,10 +20,10 @@ export default function HomePage({ content }: NativeRouteProps) {
           <div className="hero">
             <h1>{content.h1}</h1>
           </div>
-          <p className="lede">{md(content.heroText)}</p>
           <div id="tool" className="console" data-tool="volume-booster">
             <VolumeBoosterTool t={t} />
           </div>
+          <p className="lede">{md(content.heroText)}</p>
         </div>
 
         {body.map((section) => (
