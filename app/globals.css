@@ -648,6 +648,38 @@ input[type=range]:focus-visible {
   font-size: var(--step-small);
 }
 
+/* Folded tool extras: sample, playback, privacy — one disclosure */
+.more-options {
+  margin-top: var(--space-related);
+}
+
+.more-options summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text-quiet);
+}
+
+.more-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-related);
+  margin-top: var(--space-related);
+}
+
+/* Numbered how-to: each step reads as its own point */
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  margin: var(--space-related) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  margin: 0;
+}
+
 /* Tool console panel */
 .console {
   background: var(--surface);

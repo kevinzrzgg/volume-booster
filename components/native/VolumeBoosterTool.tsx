@@ -57,6 +57,7 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
   const selectRef = useRef<HTMLSelectElement>(null);
   const lastFileRef = useRef("");
   const [playing, setPlaying] = useState<"original" | "boosted" | null>(null);
+  const [moreOpen, setMoreOpen] = useState(false);
 
   // Anonymous measurement funnel: one attempt per page load, tool_job once at
   // the visitor's first action after a result or a failure. Nothing about the
@@ -449,9 +450,6 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
               </button>
             )}
           </div>
-          <p className="sample-credit" data-shipsite-example-credit="">
-            {t.sampleCredit}
-          </p>
           {analysis && (
             <dl className="readouts">
               <div className="readout">
@@ -563,24 +561,6 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
                 {t.downloadMp3}
               </button>
             )}
-            <button
-              type="button"
-              className="btn btn-ghost"
-              data-playing={playing === "original" || undefined}
-              aria-disabled={!canPlay || undefined}
-              onClick={() => (canPlay ? (playing === "original" ? stopPlayback() : play("original")) : undefined)}
-            >
-              {playing === "original" ? `${t.pause} — ${t.playOriginal}` : t.playOriginal}
-            </button>
-            <button
-              type="button"
-              className="btn btn-ghost"
-              data-playing={playing === "boosted" || undefined}
-              aria-disabled={!canPlay || undefined}
-              onClick={() => (canPlay ? (playing === "boosted" ? stopPlayback() : play("boosted")) : undefined)}
-            >
-              {playing === "boosted" ? `${t.pause} — ${t.playBoosted}` : t.playBoosted}
-            </button>
           </div>
           {decoded && <p className="dl-note">{t.downloadNote}</p>}
           {resultUrl && (
@@ -588,7 +568,37 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
           )}
         </div>
       </div>
-      <p className="foot-line">{t.footLine}</p>
+      <details className="more-options" onToggle={(e) => setMoreOpen((e.target as HTMLDetailsElement).open)}>
+        <summary>{t.moreOptions}</summary>
+        {moreOpen && (
+          <div className="more-body">
+            <p className="sample-credit" data-shipsite-example-credit="">
+              {t.sampleCredit}
+            </p>
+            <div className="ab-row">
+              <button
+                type="button"
+                className="btn btn-ghost"
+                data-playing={playing === "original" || undefined}
+                aria-disabled={!canPlay || undefined}
+                onClick={() => (canPlay ? (playing === "original" ? stopPlayback() : play("original")) : undefined)}
+              >
+                {playing === "original" ? `${t.pause} — ${t.playOriginal}` : t.playOriginal}
+              </button>
+              <button
+                type="button"
+                className="btn btn-ghost"
+                data-playing={playing === "boosted" || undefined}
+                aria-disabled={!canPlay || undefined}
+                onClick={() => (canPlay ? (playing === "boosted" ? stopPlayback() : play("boosted")) : undefined)}
+              >
+                {playing === "boosted" ? `${t.pause} — ${t.playBoosted}` : t.playBoosted}
+              </button>
+            </div>
+            <p className="foot-line">{t.footLine}</p>
+          </div>
+        )}
+      </details>
     </div>
   );
 }

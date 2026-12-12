@@ -3,7 +3,6 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { md } from "@/components/site/md";
 import Link from "next/link";
-import VolumeBoosterTool from "./VolumeBoosterTool";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 
@@ -19,18 +18,20 @@ export default function MakeAudioLouderPage({ content }: NativeRouteProps) {
             <div className="hero">
               <h1>{content.h1}</h1>
             </div>
-            <p className="lede">{md(content.heroText)}</p>
-            {content.sections
-              .filter((section) => section.id === "tool")
-              .map((section) => (
-                <p key={section.id} className="lede">
-                  {section.body ? md(section.body) : null}
-                </p>
-              ))}
-            <div id="tool" className="console" data-tool="volume-booster">
-              <VolumeBoosterTool t={t} />
-            </div>
           </div>
+          <p className="cta-row">
+            <Link href="/#tool" className="btn btn-primary">
+              {t.notReady}
+            </Link>
+          </p>
+          <p className="lede">{md(content.heroText)}</p>
+          {content.sections
+            .filter((section) => section.id === "tool")
+            .map((section) => (
+              <p key={section.id} className="lede">
+                {section.body ? md(section.body) : null}
+              </p>
+            ))}
           {content.sections
             .filter((section) => section.id !== "tool")
             .map((section) => (

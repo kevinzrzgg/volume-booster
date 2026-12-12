@@ -52,6 +52,7 @@ const primary = {
   errDecode: "This file could not be decoded in your browser. Try MP3, WAV, M4A, MP4 or WebM.",
   errTooLarge: "This file is over 200 MB. Trim it or pick a smaller one.",
   waveLabel: "Waveform of your file",
+  moreOptions: "More options",
   trySample: "Try a sample file",
   sampleCredit: "Sample: \"Maple Leaf Rag\" played by Scott Joplin (1916 piano roll) — public domain recording.",
   footLine: "Processed on your device — nothing is uploaded.",
