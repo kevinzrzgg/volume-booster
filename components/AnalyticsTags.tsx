@@ -33,19 +33,22 @@ export function AnalyticsTags() {
       head.appendChild(script);
     };
 
-    // Google Analytics 4: gtag.js bootstrap, then the loader.
+    // Google Analytics 4: gtag.js bootstrap, then the loader. The function
+    // must push the Arguments object itself — gtag.js reads arguments[0] as
+    // the command and ignores an array a rest parameter would push.
     if (tags.ga4) {
       const w = window as unknown as {
         dataLayer?: unknown[];
         gtag?: (...args: unknown[]) => void;
       };
       w.dataLayer = w.dataLayer || [];
-      w.gtag = function gtag(...args: unknown[]) {
-        w.dataLayer!.push(args);
+      w.gtag = function gtag() {
+        // eslint-disable-next-line prefer-rest-params
+        w.dataLayer!.push(arguments);
       };
       w.gtag("js", new Date());
       w.gtag("config", tags.ga4);
-      addScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(tags.ga4)}`);
+      addScript(`https://www.googletagmanager.com/gtag/js?id=${tags.ga4}`);
     }
 
     // Microsoft Clarity.
@@ -55,10 +58,11 @@ export function AnalyticsTags() {
       };
       w.clarity =
         w.clarity ||
-        function clarity(...args: unknown[]) {
-          (w.clarity!.q = w.clarity!.q || []).push(args);
+        function clarity() {
+          // eslint-disable-next-line prefer-rest-params
+          (w.clarity!.q = w.clarity!.q || []).push(arguments);
         };
-      addScript(`https://www.clarity.ms/tag/${encodeURIComponent(tags.clarity)}`);
+      addScript(`https://www.clarity.ms/tag/${tags.clarity}`);
     }
 
     // Google Tag Manager: dataLayer gtm.start, then the container loader.
@@ -66,7 +70,7 @@ export function AnalyticsTags() {
       const w = window as unknown as { dataLayer?: Record<string, unknown>[] };
       w.dataLayer = w.dataLayer || [];
       w.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
-      addScript(`https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(tags.gtm)}`);
+      addScript(`https://www.googletagmanager.com/gtm.js?id=${tags.gtm}`);
     }
 
     // Cloudflare Web Analytics beacon.
