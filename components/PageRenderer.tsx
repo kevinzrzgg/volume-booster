@@ -1,6 +1,7 @@
 import type { Route, SiteConfig, SiteLocale } from "../lib/site-config";
 import { absoluteSiteUrl, hreflangAlternates, isPreviewDeployment, localeNav, localeNavGroups, localeNavMore, normalizeRoutePath, ogLocaleFor } from "../lib/site-config";
 import type { PageContent } from "../lib/content";
+import { AnalyticsTags } from "./AnalyticsTags";
 import { recipeStyles } from "./native/recipe-styles";
 import { staticAssetHref } from "../lib/static-assets";
 import { mergeJsonLdGraph } from "../lib/json-ld-graph";
@@ -420,6 +421,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
             code (owner 2026-11-20); QA measures each outcome. */}
         <a href="#main" className="skip-link">Skip to main content</a>
         <PageViewTracker />
+        <AnalyticsTags />
         {NativeInterior ? <NativeInterior route={route} content={content} config={pageConfig(renderConfig)} /> : null}
       </body>
     </html>
