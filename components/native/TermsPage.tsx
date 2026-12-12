@@ -20,7 +20,8 @@ export default function TermsPage({ content }: NativeRouteProps) {
               <ul className="point-list">
                 {section.items.map((item, index) => (
                   <li key={item.title ?? index}>
-                    
+                    {item.title ? <strong>{item.title}</strong> : null}
+                    {item.title && item.body ? " " : null}
                     {item.body ? <span>{md(item.body)}</span> : null}
                   </li>
                 ))}
