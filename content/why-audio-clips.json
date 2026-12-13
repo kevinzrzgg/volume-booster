@@ -1,6 +1,6 @@
 {
   "title": "What Is Audio Clipping? Why It Happens and How to Fix It",
-  "description": "Audio clipping explained: what gain pushing peaks past 0 dBFS does, how to spot it, and how to boost a file louder safely in your browser — no upload.",
+  "description": "Audio clipping explained: what gain pushing peaks past 0 dBFS does, how to spot it, and how to boost a file louder safely — no upload.",
   "h1": "Audio Clipping: Why It Happens and How to Fix It",
   "heroText": "Audio clipping happens when gain pushes a recording's peaks past the 0 dBFS ceiling and their tops are flattened, which you hear as harsh distortion. Clipping that already exists cannot be undone; the practical fix is prevention: boosting with headroom left, so peaks stay below the ceiling instead of being shaved off.",
   "ctas": [
@@ -18,15 +18,15 @@
       "items": [
         {
           "title": "Gain is the multiplier",
-          "body": "Gain raises the whole file by the same amount, its peak included. A file whose peak already sits close to 0 dBFS has little headroom left, so almost any boost will clip it."
+          "body": "Gain raises the whole file by the same amount, its peak included.\nA file whose peak already sits close to 0 dBFS has little headroom left, so almost any boost will clip it."
         },
         {
           "title": "Headroom, in dBFS",
-          "body": "Headroom is the distance between the file's peak and the 0 dBFS ceiling. A recording that peaks at −12 dBFS has 12 dB of it — roughly room for a 4× gain boost before its peaks touch the ceiling; one that already peaks at −0.5 dBFS has almost none."
+          "body": "Headroom is the distance between the file's peak and the 0 dBFS ceiling.\nA recording that peaks at −12 dBFS has 12 dB of it — roughly room for a 4× gain boost before its peaks touch the ceiling.\nOne that already peaks at −0.5 dBFS has almost none."
         },
         {
           "title": "A limiter helps, but does not make clipping impossible",
-          "body": "A limiter watches the peaks as gain is applied and pushes them down as they near 0 dBFS. That keeps a moderate boost sounding clean; on a file with almost no headroom, even limited peaks change the sound, which is why a preview still matters."
+          "body": "A limiter watches the peaks as gain is applied and pushes them down as they near 0 dBFS.\nThat keeps a moderate boost sounding clean.\nOn a file with almost no headroom, even limited peaks change the sound, which is why a preview still matters."
         }
       ]
     },
@@ -67,7 +67,21 @@
     {
       "id": "who-the-tool-is-for",
       "title": "Who the free browser tool is for — and its limits",
-      "body": "The Volume Booster is a free tool that runs entirely in your browser, made for the occasional job: a quiet lecture recording, voice memo or video whose sound you want louder, without installing software or uploading a private file anywhere. Its limits are honest ones: it works on files you already have, not on audio that is playing or streaming; it cannot repair distortion that is already in a file, because flattened peaks are gone for good; and everything depends on the source — a clean, quiet file boosts cleanly, while a file that already peaks near 0 dBFS gives the boost almost nothing to work with."
+      "body": "The Volume Booster is a free tool that runs entirely in your browser, made for the occasional job: a quiet lecture recording, voice memo or video whose sound you want louder, without installing software or uploading a private file anywhere. Its limits are honest ones:",
+      "items": [
+        {
+          "title": "What it works on",
+          "body": "Files you already have — not audio that is playing or streaming."
+        },
+        {
+          "title": "What it cannot do",
+          "body": "Repair distortion that is already in a file: flattened peaks are gone for good."
+        },
+        {
+          "title": "What the source decides",
+          "body": "A clean, quiet file boosts cleanly, while a file that already peaks near 0 dBFS gives the boost almost nothing to work with."
+        }
+      ]
     },
     {
       "id": "before-and-after",

@@ -66,8 +66,12 @@ export default function WhyAudioClipsPage({ content }: NativeRouteProps) {
                 {section.items.map((item, index) => (
                   <li key={item.title ?? index}>
                     {item.title ? <strong>{item.title}</strong> : null}
-                    {item.title && item.body ? " " : null}
-                    {item.body ? <span>{md(item.body)}</span> : null}
+                    {item.body
+                      ? item.body
+                          .split("\n")
+                          .filter((part) => part.trim())
+                          .map((part, line) => <span key={line}>{md(part)}</span>)
+                      : null}
                   </li>
                 ))}
               </ul>

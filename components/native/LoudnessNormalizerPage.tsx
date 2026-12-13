@@ -79,7 +79,7 @@ export default function LoudnessNormalizerPage({ content }: NativeRouteProps) {
                   {section.id === "next" ? (
                     <ul className="point-list">
                       {splitNext(section.body ?? "").map((chunk, index) => (
-                        <li key={index}>{md(chunk)}</li>
+                        <li key={index}><span>{md(chunk)}</span></li>
                       ))}
                     </ul>
                   ) : section.body ? (

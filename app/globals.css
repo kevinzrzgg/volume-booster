@@ -983,10 +983,17 @@ input[type=range]:focus-visible {
   line-height: 1.45;
 }
 
-.point-list li span {
+.point-list li > span {
   display: block;
   line-height: 1.45;
   color: var(--text-quiet);
+}
+
+/* A second body line (split at the item's own sentence boundary) reads as a
+   detail row under the main claim, not as more running prose. */
+.point-list li > span + span {
+  font-size: var(--step-small);
+  margin-top: 2px;
 }
 
 .point-list li::before {
@@ -1111,6 +1118,40 @@ input[type=range]:focus-visible {
 .boost-table th {
   color: var(--accent);
   font-weight: 700;
+}
+
+/* Target table (loudness normalizer): same visual language as .boost-table.
+   Row labels never wrap, so "−14 LUFS" stays one word group on one line. */
+.target-table {
+  width: 100%;
+  max-width: var(--measure);
+  margin: 12px 0 16px;
+  border-collapse: collapse;
+  font-size: var(--step-small);
+  line-height: 1.35;
+}
+
+.target-table th,
+.target-table td {
+  text-align: left;
+  padding: 8px 12px;
+  border: 1px solid #2e3b33;
+  vertical-align: top;
+}
+
+.target-table thead th {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.target-table tbody th {
+  color: var(--accent);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.target-table tbody tr:nth-child(even) td {
+  background: var(--surface-2);
 }
 
 @media (max-width: 900px) {
@@ -1273,7 +1314,7 @@ main a.btn-primary {
 .steps li span,
 .steps li strong,
 .point-list li,
-.point-list li span,
+.point-list li > span,
 .point-list li strong {
   line-height: 1.35;
 }
