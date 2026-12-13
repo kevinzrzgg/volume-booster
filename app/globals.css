@@ -1319,9 +1319,12 @@ main a.btn-primary {
   line-height: 1.35;
 }
 
-/* Consecutive paragraphs are siblings, not one block: space them from the scale. */
+/* Consecutive paragraphs are siblings, not one block: space them from the scale.
+   .lede's own 8px top margin is for the hero pairing with h1; when it follows
+   a body paragraph it takes the shared related-block spacing instead. */
 .prose-p + .prose-p,
-.lede + .lede {
+.lede + .lede,
+.prose-p + .lede {
   margin-top: var(--space-related);
 }
 
