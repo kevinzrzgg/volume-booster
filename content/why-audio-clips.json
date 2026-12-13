@@ -1,6 +1,6 @@
 {
   "title": "What Is Audio Clipping? Why It Happens and How to Fix It",
-  "description": "Audio clipping explained: what happens when gain pushes peaks past 0 dBFS, how to tell distortion that already exists from clipping you can prevent, and how to boost a file louder safely in your browser — free, no upload.",
+  "description": "Audio clipping explained: what gain pushing peaks past 0 dBFS does, how to spot it, and how to boost a file louder safely in your browser — no upload.",
   "h1": "Audio Clipping: Why It Happens and How to Fix It",
   "heroText": "Audio clipping happens when gain pushes a recording's peaks past the 0 dBFS ceiling and their tops are flattened, which you hear as harsh distortion. Clipping that already exists cannot be undone; the practical fix is prevention: boosting with headroom left, so peaks stay below the ceiling instead of being shaved off.",
   "ctas": [

@@ -615,21 +615,48 @@ input[type=range]:focus-visible {
   padding: 3px;
 }
 
+.meter i,
 .meter .seg {
   flex: 1;
   border-radius: 2px;
   background: #26312a;
+  position: relative;
 }
+
+/* Segments light as the measured level climbs (--level 0..1, 12 segments). */
+.meter i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--safe);
+  opacity: clamp(0, calc((var(--level, 0) * 12 - var(--seg-i, 12)) * 2.5), 1);
+}
+
+.meter i:nth-child(1) { --seg-i: 0; }
+.meter i:nth-child(2) { --seg-i: 1; }
+.meter i:nth-child(3) { --seg-i: 2; }
+.meter i:nth-child(4) { --seg-i: 3; }
+.meter i:nth-child(5) { --seg-i: 4; }
+.meter i:nth-child(6) { --seg-i: 5; }
+.meter i:nth-child(7) { --seg-i: 6; }
+.meter i:nth-child(8) { --seg-i: 7; }
+.meter i:nth-child(9) { --seg-i: 8; }
+.meter i:nth-child(10) { --seg-i: 9; }
+.meter i:nth-child(11) { --seg-i: 10; }
+.meter i:nth-child(12) { --seg-i: 11; }
 
 .meter .seg.lit {
-  background: var(--safe);
+  --level: 1;
 }
 
-.meter .seg.lit.hot {
+/* Limiter engaged (or amber-hot gain): the lit bar reads amber. */
+.meter.m-hot i::after,
+.meter .seg.lit.hot::after {
   background: var(--accent);
 }
 
-.meter .seg.lit.clip {
+.meter .seg.lit.clip::after {
   background: var(--bad);
 }
 
@@ -649,6 +676,7 @@ input[type=range]:focus-visible {
   height: 72px;
 }
 
+.wave i,
 .wave .bar {
   flex: 1;
   min-width: 1px;
@@ -656,8 +684,25 @@ input[type=range]:focus-visible {
   border-radius: 1px;
 }
 
+.wave i.b,
 .wave .bar.b {
   background: var(--accent);
+}
+
+/* Headroom diagram (static re-draw of the tool's own meter) */
+.level-diagram {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+.level-diagram figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: var(--space-2xs);
+  font-size: var(--step-small);
+  color: var(--text-quiet);
 }
 
 /* Status lines */
@@ -1231,6 +1276,12 @@ main a.btn-primary {
 .point-list li span,
 .point-list li strong {
   line-height: 1.35;
+}
+
+/* Consecutive paragraphs are siblings, not one block: space them from the scale. */
+.prose-p + .prose-p,
+.lede + .lede {
+  margin-top: var(--space-related);
 }
 
 .dl-note {

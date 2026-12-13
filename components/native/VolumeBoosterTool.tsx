@@ -540,7 +540,6 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
               data-jtbd-action=""
               data-busy={phase === "rendering" || phase === "encoding" || undefined}
               aria-busy={phase === "rendering" || phase === "encoding" || undefined}
-              aria-disabled={!fileName || undefined}
               onClick={() => {
                 if (decoded) void download("wav");
                 else if (fileName) {
