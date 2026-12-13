@@ -18,15 +18,31 @@
       "items": [
         {
           "title": "Gain is the multiplier",
-          "body": "Gain raises the whole file by the same amount, its peak included.\nA file whose peak already sits close to 0 dBFS has little headroom left, so almost any boost will clip it."
+          "body": "Gain raises the whole file by the same amount, its peak included."
+        },
+        {
+          "title": "No headroom, no clean boost",
+          "body": "A file whose peak already sits close to 0 dBFS has little headroom left, so almost any boost will clip it."
         },
         {
           "title": "Headroom, in dBFS",
-          "body": "Headroom is the distance between the file's peak and the 0 dBFS ceiling.\nA recording that peaks at −12 dBFS has 12 dB of it — roughly room for a 4× gain boost before its peaks touch the ceiling.\nOne that already peaks at −0.5 dBFS has almost none."
+          "body": "Headroom is the distance between the file's peak and the 0 dBFS ceiling."
         },
         {
-          "title": "A limiter helps, but does not make clipping impossible",
-          "body": "A limiter watches the peaks as gain is applied and pushes them down as they near 0 dBFS.\nThat keeps a moderate boost sounding clean.\nOn a file with almost no headroom, even limited peaks change the sound, which is why a preview still matters."
+          "title": "What headroom buys",
+          "body": "A recording that peaks at −12 dBFS has 12 dB of it — roughly room for a 4× gain boost before its peaks touch the ceiling."
+        },
+        {
+          "title": "Near the ceiling",
+          "body": "One that already peaks at −0.5 dBFS has almost none."
+        },
+        {
+          "title": "A limiter helps",
+          "body": "A limiter watches the peaks as gain is applied and pushes them down as they near 0 dBFS.\nThat keeps a moderate boost sounding clean."
+        },
+        {
+          "title": "A limiter is not a promise",
+          "body": "On a file with almost no headroom, even limited peaks change the sound, which is why a preview still matters."
         }
       ]
     },
