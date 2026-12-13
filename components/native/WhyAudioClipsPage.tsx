@@ -3,8 +3,9 @@ import { md } from "@/components/site/md";
 import Link from "next/link";
 import type { NativeRouteProps } from "./registry";
 
-/** Why Audio Clips: the guide page on what clipping is, why gain past 0 dB
- * distorts, and how the tool's limiter keeps a boost safe. */
+/** Why Audio Clips: the guide page on what clipping is, why gain past 0 dBFS
+ * distorts, and how to boost with headroom. The hardcoded meter figure is an
+ * illustrative diagram, not a real measurement. */
 function MeterSegment({ lit, variant }: { lit: boolean; variant?: "clip" }) {
   return (
     <span
@@ -21,7 +22,7 @@ function MeterFigure() {
   return (
     <figure className="before-after-figure">
       <div>
-        <p className="figure-label">Before: peaks pass 0 dB and clip</p>
+        <p className="figure-label">Before (illustrative): peaks pushed past 0 dBFS clip</p>
         <div className="meter" aria-hidden="true">
           {before.map((seg, i) => (
             <MeterSegment key={i} lit={seg.lit} variant={seg.variant} />
@@ -29,7 +30,7 @@ function MeterFigure() {
         </div>
       </div>
       <div>
-        <p className="figure-label">After: the tool's export, peaks at the safe limit</p>
+        <p className="figure-label">After (illustrative): peaks held at the safe limit</p>
         <div className="meter" aria-hidden="true">
           {after.map((seg, i) => (
             <MeterSegment key={i} lit={seg.lit} />
@@ -37,6 +38,9 @@ function MeterFigure() {
           <span className="safe-mark" style={{ left: "75%" }} />
         </div>
       </div>
+      <figcaption className="figure-label">
+        Illustrative diagram of a peak meter, drawn to explain clipping — not a measurement from a real file, and not a depiction of repair.
+      </figcaption>
     </figure>
   );
 }
