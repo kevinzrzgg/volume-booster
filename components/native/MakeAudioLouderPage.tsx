@@ -220,6 +220,18 @@ export default function MakeAudioLouderPage({ content }: NativeRouteProps) {
               </div>
             </section>
           ) : null}
+
+          <section className="section closing" aria-label="Back to the tool">
+            <p className="prose-p">
+              Ready to hear it? The tool is at the top of this page — pick a file, set the gain and
+              download the louder result without leaving it.
+            </p>
+            <p className="closing-action">
+              <a className="btn-primary" href="#tool">
+                Choose a file first
+              </a>
+            </p>
+          </section>
         </article>
       </main>
       <SiteFooter />
