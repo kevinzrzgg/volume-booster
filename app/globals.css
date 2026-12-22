@@ -804,6 +804,20 @@ input[type=range]:focus-visible {
   flex-wrap: wrap;
 }
 
+/* Stacked console parts keep a visible gap so their rounded edges never touch,
+   at every width and after the extras fold open (same token as .more-options) */
+.console-grid > * + *,
+.console-left > * + *,
+.console-right > * + * {
+  margin-block-start: var(--space-related);
+}
+
+.actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 .field-label {
   font-size: var(--step-small);
   font-weight: 700;
