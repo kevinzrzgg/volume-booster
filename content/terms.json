@@ -1,60 +1,43 @@
 {
   "title": "Terms of Service – Volume Booster",
-  "description": "Terms for using Volume Booster: the tool is provided as is, safe listening is your responsibility, and your files remain yours.",
+  "description": "Terms for using Volume Booster: acceptable use, the warranty boundary, liability, termination, and the site's independence from the brands it names.",
   "h1": "Terms of Service",
-  "heroText": "Short terms for a simple tool: use it freely, and know where your responsibilities begin.",
-  "ctas": [
-    {
-      "label": "Boost a file now",
-      "href": "/",
-      "primary": true
-    },
-    {
-      "label": "About",
-      "href": "/about/",
-      "primary": false
-    }
-  ],
+  "heroText": "The short version: use the tool on files you have the right to modify, judge results by listening before you rely on them, and paid plans follow the rules below.",
+  "ctas": [],
   "sections": [
-    {
-      "id": "the-service",
-      "title": "The service",
-      "body": "Volume Booster is a free web tool that amplifies audio and video files in your browser. It is provided as is, and we do not guarantee a particular audio result — how much a recording can be boosted without distortion depends on the recording itself."
-    },
-    {
-      "id": "safe-listening",
-      "title": "Safe listening",
-      "body": "Boosted audio can reach uncomfortable levels. You are responsible for your hearing and your speakers or headphones; start at low playback volume after boosting."
-    },
-    {
-      "id": "your-files",
-      "title": "Your files",
-      "body": "You keep all rights to the files you boost, and you are responsible for having the right to use them. The site never receives or stores them."
-    },
     {
       "id": "acceptable-use",
       "title": "Acceptable use",
-      "body": "Do not use the tool to prepare material that breaks the law or anyone's rights, and do not attempt to disrupt the site. We may limit or end access for misuse. The independent tool is not affiliated with Google, Chrome or any named competitor."
+      "body": "Use the site on audio and video you own or have permission to modify. Do not use it to process material you have no right to change, or to break any law that applies to you."
+    },
+    {
+      "id": "warranty",
+      "title": "No guarantee of results",
+      "body": "The tool is provided as is. We make no promise about how any particular file will sound after boosting, and you confirm the result with the preview before downloading. The site is independent and not affiliated with, endorsed by, or sponsored by any brand it names, including competitors used for comparison."
+    },
+    {
+      "id": "liability",
+      "title": "Liability",
+      "body": "To the extent the law allows, the site is not liable for lost data or indirect damages arising from use of the tool. Keep your own copy of any file before you modify it."
+    },
+    {
+      "id": "termination",
+      "title": "Termination",
+      "body": "You can stop using the site at any time and cancel a plan from your account. We may suspend an account that breaks these terms; paid periods already purchased run their course or are refunded per the [refund policy](/refund/). Questions go through the [contact page](/contact/); purchases and data handling are also covered in the [privacy policy](/privacy/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "name": "Terms of Service – Volume Booster",
-        "url": "https://site.example/terms/"
-      },
-      {
-        "@type": "Organization",
-        "name": "Volume Booster",
-        "url": "https://site.example/"
-      },
-      {
-        "@type": "WebSite",
-        "name": "Volume Booster",
-        "url": "https://site.example/"
-      }
-    ]
+    "@type": "Article",
+    "headline": "Terms of Service",
+    "author": {
+      "@type": "Organization",
+      "name": "Volume Booster"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Volume Booster"
+    },
+    "url": "https://volumebooster.shop/terms/"
   }
 }

@@ -1,29 +1,29 @@
 {
-  "title": "Privacy Policy — Volume Booster",
-  "description": "Privacy Policy for Volume Booster: data practices, commitments, and how to reach the operator.",
+  "title": "Privacy Policy – Volume Booster",
+  "description": "Volume Booster stores nothing you process: files stay in your browser. This policy covers account email, hosted checkout data and your rights.",
   "h1": "Privacy Policy",
-  "heroText": "This page states the privacy policy for Volume Booster. Practices change only after this page is updated.",
+  "heroText": "This site is built so there is very little to protect: your files are processed in your browser and never uploaded. Here is everything that is stored, and by whom.",
   "ctas": [],
   "sections": [
     {
-      "id": "aggregate-cookieless-analytics-disclosure",
-      "title": "Aggregate Cookieless Analytics Disclosure",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "id": "data",
+      "title": "What is stored",
+      "body": "Files and settings you give the tool exist only in your browser for the job and are not kept afterwards. If you sign in with Google, we store the account email to keep your plan, purchases and receipts together. Payment details go to the hosted checkout provider and are never stored by this site."
     },
     {
-      "id": "contact-path",
-      "title": "Contact Path",
-      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."
+      "id": "retention",
+      "title": "How long it is kept",
+      "body": "Nothing from the tool persists after you close or refresh the page. The account email is kept while the account is open and deleted on request. The payment provider holds purchase records under its own terms."
     },
     {
-      "id": "data-categories",
-      "title": "Data Categories",
-      "body": "This site processes the following categories of data: none (source: browser; purpose: audio file is decoded, boosted, limited and encoded entirely in the visitor's browser via Web Audio API; never transmitted; retention: zero — file never leaves the device; processor: first party (client-side code only); legal basis: not_applicable); usage/log (source: browser; purpose: aggregate, cookieless, identifier-free page and interaction counts on the production site; retention: aggregate only; no device storage; processor: first party; legal basis: legitimate interest). No personal data beyond what is listed here is collected."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "Only the cookies that sign-in and checkout need are used. There are no advertising or tracking cookies. To withdraw, clear this site's cookies in your browser — details are on the [cookie notice](/cookies/)."
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "rights",
+      "title": "Your rights",
+      "body": "You can ask to see, correct or delete your account data, or close the account, through the [contact page](/contact/). The [terms](/terms/) cover the service side; the [refund policy](/refund/) covers purchases."
     },
     {
       "id": "your-files",
@@ -33,8 +33,16 @@
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Privacy Policy",
-    "dateModified": "2026-12-06"
+    "@type": "Article",
+    "headline": "Privacy Policy",
+    "author": {
+      "@type": "Organization",
+      "name": "Volume Booster"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Volume Booster"
+    },
+    "url": "https://volumebooster.shop/privacy/"
   }
 }

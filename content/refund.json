@@ -1,0 +1,65 @@
+{
+  "title": "Volume Booster Refunds & Cancellation Policy",
+  "description": "How refunds and cancellations work on Volume Booster: cancel Pro anytime, request a refund within 14 days of purchase through the contact form.",
+  "h1": "Volume Booster Refunds & Cancellations",
+  "heroText": "Paid plans on Volume Booster come with a plain rule: cancel anytime, and ask for a refund within 14 days of a purchase if it is not what you expected. Every request goes through the contact form on this site and is read by the site's owner.",
+  "ctas": [
+    {
+      "label": "Request a refund",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-plans-cover",
+      "title": "What your purchase covers",
+      "body": "Pro and Lifetime unlock the louder-export tools on this site, not a separate app. A purchase covers the online tools you use in your browser; it does not cover a volume booster chrome extension, a phone app, or desktop software from another maker."
+    },
+    {
+      "id": "cancel-anytime",
+      "title": "Cancel anytime",
+      "body": "A monthly Pro subscription has no contract and no minimum term. Cancelling stops the next charge; your paid access stays on until the end of the period you already paid for."
+    },
+    {
+      "id": "refund-window",
+      "title": "14-day refund window",
+      "body": "If a purchase does not do the job you bought it for, tell the owner within 14 days of the charge and you get the money back. This applies to the first month of Pro at $1, to regular monthly renewals, to the $39 yearly plan, and to the $49 Lifetime license."
+    },
+    {
+      "id": "how-to-request",
+      "title": "How to request a refund",
+      "body": "Use the message form on the contact page. Include the email address the receipt went to, which plan you bought, the date of the charge, and one line on what fell short. A sentence like \"a video I needed to make louder came out distorted\" is enough; no long explanation is needed."
+    },
+    {
+      "id": "what-happens-next",
+      "title": "What happens next",
+      "body": "Refunds are sent to the same payment method the purchase used. One request is usually enough; the owner replies personally, so allow a day or two. If a reply does not arrive, send the form again."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do you need my files to process a refund?",
+      "answer": "No. Files are never uploaded from this site's tools, so there is nothing on a server to send back or check. A refund needs only the receipt email, the plan, and the date of the charge."
+    },
+    {
+      "question": "Can I get a refund if I used the tools already?",
+      "answer": "Yes, within 14 days of the charge. Use does not affect the refund, whether you ran jobs to increase video volume or to increase mp3 volume."
+    },
+    {
+      "question": "What happens to my plan after a refund?",
+      "answer": "Paid access ends with the refund. If you bought Pro to make video louder in the browser and later change your mind, you can subscribe again whenever you need it."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Volume Booster Refunds & Cancellations",
+    "url": "https://volumebooster.shop/refund/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Volume Booster",
+      "url": "https://volumebooster.shop/"
+    }
+  }
+}

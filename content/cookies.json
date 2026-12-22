@@ -1,0 +1,46 @@
+{
+  "title": "Cookie Policy – Volume Booster",
+  "description": "Which cookies volumebooster.shop uses: a sign-in session and checkout security only. No advertising or tracking cookies, and how to control them.",
+  "h1": "Cookie Policy",
+  "heroText": "Volume Booster uses as few cookies as a site with accounts and payments can. This page lists what is set, what is never set, and how to control it.",
+  "ctas": [
+    {
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "cookies-we-set",
+      "title": "Cookies we set",
+      "body": "Two kinds, both there for the site to work.",
+      "items": [
+        {
+          "title": "Sign-in session",
+          "body": "A cookie that keeps you signed in to your account after you sign in with Google. Without it, every page load would log you out."
+        },
+        {
+          "title": "Checkout security",
+          "body": "Cookies set during payment to protect the transaction against fraud. They are set by the payment process and expire afterwards."
+        }
+      ]
+    },
+    {
+      "id": "cookies-we-never-set",
+      "title": "Cookies we never set",
+      "body": "No advertising cookies, no cross-site tracking, no analytics that follows you to other sites. Your audio and video files are processed in your browser and are not part of any cookie or server record."
+    },
+    {
+      "id": "controlling-cookies",
+      "title": "Controlling cookies",
+      "body": "Your browser's settings let you block or delete cookies at any time. Blocking the sign-in cookie means you can still use the free tool, but you will stay signed out of your account. Questions about this policy go through the form on the [contact page](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "url": "https://volumebooster.shop/cookies/"
+  }
+}

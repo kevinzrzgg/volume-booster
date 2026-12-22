@@ -5,7 +5,17 @@
     "/images/console-faders.png",
     "/images/headphones-laptop.png",
     "/images/quiet-recording.png",
-    "/images/vision-manifest.json"
+    "/images/vision-manifest.json",
+    "/images/entities/price-row.svg",
+    "/images/entities/files-row.svg",
+    "/images/entities/size-row.svg",
+    "/images/entities/export-row.svg",
+    "/images/entities/billing-row.svg",
+    "/images/entities/volume-booster-self.svg",
+    "/images/entities/letasoft-sound-booster.svg",
+    "/images/entities/600-volume.svg",
+    "/images/entities/123apps-premium.svg",
+    "/images/entities/getvolumebooster.svg"
   ],
   "missing": []
 }

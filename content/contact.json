@@ -1,59 +1,39 @@
 {
   "title": "Contact Volume Booster",
-  "description": "Write to the owner of Volume Booster about a wrong result, a missing feature or a privacy question.",
+  "description": "Write to the Volume Booster owner through the message form: a result that looks wrong, a missing feature, a billing question or a privacy request.",
   "h1": "Contact Volume Booster",
-  "heroText": "The message form below goes straight to the site's owner, who reads every message.",
+  "heroText": "Use the message form on this page. Every message reaches the owner directly.",
   "ctas": [
     {
-      "label": "Boost a file now",
+      "label": "Back to the tool",
       "href": "/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "what-to-write-about",
-      "title": "What to write about",
-      "body": "Write about a boost that sounds wrong, a file that would not process, a feature you are missing, or a privacy request.",
-      "items": [
-        {
-          "title": "A wrong or distorted result",
-          "body": "Include the kind of file, the gain you set, and what you expected to hear."
-        },
-        {
-          "title": "A file that would not process",
-          "body": "Include the file type, its approximate length, and your browser."
-        },
-        {
-          "title": "Privacy or deletion",
-          "body": "Say what you are asking about; the [privacy policy](/privacy/) covers what the site keeps, which is almost nothing."
-        }
-      ]
+      "id": "what-to-write",
+      "title": "What to write",
+      "body": "Tell us what you were doing and what you expected. If a result looks wrong, include the kind of file (MP3, MP4, and roughly how long it is), the gain you set, and what you heard. For a billing question, include the email on the account. For a privacy or deletion request, say what to remove."
     },
     {
-      "id": "what-we-cannot-help-with",
-      "title": "What we cannot help with",
-      "body": "Your files never reach this site, so the owner cannot boost a file for you, recover one you already processed, or advise on recordings you have not tried here."
+      "id": "what-we-cant-help",
+      "title": "What this site cannot help with",
+      "body": "The tool works on files, not on your device's system volume, so a computer or phone that is simply too quiet is outside what we can change — [the comparison page](/extension-or-online/) explains why. We cannot recover a file after you downloaded or closed the page, since nothing was ever stored here. Rights questions about recordings you did not make belong with the recording's owner."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "name": "Contact Volume Booster",
-        "url": "https://site.example/contact/"
-      },
-      {
-        "@type": "Organization",
-        "name": "Volume Booster",
-        "url": "https://site.example/"
-      },
-      {
-        "@type": "WebSite",
-        "name": "Volume Booster",
-        "url": "https://site.example/"
-      }
-    ]
+    "@type": "Article",
+    "headline": "Contact Volume Booster",
+    "author": {
+      "@type": "Organization",
+      "name": "Volume Booster"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Volume Booster"
+    },
+    "url": "https://volumebooster.shop/contact/"
   }
 }

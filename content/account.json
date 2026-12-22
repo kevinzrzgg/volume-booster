@@ -1,0 +1,45 @@
+{
+  "title": "Your Account – Volume Booster",
+  "description": "Sign in to see your Volume Booster plan, your per-task file limit and your receipts. Google sign-in, no password to remember.",
+  "h1": "Your Account",
+  "heroText": "Sign in to see the plan you are on and what it allows. Nothing here runs without you: your files stay in your browser, and your account only holds your plan and your settings.",
+  "ctas": [
+    {
+      "label": "See plans and prices",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-your-account-holds",
+      "title": "What your account holds",
+      "body": "Your account is a record of the plan you bought, not a file store. Audio and video you boost never leave your browser, so there is nothing to browse here.",
+      "items": [
+        {
+          "title": "Your plan",
+          "body": "The tier you are on, whether it renews monthly or yearly, and the day it renews."
+        },
+        {
+          "title": "Your per-task limit",
+          "body": "How many files one task may hold on your plan, so a batch boost fails loudly instead of silently dropping files."
+        },
+        {
+          "title": "Your receipts",
+          "body": "A history of what you paid and when, for expense notes or refunds."
+        }
+      ]
+    },
+    {
+      "id": "trouble-signing-in",
+      "title": "Trouble signing in",
+      "body": "If Google sign-in fails or your plan does not appear after purchase, write through the form on the contact page and include the Google address you signed in with and, for a missing plan, the date you bought it."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Your Account",
+    "url": "https://volumebooster.shop/account/"
+  }
+}

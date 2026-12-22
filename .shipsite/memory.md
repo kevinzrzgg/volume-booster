@@ -17,9 +17,10 @@ _(none yet)_
 - 2026-12-06 · 本站全免费无账号无定价页：不做标签页增强（网页沙箱做不到）、不做 EQ/剪辑；北极星是每周调响文件下载数，收入为不打断任务的非侵入广告。 — why: PRD 与竞品拆解结论：品类免费优先，SoundBooster 只播不导出是必须击败的缺口。 (from run_76250f35-705-design)
 
 ## Open issues
-_(none yet)_
+- 2026-12-22 · On this site, add_page with keyword "volume booster pro" is repeatedly (3×) rejected as add_page_needs_full_planning reason "new_pricing" even for pure third-party review articles with no pricing content — likely because — why: Avoid burning more retries on the same wording; next attempt should either drop the "pro" token, use start_planning, or wait for gate fix. (from dijiang:turn_2cc687903cec44c58a65)
 
 ## Lessons
+- 2026-12-22 · check_design 不接受空对象 changes={}；无字段要改时不重发 check（上次通过结果仍有效），收尾直接 USE_CHECKED_DRAFT。 — why: 2026-12-22 收尾轮发送 changes={} 被拒「changes is not a JSON object」，浪费一轮。 (from run_3ef21f1f-b2b-design)
 - 2026-12-12 · ol.steps spacing is the shared .steps rule in app/globals.css: gap and li+li margin both use var(--space-related), because a flex gap alone was measured as 0px between items. --space-2xs is not defined in frame.css. — why: Post-launch packed-list finding on ver_52f15b37-77c counted 0px between four long ol.steps items at 1440px. Local measure after the shared-rule change showed a 14px gap at 17px type. (from run_412a1fbf-c3b)
 - 2026-12-12 · Growth copy on /extension-or-online is extra sections after the existing comparison; do not rewrite loudness-normalizer.json or make-audio-louder.json to add the “volume booster extension” link — those pages’ approved JS — why: run_5ed060d1: editing those two JSON files failed the frozen-copy floor; restoring 539b1695 content and putting the anchor in LoudnessNormalizerPage and MakeAudioLouderPage passed. (from run_5ed060d1-272)
 - 2026-12-11 · Homepage format-list repeat is resolved by keeping MP3/WAV/M4A/FLAC/MP4/WebM only in the Choose-a-file step; the “Which files can I boost?” FAQ and its JSON-LD state the 200 MB MAX_FILE_BYTES limit instead. — why: Post-launch finding on ver_289b98e7-885: paragraphs 7 and 17 restated the same formats. The tool already refuses files over 200 MB, and that limit was missing from the page. (from run_fcef4136-f8e)
