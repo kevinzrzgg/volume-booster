@@ -777,7 +777,7 @@
     "https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;700&display=swap"
   ],
   "ogImage": "/images/console-faders.png",
-  "contactEmail": "hello@volumebooster.app",
+  "contactEmail": "hello@volumebooster.shop",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
     {
@@ -837,7 +837,11 @@
   "analyticsTags": {
     "ga4": "G-42QTD6F8KX",
     "clarity": "zwu068l2bb",
-    "gtm": "GTM-56TGNTKD"
+    "gtm": "GTM-56TGNTKD",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "volumebooster.shop"
+    }
   },
   "googleSiteVerification": "gCZoNMdyz_qBT11sl64ptq5RiVT2wReKGsJ1CcSbej8"
 }
