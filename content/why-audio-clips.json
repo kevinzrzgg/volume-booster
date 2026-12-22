@@ -1,127 +1,120 @@
 {
   "title": "What Is Audio Clipping? Why It Happens and How to Fix It",
-  "description": "Audio clipping explained: what gain pushing peaks past 0 dBFS does, how to spot it, and how to boost a file louder safely — no upload.",
-  "h1": "Audio Clipping: Why It Happens and How to Fix It",
-  "heroText": "Audio clipping happens when gain pushes a recording's peaks past the 0 dBFS ceiling and their tops are flattened, which you hear as harsh distortion. Clipping that already exists cannot be undone; the practical fix is prevention: boosting with headroom left, so peaks stay below the ceiling instead of being shaved off.",
-  "ctas": [
-    {
-      "label": "Boost a file safely",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "description": "Audio clipping is distortion that happens when a signal is pushed past its ceiling. Learn the causes, how to hear it, and how to boost volume without it.",
+  "h1": "What Is Audio Clipping? Why It Happens and How to Fix It",
+  "heroText": "You boost a quiet file, and instead of louder sound you get a crackling, distorted mess. That is clipping: the audio signal was pushed past the ceiling a digital file can hold. This guide shows you what clipping sounds like, why it happens, and how to make audio louder without it.",
+  "ctas": [],
   "sections": [
     {
-      "id": "how-clipping-works",
-      "title": "Gain, peaks and the 0 dBFS ceiling",
-      "body": "Every recording has a peak — its loudest instant. In digital audio that level is measured in dBFS (decibels relative to full scale), and 0 dBFS is a hard ceiling: there is simply nowhere louder to go. When gain would push the loudest parts past 0 dBFS, they get shaved flat instead, and that shaving is clipping — the crackling, breaking-up distortion you hear at the loud moments.",
+      "id": "what-clipping-is",
+      "title": "What clipping sounds like",
+      "body": "Clipping is sound distortion you can hear, not a setting gone wrong. When a waveform is amplified past its maximum level, the tops of the waves are cut flat, and the result is a harsh, crackling or buzzing quality on the loudest parts of a track."
+    },
+    {
+      "id": "why-it-happens",
+      "title": "Why it happens when you boost volume",
+      "body": "A digital audio file has a fixed ceiling: 0 decibels, the loudest the waveform can be stored. Boosting the volume raises the whole waveform toward that ceiling, and any part that would pass it gets flattened instead. Three common causes:",
       "items": [
         {
-          "title": "Gain is the multiplier",
-          "body": "Gain raises the whole file by the same amount, its peak included."
+          "title": "The boost is too strong",
+          "body": "A quiet recording often has little headroom left, so even a moderate boost pushes its loudest peaks over the ceiling. Boosting harder makes the distortion worse, not the music clearer."
         },
         {
-          "title": "No headroom, no clean boost",
-          "body": "A file whose peak already sits close to 0 dBFS has little headroom left, so almost any boost will clip it."
+          "title": "The system volume limit is already maxed",
+          "body": "On a windows pc, a laptop or a phone, the output chain itself can clip: the file's peaks plus an app's gain plus the system slider all add up. If one link is already at its limit, the extra gain from a booster turns into distortion."
         },
         {
-          "title": "Headroom, in dBFS",
-          "body": "Headroom is the distance between the file's peak and the 0 dBFS ceiling."
-        },
-        {
-          "title": "What headroom buys",
-          "body": "A recording that peaks at −12 dBFS has 12 dB of it — roughly room for a 4× gain boost before its peaks touch the ceiling."
-        },
-        {
-          "title": "Near the ceiling",
-          "body": "One that already peaks at −0.5 dBFS has almost none."
-        },
-        {
-          "title": "A limiter helps",
-          "body": "A limiter watches the peaks as gain is applied and pushes them down as they near 0 dBFS.\nThat keeps a moderate boost sounding clean."
-        },
-        {
-          "title": "A limiter is not a promise",
-          "body": "On a file with almost no headroom, even limited peaks change the sound, which is why a preview still matters."
+          "title": "The player was loud before the boost",
+          "body": "Some files are already compressed to sound loud. A track mastered at near-full scale has almost no room left, so almost any boost clips it. Quieter, dynamic recordings accept a boost far better."
         }
       ]
     },
     {
-      "id": "how-to-boost-safely",
-      "title": "Boost with a preview, not a promise",
-      "body": "The tool walks the boost with you: it shows the file's measured peak, a limiter holds the peaks while gain goes up, and you hear the result before you keep it.",
-      "items": [
+      "id": "how-to-tell",
+      "title": "How to check a file for clipping",
+      "body": "You do not need special software to notice it. Play the boosted result and listen for these signs:",
+      "steps": [
         {
-          "title": "1. Choose your file",
-          "body": "Pick an audio or video file. Everything runs locally in your browser — the file never leaves your device."
+          "title": "Listen to the loud parts",
+          "body": "Chorus, hits and shouts clip first. If the crackle appears only on the peaks, the boost is past the file's headroom."
         },
         {
-          "title": "2. Set the boost and watch the meter",
-          "body": "Adjust the gain up to the tool's maximum of 600% and keep an eye on the peak readout: the more headroom the file has, the farther the boost can go before the limiter starts working."
+          "title": "Compare against the original",
+          "body": "Play the original right after the boosted version. New hiss, buzzing or a brittle edge that the original does not have is clipping, not a codec artifact."
         },
         {
-          "title": "3. Listen, then download",
-          "body": "Play the result back, especially the loudest passage, before downloading it as MP3 or WAV. The preview is the honest check; the export simply keeps what you heard."
+          "title": "Watch the meter",
+          "body": "Any player or editor with a level meter shows the waveform pressing against 0 dB. A meter that stays pinned at the top during peaks confirms it."
         }
       ]
     },
     {
-      "id": "quick-test",
-      "title": "A quick test: compare the loud passage",
-      "body": "Before keeping a boost, put the original and the boosted file side by side. Play the same loud passage from each at a low playback volume: at low volume, clipping shows up as a crackle or fuzz on the loudest syllables that the original does not have.",
-      "items": [
+      "id": "how-to-fix",
+      "title": "How to fix a clipped file",
+      "body": "Once a file is exported with clipped peaks, the flat tops are baked in and cannot be recovered. Fix it by going back to the original and boosting less, or by evening out the loudness instead of amplifying the peaks:",
+      "steps": [
         {
-          "title": "If the boosted passage already sounds distorted",
-          "body": "The distortion was baked in before the boost — flat peaks cannot be un-flattened. Seek a clean source instead: the untouched original, a re-export from the project that made it, or a lossless copy."
+          "title": "Lower the boost",
+          "body": "Return to the original file and raise the volume by a smaller step. Test the loudest section first; if it stays clean, the level is safe for the whole file."
         },
         {
-          "title": "If it sounds clean",
-          "body": "Reduce the gain a step and preview again, so the peaks sit farther from 0 dBFS. Cleaner at a slightly lower level beats loud with a crackle."
+          "title": "Normalize instead of pushing peaks",
+          "body": "Loudness normalization raises a quiet file to a target level while keeping peaks inside the ceiling. It is the better tool for a recording that is quiet overall rather than quiet at the peaks."
+        },
+        {
+          "title": "Fix the weak link outside the file",
+          "body": "If the file is fine but the playback is too soft, the problem is the device, not the audio: quiet laptop speakers, a low system slider on a windows pc, or a quiet browser tab audio stream. Raise the weakest link before amplifying the file itself."
         }
       ]
     },
     {
-      "id": "who-the-tool-is-for",
-      "title": "Who the free browser tool is for — and its limits",
-      "body": "The Volume Booster is a free tool that runs entirely in your browser, made for the occasional job: a quiet lecture recording, voice memo or video whose sound you want louder, without installing software or uploading a private file anywhere. Its limits are honest ones:",
-      "items": [
-        {
-          "title": "What it works on",
-          "body": "Files you already have — not audio that is playing or streaming."
-        },
-        {
-          "title": "What it cannot do",
-          "body": "Repair distortion that is already in a file: flattened peaks are gone for good."
-        },
-        {
-          "title": "What the source decides",
-          "body": "A clean, quiet file boosts cleanly, while a file that already peaks near 0 dBFS gives the boost almost nothing to work with."
-        }
-      ]
+      "id": "boost-without-clipping",
+      "title": "Boosting volume without clipping",
+      "body": "Our online tools work on the file itself: the [Volume Booster](/) on the home page amplifies audio and video files, and the [Loudness Normalizer](/loudness-normalizer/) raises quiet recordings to an even target level. Test a small boost first and check the loudest part of the result before you export. You can also read the [extension vs online comparison](/extension-or-online/) to see which route fits your setup.",
+      "image": {
+        "src": "/images/console-faders.png",
+        "alt": "A gray and white audio mixer with its faders",
+        "credit": "Donatello Trisolino via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/a-gray-and-white-audio-mixer-6176716/"
+      }
     },
     {
-      "id": "before-and-after",
-      "title": "What clipping looks like on a peak meter",
-      "body": "The meters below are an illustrative diagram of what clipping looks like on a peak meter, drawn to explain the idea — they are not a measurement taken from a real file, and they do not show a repair of damaged audio."
-    },
-    {
-      "id": "clipping-vs-loudness",
-      "title": "Clipping is not a loudness target",
-      "body": "Preventing clipping answers one question: how loud can this file get before its peaks reach the ceiling? Choosing how loud the file should be is a different job — [loudness normalization](/loudness-normalizer/) brings a file to a measured LUFS target instead. If plain maximum volume is the whole job, [make audio louder online](/make-audio-louder/) takes you through it step by step. Whichever route you take, decide with your ears: preview the result before you keep it."
+      "id": "hearing-safety",
+      "title": "A note on hearing safety",
+      "body": "Louder is not always better. Listening at very high volume for long stretches can damage your hearing, and a booster makes it easy to go further than you should. If you cannot hear someone talking at arm's length, or you notice ringing after a session, take the level down and give your ears a break."
     }
   ],
   "faq": [
     {
-      "question": "Can clipping already in a file be repaired?",
-      "answer": "Not really. Once a waveform's peaks are flattened, the detail that was there is gone — a repair tool can only smooth the edges. Prevention is the practical fix: leave headroom as you boost, so clipping never happens in the first place. If the file you have is already distorted, a clean source is the way out."
+      "question": "Does boosting volume always cause clipping?",
+      "answer": "No. Clipping happens only when the boosted peaks would pass the file's 0 dB ceiling. A recording with quiet peaks and headroom to spare can be amplified cleanly. The risk grows with files that are already mastered loud, so always test the loudest section first and step the boost up until the peaks stay clean."
     },
     {
-      "question": "How much gain is safe?",
-      "answer": "It depends on the file's headroom — the distance between its peak and 0 dBFS (the example above gives the numbers). A file with lots of headroom takes a large boost before the limiter starts working; one that already peaks near the ceiling has almost none, so a small boost is all it can take cleanly. The tool shows the measured peak as you adjust, and the preview tells you the rest."
+      "question": "Can clipping be removed after export?",
+      "answer": "The flattened peaks are permanently part of the file, so they cannot be restored. You can soften the harm with a limiter or de-clipping filter in an editor, but the honest fix is to start again from the original with a lower boost, or to normalize loudness instead of amplifying peaks."
     },
     {
-      "question": "MP3 or WAV — which should I download?",
-      "answer": "WAV keeps the full quality of the boosted signal and takes more space; MP3 keeps the file small. Neither format can undo a boost that was set too high, so listen to the preview first — especially the loudest passage — then pick the format that suits where the file is going."
+      "question": "Why does my quiet MP3 clip when a FLAC does not?",
+      "answer": "A lossy MP3 re-encodes the waveform, and files saved at full scale leave the codec very little margin. A FLAC of the same recording often has slightly more headroom. If an MP3 distorts, try a lower boost on it, or work from the lossless original if you have one."
+    },
+    {
+      "question": "What boost level should I start with?",
+      "answer": "Start small. Raise the volume, play the loudest chorus or hit, and stop the moment you hear crackle or harshness. A file that stays clean at that level is safe for the whole track. If even a small boost distorts, normalize the loudness instead of pushing the peaks."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "What Is Audio Clipping? Why It Happens and How to Fix It",
+    "author": {
+      "@type": "Organization",
+      "name": "Volume Booster"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Volume Booster",
+      "url": "https://volumebooster.shop/"
+    },
+    "mainEntityOfPage": "https://volumebooster.shop/why-audio-clips/"
+  }
 }

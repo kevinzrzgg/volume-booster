@@ -1,40 +1,49 @@
 {
-  "title": "Privacy Policy — Volume Booster",
-  "description": "Privacy Policy for Volume Booster: data practices, commitments, and how to reach the operator.",
+  "title": "Privacy Policy – Volume Booster",
+  "description": "What Volume Booster collects, how your files and account data are handled, and how to request deletion.",
   "h1": "Privacy Policy",
-  "heroText": "This page states the privacy policy for Volume Booster. Practices change only after this page is updated.",
+  "heroText": "This policy explains what Volume Booster collects, what happens to the files you boost, and how to have your data deleted. The short version: your files are processed to produce your result, your account holds only what it needs, and deletion requests through the contact page are honored.",
   "ctas": [],
   "sections": [
     {
-      "id": "aggregate-cookieless-analytics-disclosure",
-      "title": "Aggregate Cookieless Analytics Disclosure",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "id": "what-we-collect",
+      "title": "What we collect",
+      "body": "Three kinds of data, nothing more:",
+      "items": [
+        {
+          "title": "Account data",
+          "body": "If you sign in, we receive the name and email your Google account shares, to identify your plan and your login. We set no other profile fields."
+        },
+        {
+          "title": "Your files",
+          "body": "Files you process are handled to produce the result you asked for. They are not published, shared or used for any other purpose, and results are returned to you, not shown to others."
+        },
+        {
+          "title": "Messages",
+          "body": "What you send through the contact form is kept so we can answer it, including the email you write from."
+        }
+      ]
     },
     {
-      "id": "contact-path",
-      "title": "Contact Path",
-      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."
+      "id": "third-parties",
+      "title": "Third parties we rely on",
+      "body": "Google sign-in handles authentication, so we never see your Google password. Stripe processes payments for paid plans, so card details go to Stripe, not to us. These providers process data under their own privacy terms."
     },
     {
-      "id": "data-categories",
-      "title": "Data Categories",
-      "body": "This site processes the following categories of data: none (source: browser; purpose: audio file is decoded, boosted, limited and encoded entirely in the visitor's browser via Web Audio API; never transmitted; retention: zero — file never leaves the device; processor: first party (client-side code only); legal basis: not_applicable); usage/log (source: browser; purpose: aggregate, cookieless, identifier-free page and interaction counts on the production site; retention: aggregate only; no device storage; processor: first party; legal basis: legitimate interest). No personal data beyond what is listed here is collected."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "The site uses the cookies it needs to keep you signed in and to run your session. We do not run advertising trackers on the tools."
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
-    },
-    {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "id": "your-choices",
+      "title": "Deleting your data",
+      "body": "You can request deletion of your account and its data at any time through the form on the contact page, from the email on the account. Cancelling a subscription stops future billing; see the refund policy for what that means for payments already made."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Privacy Policy",
-    "dateModified": "2026-12-06"
+    "name": "Privacy Policy – Volume Booster",
+    "url": "https://volumebooster.shop/privacy/"
   }
 }

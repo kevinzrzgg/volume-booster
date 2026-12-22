@@ -1,140 +1,182 @@
 {
   "title": "Volume Booster Extension vs Online Tool: Which One Do You Need",
-  "description": "A browser extension boosts tab playback only; an online volume booster fixes quiet files you can download. Compare both and pick the right one for your job.",
-  "h1": "Volume Booster Extension or Online Tool?",
-  "heroText": "A volume booster extension makes browser tabs louder while you play them. An online volume booster makes the file itself louder, so you can download it. They solve two different problems — this page tells you which one yours is.",
-  "ctas": [
-    {
-      "label": "Make a file louder — free, no install",
-      "href": "/",
-      "primary": true
-    },
-    {
-      "label": "See how the tool works",
-      "href": "/make-audio-louder/"
-    }
-  ],
+  "description": "A browser extension boosts live tab audio on your device; an online volume booster raises a file you keep and reuse. Compare both and pick the right one.",
+  "h1": "Volume Booster Extension vs Online Tool: Which One Do You Need",
+  "heroText": "Both fix the same problem: sound that is too quiet. A browser extension boosts the audio playing in your tabs right now; an online volume booster boosts the file itself, so the louder version is saved and stays loud everywhere you play it. The right choice depends on whether you need the fix once or in the file.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-extensions-do",
-      "title": "What a volume booster extension does",
-      "body": "An extension adds gain at playback time. It works on anything playing in a browser tab — videos, music players, web calls — turning up what you hear beyond the player's own volume slider. That is its whole job, and it does it well: if a YouTube video or a call is too quiet while it plays, an extension is the right tool."
-    },
-    {
-      "id": "extension-limit",
-      "title": "The hard limit: it cannot change the file",
-      "body": "An extension only changes what you hear while playing. It cannot touch the audio inside the file, so a quiet recording stays quiet everywhere else: shared to a colleague, downloaded on a phone, played through a car speaker, the quietness travels with it. If the file itself needs to be louder, no extension will get you there."
-    },
-    {
-      "id": "when-online-wins",
-      "title": "When the online tool is the better choice",
-      "body": "An online volume booster works on the file directly. Choose it when any of these describe your job:",
+      "id": "what-an-extension-does",
+      "title": "What a browser extension does",
+      "body": "An extension sits in your browser and amplifies whatever plays in a tab: video sites, music streams, calls. Close the tab or switch devices, and the boost is gone. [getvolumebooster.com](https://getvolumebooster.com/) is a typical example, amplifying tab audio up to 600% (read 2026-12-22).",
       "items": [
         {
-          "title": "The file itself needs to be louder",
-          "body": "MP3, WAV or video — the boost is baked into the output you download, so it stays loud wherever it goes."
+          "title": "Best for live playback",
+          "body": "A quiet stream or video site tonight, on the same computer, with nothing to save. The boost applies as the audio plays and disappears with the tab."
         },
         {
-          "title": "You recorded something too quiet",
-          "body": "A podcast, meeting or voice memo captured too soft can be fixed once and kept fixed."
-        },
-        {
-          "title": "You don't want to install anything",
-          "body": "The Volume Booster tool runs entirely in your browser: drop in a file, boost, download. Nothing to add to your browser, and the file never leaves your device."
+          "title": "Limited to its browser and device",
+          "body": "It only works where the extension is installed, and only on browser tab audio. Music apps, a phone, a TV or a copied file get no benefit from it."
         }
       ]
     },
     {
-      "id": "head-to-head",
-      "title": "Head to head",
-      "body": "Where each one wins, at a glance:",
+      "id": "what-an-online-tool-does",
+      "title": "What an online volume booster does",
+      "body": "An online tool changes the file. You pick an audio or video file, choose the boost, and download a louder version that plays louder everywhere: on your phone, in a car, on a TV, in any player. [Boost volume online](/) with our tool and the fix travels with the file.",
       "items": [
         {
-          "title": "Tab playback — extension wins",
-          "body": "Turning up videos, music or calls while they play is exactly what an extension is built for."
+          "title": "Best for files you keep",
+          "body": "A podcast episode, a recorded lecture, a quiet video you will share or watch again. Boost once, and every future playback is already loud enough."
         },
         {
-          "title": "Fixing a file to keep — online tool wins",
-          "body": "Only a tool that processes the file produces a louder download; an extension cannot."
-        },
-        {
-          "title": "No install — online tool wins",
-          "body": "The online tool works from the page you are already on; an extension is something you install first."
-        },
-        {
-          "title": "Works on phone — online tool wins",
-          "body": "Phone browsers don't take the same extensions; the online tool works in a mobile browser."
-        },
-        {
-          "title": "No upload — online tool wins",
-          "body": "The Volume Booster tool processes locally in your browser. Extensions also keep playback on-device, so neither sends your audio to a server — but only the online tool gives you a file back."
+          "title": "Works on audio and video files",
+          "body": "The tool reads the file's audio track and returns a louder file, so the same quiet-video fix works on downloads and recordings, not just live streams."
         }
       ]
     },
     {
-      "id": "safe-boost",
-      "title": "Either way: boost safely",
-      "body": "Whichever tool does the job, the same rule applies — gain pushes every part of the audio up, including the peaks, and peaks pushed past the digital ceiling clip and distort. A limiter catches those peaks and holds them just under the ceiling, so louder never turns into broken. The Volume Booster tool keeps a limiter on at all times; for the full explanation of why this happens and how it's prevented, see [why audio clips](/why-audio-clips/)."
+      "id": "comparison",
+      "title": "Extension, Windows app or online tool",
+      "body": "The third option is desktop software such as Letasoft Sound Booster, which lifts the whole system's output on one computer ([letasoft.com](https://www.letasoft.com/), read 2026-12-22). Here is where each one fits:",
+      "table": {
+        "caption": "Three ways to make sound louder",
+        "columns": [
+          "Browser extension",
+          "Windows app",
+          "Online tool"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Boosts",
+              "Live tab audio",
+              "All system sound on one PC"
+            ],
+            "status": "working",
+            "recordKey": "cmp-ext",
+            "evidenceRefs": [
+              "ev_040"
+            ],
+            "observedAt": "2026-12-22",
+            "sourceUrl": "https://getvolumebooster.com/"
+          },
+          {
+            "cells": [
+              "Travels with the file",
+              "No",
+              "No"
+            ],
+            "status": "working",
+            "recordKey": "cmp-travels",
+            "evidenceRefs": [
+              "ev_040"
+            ],
+            "observedAt": "2026-12-22",
+            "sourceUrl": "https://getvolumebooster.com/"
+          },
+          {
+            "cells": [
+              "Works on a phone or TV",
+              "No",
+              "No"
+            ],
+            "status": "working",
+            "recordKey": "cmp-phones",
+            "evidenceRefs": [
+              "ev_040"
+            ],
+            "observedAt": "2026-12-22",
+            "sourceUrl": "https://getvolumebooster.com/"
+          },
+          {
+            "cells": [
+              "Handles audio and video files",
+              "No",
+              "System-wide only"
+            ],
+            "status": "working",
+            "recordKey": "cmp-files",
+            "evidenceRefs": [
+              "ev_040"
+            ],
+            "observedAt": "2026-12-22",
+            "sourceUrl": "https://getvolumebooster.com/"
+          },
+          {
+            "cells": [
+              "Install needed",
+              "Browser add-on",
+              "Full program"
+            ],
+            "status": "working",
+            "recordKey": "cmp-install",
+            "evidenceRefs": [
+              "ev_042"
+            ],
+            "observedAt": "2026-12-22",
+            "sourceUrl": "https://fxsound.com/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-22"
+      }
     },
     {
-      "id": "honest-tab-note",
-      "title": "An honest note on tab volume",
-      "body": "A web page cannot boost other tabs' audio — browsers don't allow it. That limitation is exactly why extensions exist, and it's why the honest answer is: for tab playback, get an extension. For files, use the Volume Booster tool — it's free, needs no install, and gives you a louder file to download."
-    },
-    {
-      "id": "next-steps",
-      "title": "Free online tools for files",
-      "body": "If a file is your job, two free tools cover it. The rest of this page is the volume booster extension decision in more detail: what it changes, what a maxed device slider does not, and when a volume booster online is the shorter path.",
+      "id": "how-to-choose",
+      "title": "How to choose",
+      "body": "Ask one question: do you need this sound louder once, or forever? A one-off quiet stream is an extension's job. Anything you recorded, downloaded or plan to share belongs in the file, and that is the online tool's job — see the [video volume booster](/video-volume-booster/) page for quiet videos, or [contact us](/contact/) if you are unsure.",
       "items": [
         {
-          "title": "Make audio louder",
-          "body": "Boost a quiet MP3, WAV or video file and download it louder — step by step at [make-audio-louder](/make-audio-louder/)."
+          "title": "Pick an extension when",
+          "body": "The problem is a single quiet website, and you are on the same browser and computer every time. Install, set the slider, done — nothing is saved."
         },
         {
-          "title": "Loudness normalizer",
-          "body": "Matching loudness across files — bringing each one to a measured target — is the [loudness normalizer](/loudness-normalizer/)'s job, and pairs well with boosting."
+          "title": "Pick an online tool when",
+          "body": "The quiet audio lives in a file, or you need it louder on more than one device. Our booster works on audio and video up to 800% with files up to 500 MB, ten per job, exporting WAV, MP3 or FLAC — quiet videos included."
+        },
+        {
+          "title": "Pick desktop software when",
+          "body": "Every sound on one windows pc is too quiet, not just files or tabs. System-wide boosters such as FxSound, free and open-source, add volume and EQ at the system level ([fxsound.com](https://fxsound.com/), read 2026-12-22)."
         }
       ]
     },
     {
-      "id": "what-an-extension-changes",
-      "title": "What an extension actually changes",
-      "body": "A volume booster extension sits in the playback path of the tab you are watching. It multiplies the sound the player is already sending to your speakers, after the file has been decoded. The bytes on disk, in a download folder, or in a message you send someone else are the same quiet recording they were before you installed it. That is why a tab can sound fine and the file you later share still sounds soft."
-    },
-    {
-      "id": "device-slider",
-      "title": "Maxing the device slider is not a boost",
-      "body": "A phone or computer volume control only scales playback on that one device. Slide it to the top and the recording is unchanged: a colleague, a car, or another phone still hears the quiet take. A volume booster online that rewrites the file is the opposite job — the download carries the extra level with it."
-    },
-    {
-      "id": "ads-permissions-phones",
-      "title": "Ads, permissions and phones that fail",
-      "body": "Store listings for a volume booster extension often ask for broad site access, and some free builds insert their own ads into pages you open. Phone browsers usually cannot install the same add-on at all, so a quiet voice memo on a phone has no extension path. The file tool on this site needs no install and no extra permission: the file stays on the device."
-    },
-    {
-      "id": "boost-starts-late",
-      "title": "When the boost starts late",
-      "body": "An extension has to notice that a tab started playing, then attach its gain. On a slow page, or after the player reloads an ad, the first seconds can stay at the site's own level and only then jump. A file you process once does not have that delay: the louder version is already in the download before anyone presses play."
-    },
-    {
-      "id": "distortion-one-line",
-      "title": "Distortion: one line, then the clipping page",
-      "body": "Extra gain can push peaks into harsh distortion. How that happens, and how a limiter holds the peaks, is covered on [why audio clips](/why-audio-clips/) — not repeated here."
-    },
-    {
-      "id": "boost-the-file",
-      "title": "Boost the file on this page",
-      "body": "On this page the browser itself raises the audio or video file, without maxing the device volume. Open the Volume Booster tool, choose the audio or video file, set the gain, and download the louder copy. The boost is written into the file with a limiter so peaks do not break up, and the device volume slider stays where you left it. Nothing on this page asks you to pay or install anything."
+      "id": "clipping-warning",
+      "title": "Whichever you pick, watch for clipping",
+      "body": "Every method above adds gain, and gain past a file's headroom turns into distortion. Whatever route you take, test the loudest part of the sound first and step the boost up until it stays clean."
     }
   ],
   "faq": [
     {
-      "question": "Can an extension and the online tool be used together?",
-      "answer": "Yes, and they don't overlap: an extension handles playback in tabs, the online tool handles the files themselves. If you watch a lot of quiet videos in the browser and also share recordings, both have a place."
+      "question": "Can an extension boost audio outside the browser?",
+      "answer": "No. An extension can only amplify audio that plays inside its own browser's tabs. Sound from a music app, a video player, a game or a phone speaker is outside its reach; for those, boost the file itself with an online tool, or use system-wide software."
     },
     {
-      "question": "Does the online tool work on video files?",
-      "answer": "Yes — video files are boosted along with their audio, so you download a louder video, not just a separate audio track."
+      "question": "Does an online booster keep my boosted file?",
+      "answer": "You download the result and keep it yourself. The louder file is yours to copy, share and play on any device, which is exactly what an extension cannot give you: its boost exists only while the tab plays."
+    },
+    {
+      "question": "Is a volume booster extension free?",
+      "answer": "Many are free to try with limits. getvolumebooster.com, for example, asks for a payment to unlock its full 600% boost, either as a one-time amount or a small monthly subscription (read 2026-12-22). Our own plans are on the pricing page, with a free tier to start."
+    },
+    {
+      "question": "Can I use both?",
+      "answer": "Yes, and they do not conflict. An extension is a fast fix for a quiet stream today; the online tool makes the file itself louder so the fix persists. If you find yourself boosting the same video every time you watch it, that is the moment to boost the file once instead."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Volume Booster Extension vs Online Tool: Which One Do You Need",
+    "author": {
+      "@type": "Organization",
+      "name": "Volume Booster"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Volume Booster",
+      "url": "https://volumebooster.shop/"
+    },
+    "mainEntityOfPage": "https://volumebooster.shop/extension-or-online/"
+  }
 }

@@ -1,0 +1,48 @@
+{
+  "title": "Refund Policy – Volume Booster",
+  "description": "Refund policy for Volume Booster Pro purchases: eligibility, how to request a refund, and how long it takes.",
+  "h1": "Refund policy",
+  "heroText": "Purchases of Volume Booster Pro are refundable when the plan does not deliver what the pricing page lists. This page says who qualifies, how to ask, and how long it takes.",
+  "ctas": [
+    {
+      "label": "Request a refund",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "See the plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "eligibility",
+      "title": "Who qualifies",
+      "body": "You can request a refund within 14 days of a charge if the plan you bought does not unlock what the [pricing page](/pricing/) lists — for example batch processing or a file format export that still does not work after you sign in. Refunds are not available simply because a boosted file did not sound the way you hoped; the free plan lets you preview every result before you pay for anything."
+    },
+    {
+      "id": "process",
+      "title": "How to ask",
+      "body": "Use the form on the [contact page](/contact/) with the email address you signed in with, the date of the charge, and one line on what did not work. No screenshots or logs are needed to start."
+    },
+    {
+      "id": "timing",
+      "title": "How long it takes",
+      "body": "Refunds are issued to the original payment method. Allow a few business days for the request to be reviewed and up to a week more for your bank or card provider to post the money. Cancelling a subscription is not a refund: it stops the next charge and keeps your access until the end of the period you paid for."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Refund Policy – Volume Booster",
+    "author": {
+      "@type": "Organization",
+      "name": "Volume Booster"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Volume Booster"
+    }
+  }
+}

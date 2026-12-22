@@ -1,59 +1,43 @@
 {
   "title": "Contact Volume Booster",
-  "description": "Write to the owner of Volume Booster about a wrong result, a missing feature or a privacy question.",
+  "description": "Write to Volume Booster about a result, a missing feature, a billing question or a privacy request.",
   "h1": "Contact Volume Booster",
-  "heroText": "The message form below goes straight to the site's owner, who reads every message.",
-  "ctas": [
-    {
-      "label": "Boost a file now",
-      "href": "/",
-      "primary": false
-    }
-  ],
+  "heroText": "The message form on this page reaches the site's owner directly. Tell us what you need and include the details below for your kind of message, so we can act on it instead of asking you back.",
+  "ctas": [],
   "sections": [
     {
       "id": "what-to-write-about",
-      "title": "What to write about",
-      "body": "Write about a boost that sounds wrong, a file that would not process, a feature you are missing, or a privacy request.",
+      "title": "What visitors write about",
+      "body": "Every message below lands in the same form. What changes is what to include with it:",
       "items": [
         {
-          "title": "A wrong or distorted result",
-          "body": "Include the kind of file, the gain you set, and what you expected to hear."
+          "title": "A result that looks wrong",
+          "body": "Tell us which tool you used, the file type and boost you set, the result you got and the result you expected. A clipped or still-too-quiet export is almost always diagnosable from those four facts."
         },
         {
-          "title": "A file that would not process",
-          "body": "Include the file type, its approximate length, and your browser."
+          "title": "A feature you miss or a bug",
+          "body": "Say what you tried to do and where it went wrong, including your browser and device. A clear description of the step that failed is worth more than a long report."
         },
         {
-          "title": "Privacy or deletion",
-          "body": "Say what you are asking about; the [privacy policy](/privacy/) covers what the site keeps, which is almost nothing."
+          "title": "A plan or billing question",
+          "body": "For a charge, a renewal or a refund question, include the email on the account and roughly when the payment happened. Refunds follow the refund policy."
+        },
+        {
+          "title": "Privacy or deletion requests",
+          "body": "Ask us to delete your account or data through this form, from the email on the account. See the privacy policy for what the site holds."
         }
       ]
     },
     {
       "id": "what-we-cannot-help-with",
       "title": "What we cannot help with",
-      "body": "Your files never reach this site, so the owner cannot boost a file for you, recover one you already processed, or advise on recordings you have not tried here."
+      "body": "We cannot give legal advice about the material you boost, restore audio that was already clipped before it reached the tool, or process files sent to us by any route other than the tools themselves. We also cannot answer questions about other sites' products."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "name": "Contact Volume Booster",
-        "url": "https://site.example/contact/"
-      },
-      {
-        "@type": "Organization",
-        "name": "Volume Booster",
-        "url": "https://site.example/"
-      },
-      {
-        "@type": "WebSite",
-        "name": "Volume Booster",
-        "url": "https://site.example/"
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Contact Volume Booster",
+    "url": "https://volumebooster.shop/contact/"
   }
 }

@@ -1,76 +1,77 @@
 {
   "title": "Volume Booster – Boost Audio & Video Online Free",
-  "description": "Boost quiet audio and video files right in your browser. Free, no sign-up, a limiter keeps the sound clean, and your file is never uploaded.",
+  "description": "Boost quiet audio and video files right in your browser. Free up to 600%, nothing uploaded, no sign-up to start. Pro adds batch files, MP3 export and 800%.",
   "h1": "Volume Booster",
-  "heroText": "Turn up a quiet recording or video right in your browser — pick a file, raise the gain, download it louder. This makes the file itself louder, not your phone or computer volume slider.",
+  "heroText": "Drop a quiet audio or video file into the tool above and hear the difference in seconds. This free volume booster raises the audio gain up to 600% of the original level, previews the result and saves it as a WAV file. Everything runs in your browser: your file is never uploaded. Got a quiet video instead? [Make a video louder here.](/video-volume-booster/)",
   "ctas": [
     {
-      "label": "Boost a file now",
+      "label": "Boost my file now",
       "href": "/",
       "primary": true
+    },
+    {
+      "label": "Make a video louder",
+      "href": "/video-volume-booster/",
+      "primary": false
     }
   ],
   "sections": [
     {
       "id": "how-it-works",
-      "title": "How the boost works",
-      "body": "Drop in a file and the tool decodes it locally, reads its true peak, applies the gain you chose and keeps a limiter on at all times so the loudest peaks stay clean instead of breaking up. The preview renders in your browser — no upload, no account, no server queue.",
+      "title": "How it works",
+      "body": "Four steps, no install and no account to start. Most files are done in under a minute.",
       "steps": [
         {
-          "title": "Choose a file",
-          "body": "Pick an audio or video recording from your device — MP3, WAV, M4A, FLAC, or an MP4/WebM video whose sound track you want louder. Nothing is sent anywhere; the file is decoded in your browser."
+          "title": "Pick your file",
+          "body": "Drop in an MP3, WAV, FLAC, M4A or video file. The free plan takes one file at a time, up to 100 MB."
         },
         {
-          "title": "Set the gain",
-          "body": "Choose a boost from the presets: 100% (+0.0 dB) is no change, and each step raises the whole file — 150% is +3.5 dB, 200% is +6.0 dB, 300% is +9.5 dB, 600% is +15.6 dB and is marked as the level that may distort."
+          "title": "Set the boost",
+          "body": "Raise the gain until it sounds right, up to 600% of the original level. A limiter catches the peaks so the loud parts stay clean instead of breaking up."
         },
         {
-          "title": "Preview",
-          "body": "The tool measures your file's original peak and shows the boosted peak beside it, draws the waveform, and runs a live level meter while you listen. Flip the A/B switch to hear the original and the boosted take back to back."
+          "title": "Listen before you save",
+          "body": "Play the boosted result right in the page. Compare it with the original so you know exactly what you are keeping."
         },
         {
-          "title": "Download",
-          "body": "Save the louder file as MP3 or WAV straight from the page. It is rendered locally and is ready the moment the progress bar fills."
+          "title": "Save your audio file export",
+          "body": "Export the louder file as WAV, free, with no watermark. The paid plan adds MP3 and FLAC and handles up to 10 files in one pass."
         }
       ]
     },
     {
-      "id": "limits-and-safety",
-      "title": "Limits and safe volume",
-      "body": "Gain above the safe range distorts, so the limiter is on by default and cannot be silently switched off, and the tool warns you before you push past 300%. Common quiet recordings need a boost of roughly 150–300%; beyond that, more gain adds crackle, not clarity.",
+      "id": "limits-and-privacy",
+      "title": "Limits and privacy",
+      "body": "The free plan is the whole core tool, not a trial: boost up to 600% of the original level, one file at a time up to 100 MB, preview and export as WAV. No watermark, no queue. The paid plan lifts those limits — [see what Pro adds](/pricing/) if you regularly process bigger files or batches.",
       "items": [
         {
-          "title": "The safe limit is measured, not guessed",
-          "body": "The tool reads your file's actual peak level and works out from it how far the gain can go before clipping. When a preset would push the boosted peak past the digital ceiling, the level meter turns amber and the limiter catches the peaks instead of letting them break up."
+          "title": "Your file stays with you",
+          "body": "Boosting runs inside your browser. The file is decoded and re-encoded on your own device and never sent to a server, so there is nothing to upload, wait for, or leak."
         },
         {
-          "title": "Start low, protect your ears",
-          "body": "Boosted playback through headphones or speakers can be uncomfortably loud. You are responsible for safe listening — the [Terms of Service](/terms/) spell this out."
-        },
-        {
-          "title": "Made for files, not tabs",
-          "body": "A web page cannot change the volume of another browser tab, so this tool works on the files you give it, not on YouTube or Spotify as they play."
-        },
-        {
-          "title": "Quietest cases first",
-          "body": "Quiet voice memos, meeting recordings, phone videos and podcast takes recorded too softly are where a boost helps most. More on who runs this site: [About](/about/)."
+          "title": "Turn it down too",
+          "body": "Louder is not always better. The WHO counts unsafe listening among the preventable causes of hearing loss, so keep long sessions at a comfortable level and give your ears breaks. [Source: World Health Organization](https://www.who.int/news-room/fact-sheets/detail/deafness-and-hearing-loss)"
         }
       ]
     },
     {
-      "id": "try-it",
-      "title": "Make it loud",
-      "body": "Your file is waiting. Pick one, set the gain, hear the difference, and download it louder — it never leaves your device."
+      "id": "why-browser",
+      "title": "No extension to install",
+      "body": "Most tools that rank for this job start with a chrome extension download, and the best-known free desktop booster only runs on Windows. This one opens in the browser you already have — Chrome, Edge, Firefox or Safari on any desktop — and works the same on every one. Not sure which approach fits you? [Read the extension vs online comparison.](/extension-or-online/)"
     }
   ],
   "faq": [
     {
-      "question": "Which files can I boost?",
-      "answer": "Any file your browser can play, up to 200 MB. A larger one is refused before decoding starts — trim it, or split a long recording, and try again. Decoding happens on your device, so a file near that limit needs enough free memory to hold the whole recording."
+      "question": "Does boosting the volume make it sound worse?",
+      "answer": "Raising gain amplifies everything, including the quiet noise floor, and pushed too far it distorts. The built-in limiter catches peaks before they clip. If your file already sounds broken when loud, start with [what audio clipping is](/why-audio-clips/) and fix it at the source."
     },
     {
-      "question": "Is this the same as turning my phone volume all the way up?",
-      "answer": "No. A phone or computer volume slider only makes playback louder on that device. This tool raises the recording itself, so the file you download is louder everywhere you play it. It does not change your device volume, and it cannot boost other apps or browser tabs while they play."
+      "question": "Does it work on video files?",
+      "answer": "Yes. Drop in an MP4, MOV or other video and the tool raises the volume of its sound. You preview the result and save the boosted audio track; the video file itself is not modified."
+    },
+    {
+      "question": "Do I need an account to use it?",
+      "answer": "No. The free tool runs without sign-in, so you can boost a file the moment the page opens. An account only comes into play if you buy the paid plan and want your entitlements to follow you to another device."
     }
   ],
   "schema": {
@@ -80,59 +81,39 @@
         "@type": "SoftwareApplication",
         "name": "Volume Booster",
         "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Any modern web browser",
-        "url": "https://site.example/",
+        "operatingSystem": "Any",
         "offers": {
           "@type": "Offer",
           "price": "0",
-          "priceCurrency": "USD"
-        },
-        "description": "Free online volume booster that raises the level of audio and video files in the browser, with a limiter to prevent clipping. Files are processed locally and never uploaded."
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Volume Booster",
-            "item": "https://site.example/"
-          }
-        ]
+          "priceCurrency": "USD",
+          "description": "Free plan: boost up to 600%, one file at a time up to 100 MB, WAV export."
+        }
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Which files can I boost?",
+            "name": "Does boosting the volume make it sound worse?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Any file your browser can play, up to 200 MB. A larger one is refused before decoding starts — trim it, or split a long recording, and try again. Decoding happens on your device, so a file near that limit needs enough free memory to hold the whole recording."
+              "text": "Raising gain amplifies everything, including the quiet noise floor, and pushed too far it distorts. The built-in limiter catches peaks before they clip."
             }
           },
           {
             "@type": "Question",
-            "name": "Can it make a browser tab louder?",
+            "name": "Does it work on video files?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. A web page cannot change the volume of another tab, so live tab boosting needs a browser extension. This tool boosts the files you choose instead."
+              "text": "Yes. Drop in an MP4, MOV or other video and the tool raises the volume of its sound. You preview the result and save the boosted audio track; the video file itself is not modified."
             }
           },
           {
             "@type": "Question",
-            "name": "Does it work on a phone?",
+            "name": "Do I need an account to use it?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, in a modern browser on a phone or computer. Very long recordings depend on your device's memory. If a file will not process, tell us through the contact form."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Will the result match streaming loudness?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Streaming platforms measure loudness in LUFS and set their own level. This tool raises your file's overall level; it does not re-master it to a streaming target. To bring a file to a measured LUFS target such as −16 or −14, use the loudness normalizer."
+              "text": "No. The free tool runs without sign-in, so you can boost a file the moment the page opens."
             }
           }
         ]

@@ -5,7 +5,18 @@
     "/images/console-faders.png",
     "/images/headphones-laptop.png",
     "/images/quiet-recording.png",
-    "/images/vision-manifest.json"
+    "/images/vision-manifest.json",
+    "/images/entities/cmp-ext.svg",
+    "/images/entities/cmp-travels.svg",
+    "/images/entities/cmp-phones.svg",
+    "/images/entities/cmp-files.svg",
+    "/images/entities/cmp-install.svg",
+    "/images/entities/price.svg",
+    "/images/entities/boost-cap.svg",
+    "/images/entities/max-file-size.svg",
+    "/images/entities/files-per-job.svg",
+    "/images/entities/audio-file-export.svg",
+    "/images/entities/saved-presets.svg"
   ],
   "missing": []
 }

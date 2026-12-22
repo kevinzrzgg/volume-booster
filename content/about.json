@@ -1,50 +1,35 @@
 {
   "title": "About Volume Booster",
-  "description": "Who runs Volume Booster, how the boost works in your browser, and what the tool does not do.",
+  "description": "Volume Booster is an independent site that makes quiet audio and video files louder, run by its owner.",
   "h1": "About Volume Booster",
-  "heroText": "Volume Booster is a free tool for one job: making a quiet audio or video recording loud enough to use, without installing anything or uploading the file.",
-  "ctas": [
-    {
-      "label": "Boost a file now",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "heroText": "Volume Booster makes quiet audio and video files louder, right in your browser. It is an independent site run by its owner, built around one job done well: take a file that is too quiet and give you back a louder one.",
+  "ctas": [],
   "sections": [
+    {
+      "id": "what-the-site-is",
+      "title": "What the site is for",
+      "body": "Visitors arrive with the same problem: a recording, a downloaded video or a podcast that plays too quietly on their device. The site's tools read that file, apply the boost or normalization you choose, and return a louder file you download and keep. Nothing to install, and the result works in any player on any device."
+    },
     {
       "id": "how-a-result-is-made",
       "title": "How a result is made",
-      "body": "The tool reads the file you choose, raises its level and applies a limiter, all with the browser's own audio engine on your device. What comes back is a louder file you download immediately. It needs a recent browser; nothing is installed and no copy of your file exists anywhere else."
+      "body": "You pick a file, set how much louder you want it, and the tool processes the audio track and hands back the result. Boosting raises the whole waveform, normalization raises quiet recordings to an even target level, and both stop at the ceiling a digital file can hold, so a sensible boost comes out clean. The tools' limits and current plans are on the pricing page."
     },
     {
       "id": "what-it-does-not-do",
       "title": "What it does not do",
-      "body": "It does not edit or trim recordings, it does not change the volume of browser tabs or other apps, and there is no account: open the page and use it. What it can do as a preset is [loudness normalization](/loudness-normalizer/): bringing a file to a measured LUFS target instead of as loud as it gets."
+      "body": "The site does one job, not an editor's job. It does not trim, mix or restore audio, does not convert between formats beyond the export options the tools offer, and does not host or publish your files anywhere: results are returned to you, not shown to the world. It also will not process material you do not have the rights to use."
     },
     {
       "id": "who-runs-it",
       "title": "Who runs it",
-      "body": "Volume Booster is an independent site run by its owner, with no affiliation to Google, Chrome or any named competitor. Questions and problem reports reach the owner through the [contact form](/contact/); the [privacy policy](/privacy/) explains what the site does and does not store."
+      "body": "Volume Booster is an independent site run by its owner. There is no company behind it and no editorial staff; the tools, the plans and the answers to questions all come from the same place. Questions, a result that looks wrong or a feature you miss: the message form on the contact page reaches the owner directly."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "name": "About Volume Booster",
-        "url": "https://site.example/about/"
-      },
-      {
-        "@type": "Organization",
-        "name": "Volume Booster",
-        "url": "https://site.example/"
-      },
-      {
-        "@type": "WebSite",
-        "name": "Volume Booster",
-        "url": "https://site.example/"
-      }
-    ]
+    "@type": "WebPage",
+    "name": "About Volume Booster",
+    "url": "https://volumebooster.shop/about/"
   }
 }

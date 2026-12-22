@@ -1,0 +1,40 @@
+{
+  "title": "Cookie Policy – Volume Booster",
+  "description": "How Volume Booster uses cookies: the few essential cookies that keep your account and payments working, and how to control cookies in your browser.",
+  "h1": "Cookie Policy",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-we-use",
+      "title": "What cookies this site uses",
+      "body": "Volume Booster sets only the cookies it needs to run. Whether you use the free online volume booster without signing in or manage a paid plan, the same rule applies: a login cookie keeps you signed in. When you buy a plan, the payment provider (Stripe) sets its own cookies to process checkout securely. That is the whole list."
+    },
+    {
+      "id": "no-tracking",
+      "title": "No advertising or tracking cookies",
+      "body": "This site runs no advertising network and no analytics tracker, so there are no advertising, profiling or cross-site tracking cookies to opt out of. An audio file you boost or normalize here — a volume booster mp3 job, a quieter video, a music track — is processed for your job and is not used to build a profile of you."
+    },
+    {
+      "id": "controlling-cookies",
+      "title": "Controlling cookies in your browser",
+      "body": "Every browser lets you block or delete cookies in its settings: Chrome, Firefox, Safari and Edge all have a cookie section under Privacy. Blocking all cookies will sign you out of your account and can interrupt checkout, so if you use the paid plans, allow cookies for volumebooster.shop."
+    },
+    {
+      "id": "questions",
+      "title": "Questions about this policy",
+      "body": "If anything here is unclear, write to us through the form on the [contact page](/contact/) and say which page you were on. Questions about billing are answered on the [pricing page](/pricing/); questions about your data belong with the [privacy policy](/privacy/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy – Volume Booster",
+    "url": "https://volumebooster.shop/cookies/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Volume Booster",
+      "url": "https://volumebooster.shop/"
+    }
+  }
+}

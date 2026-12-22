@@ -1,0 +1,45 @@
+{
+  "title": "Refunds – Volume Booster",
+  "description": "How refunds work at Volume Booster: what the $1 first month, the $2.99 monthly plan, the $24 yearly plan and the $19 lifetime plan each refund under.",
+  "h1": "Refunds",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-this-covers",
+      "title": "What this page covers",
+      "body": "This page explains how we refund each plan: Pro at $2.99 a month, Pro yearly at $24 a year, and Lifetime at $19 once. The $1 first-month offer for new customers follows the monthly plan's rules. The full refund policy lives at the [refund policy page](/refund-policy/); this page is the short version."
+    },
+    {
+      "id": "how-to-request",
+      "title": "How to request a refund",
+      "body": "Write to us through the form on the [contact page](/contact/) within 14 days of the charge. Include the email address on the account and the date of the charge. We refund to the original payment method through Stripe, and refunds usually reach your statement within a few business days, depending on your bank."
+    },
+    {
+      "id": "what-is-refundable",
+      "title": "What each plan refunds",
+      "body": "Monthly and yearly plans: a first charge is refundable in full within 14 days. A renewal charge is refundable if you contact us within 14 days of the renewal and have not used the paid limits in that period. Lifetime: refundable in full within 14 days of purchase."
+    },
+    {
+      "id": "what-we-cannot-refund",
+      "title": "What we cannot refund",
+      "body": "We cannot refund a charge you no longer have a way to identify, or a plan bought more than 14 days ago and used. If the tool itself fails on a file you paid to process — a video whose volume is still too low after boosting, an mp3 that comes back the same — tell us the file and the result you expected and we will make it right or refund that period. A complaint about your device's own system volume limit, though, is a device setting, not a billing question, and we cannot refund for it."
+    },
+    {
+      "id": "cancelling",
+      "title": "Cancelling a plan",
+      "body": "You can cancel anytime from your [account](/account/). Cancelling stops the next renewal; the plan stays active until the end of the period you already paid for, and what you already used is not charged again."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refunds – Volume Booster",
+    "url": "https://volumebooster.shop/refund/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Volume Booster",
+      "url": "https://volumebooster.shop/"
+    }
+  }
+}

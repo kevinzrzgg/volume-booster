@@ -1,0 +1,32 @@
+{
+  "title": "Account – Volume Booster",
+  "description": "Sign in to your Volume Booster account to use your plan on any device and manage your subscription.",
+  "h1": "Your Volume Booster account",
+  "heroText": "Your account is where your plan lives. Sign in and your plan's limits apply on any device you use the site from, with no installs and nothing to configure.",
+  "ctas": [
+    {
+      "label": "Sign in with Google",
+      "href": "/account/",
+      "primary": true,
+      "action": "google_login"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-sign-in-gives",
+      "title": "What signing in gives you",
+      "body": "Your plan is tied to your account, not to one browser or computer. Signed in, the site recognizes your plan wherever you work: the same boost limits and export options at home, at the office or on a laptop you borrow. Free visitors can use the tools without an account; signing in matters once you have a plan."
+    },
+    {
+      "id": "manage-your-plan",
+      "title": "Manage your plan",
+      "body": "Inside the account you can see which plan you are on and manage its billing, including cancelling a subscription. Payments are handled by Stripe, so your card details never touch this site. If a plan or a charge looks wrong, write to us through the form on the contact page and we will look into it."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Account – Volume Booster",
+    "url": "https://volumebooster.shop/account/"
+  }
+}

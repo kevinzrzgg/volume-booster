@@ -1,0 +1,197 @@
+{
+  "title": "Volume Booster Pro – Plans & Pricing",
+  "description": "Volume Booster Pro plans: monthly, yearly or a one-time Lifetime purchase. First month $1 for new customers. The free plan stays free.",
+  "h1": "Volume Booster Pro pricing",
+  "heroText": "The free tool stays free: one file, full processing, WAV export. Pro is for people who run bigger files and batches through the tool regularly and want MP3 and FLAC audio file export. Pick monthly, yearly, or pay once with Lifetime.",
+  "ctas": [
+    {
+      "label": "Start Pro for $1",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro"
+    },
+    {
+      "label": "Buy Lifetime once",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "lifetime"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Every paid plan unlocks the same limits; what differs is how you pay and for how long.",
+      "items": [
+        {
+          "title": "Free — $0",
+          "body": "The whole core tool in your browser: boost up to the free cap, preview, export WAV. No account needed to start, no watermark on results."
+        },
+        {
+          "title": "Pro monthly — $1 for your first month, then $2.99/mo",
+          "body": "For people who process files every week. Batch up to 10 files in one pass, bigger files, higher boost cap, MP3 and FLAC export, 20 saved presets. Cancel anytime."
+        },
+        {
+          "title": "Pro yearly — $2.00/mo, billed $24 yearly",
+          "body": "Same as monthly Pro, about a third cheaper. Suits you if you know you will still be boosting files next quarter."
+        },
+        {
+          "title": "Lifetime — $19 once",
+          "body": "Every Pro benefit, paid once. No renewal, ever. The pick if you boost a few times a month and dislike subscriptions."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "One sentence is enough here: the plans differ only in the limits below.",
+      "table": {
+        "caption": "Plan limits",
+        "columns": [
+          "Free",
+          "Pro monthly",
+          "Pro yearly",
+          "Lifetime"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Price",
+              "$0",
+              "$1 first month, then $2.99/mo",
+              "$2.00/mo, billed $24 yearly"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Boost cap",
+              "600%",
+              "800%",
+              "800%"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Max file size",
+              "100 MB",
+              "500 MB",
+              "500 MB"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Files per job",
+              "1",
+              "10",
+              "10"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Audio file export",
+              "WAV",
+              "WAV, MP3, FLAC",
+              "WAV, MP3, FLAC"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Saved presets",
+              "—",
+              "20",
+              "20"
+            ],
+            "status": "working"
+          }
+        ]
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "The short answers on paying, cancelling and refunds are below."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does the $1 first month work?",
+      "answer": "Your first billing period of Pro monthly costs $1 instead of $2.99, for new customers only. From the second month the regular $2.99/mo applies, and you can cancel before it renews."
+    },
+    {
+      "question": "Can I cancel my subscription?",
+      "answer": "Yes, anytime, from your account or by writing to us. You keep Pro until the end of the period you already paid for, then the plan simply stops renewing."
+    },
+    {
+      "question": "How do refunds work?",
+      "answer": "If a purchased plan does not deliver what this page lists, write to us within 14 days of the charge and we will refund it. The full terms are on the [refund policy page](/refund-policy/)."
+    },
+    {
+      "question": "Do I need an account to buy?",
+      "answer": "Yes — checkout signs you in with Google so your plan is tied to you and unlocks on any device where you sign in again."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "name": "Volume Booster Pro",
+        "brand": {
+          "@type": "Brand",
+          "name": "Volume Booster"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Pro monthly",
+            "price": "1.00",
+            "priceCurrency": "USD",
+            "description": "$1 for your first month, then $2.99/mo — first month for new customers"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro yearly",
+            "price": "24.00",
+            "priceCurrency": "USD",
+            "description": "$2.00/mo equivalent, billed $24 yearly"
+          },
+          {
+            "@type": "Offer",
+            "name": "Lifetime",
+            "price": "19.00",
+            "priceCurrency": "USD",
+            "description": "One-time purchase, every Pro benefit"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does the $1 first month work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your first billing period of Pro monthly costs $1 instead of $2.99, for new customers only."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I cancel my subscription?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, anytime. You keep Pro until the end of the period you already paid for."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

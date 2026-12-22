@@ -1,60 +1,35 @@
 {
   "title": "Terms of Service – Volume Booster",
-  "description": "Terms for using Volume Booster: the tool is provided as is, safe listening is your responsibility, and your files remain yours.",
+  "description": "The terms for using Volume Booster: acceptable use, paid plans, billing and liability.",
   "h1": "Terms of Service",
-  "heroText": "Short terms for a simple tool: use it freely, and know where your responsibilities begin.",
-  "ctas": [
-    {
-      "label": "Boost a file now",
-      "href": "/",
-      "primary": true
-    },
-    {
-      "label": "About",
-      "href": "/about/",
-      "primary": false
-    }
-  ],
+  "heroText": "These terms govern your use of Volume Booster. By using the site or buying a plan you agree to them: use the tools on material you have the rights to, pay for plans as shown at checkout, and treat the service as it is offered.",
+  "ctas": [],
   "sections": [
     {
-      "id": "the-service",
-      "title": "The service",
-      "body": "Volume Booster is a free web tool that amplifies audio and video files in your browser. It is provided as is, and we do not guarantee a particular audio result — how much a recording can be boosted without distortion depends on the recording itself."
+      "id": "using-the-service",
+      "title": "Using the service",
+      "body": "The tools are provided for boosting and normalizing audio in files you own or have the rights to use. You may not upload material you have no right to process, or use the service for anything unlawful. We may suspend accounts that break these rules."
     },
     {
-      "id": "safe-listening",
-      "title": "Safe listening",
-      "body": "Boosted audio can reach uncomfortable levels. You are responsible for your hearing and your speakers or headphones; start at low playback volume after boosting."
+      "id": "paid-plans",
+      "title": "Plans, billing and cancelling",
+      "body": "Paid plans are billed through Stripe at the prices and periods shown on the pricing page and at checkout. Subscriptions renew each period until you cancel; cancelling stops future billing and is described on the refund policy page. Plan entitlements are the limits stated on the pricing page at the time of purchase."
     },
     {
-      "id": "your-files",
-      "title": "Your files",
-      "body": "You keep all rights to the files you boost, and you are responsible for having the right to use them. The site never receives or stores them."
+      "id": "no-guarantee",
+      "title": "The service as offered",
+      "body": "The service is provided as is. We work to keep the tools available and correct, but we do not guarantee that every file processes without error or that results are uninterrupted, and we are not liable for indirect losses arising from use of the service. Nothing here limits liability that cannot be limited by law."
     },
     {
-      "id": "acceptable-use",
-      "title": "Acceptable use",
-      "body": "Do not use the tool to prepare material that breaks the law or anyone's rights, and do not attempt to disrupt the site. We may limit or end access for misuse. The independent tool is not affiliated with Google, Chrome or any named competitor."
+      "id": "changes",
+      "title": "Changes to these terms",
+      "body": "If these terms change, the updated version takes effect when it is published on this page. Continued use of the site after a change means you accept the updated terms."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "name": "Terms of Service – Volume Booster",
-        "url": "https://site.example/terms/"
-      },
-      {
-        "@type": "Organization",
-        "name": "Volume Booster",
-        "url": "https://site.example/"
-      },
-      {
-        "@type": "WebSite",
-        "name": "Volume Booster",
-        "url": "https://site.example/"
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Terms of Service – Volume Booster",
+    "url": "https://volumebooster.shop/terms/"
   }
 }
