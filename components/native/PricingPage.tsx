@@ -3,23 +3,11 @@ import { md } from "@/components/site/md";
 import type { NativeRouteProps } from "./registry";
 
 /**
- * Pricing: what the buyer decides on this page is which plan and which billing.
- * Every paid button is that plan's checkout link (never a trip through the
- * pricing page); the intro offer ($1 first month, Pro monthly) is the entry
- * offer and leads the page; yearly and lifetime stand beside it as comparison.
+ * Pricing: which plan and which billing. The paid plans stay listed so the
+ * page keeps its comparison value, but the site launches free first and
+ * there is nothing to buy today: every paid card says so instead of a
+ * checkout button. Checkout controls come back with payments.
  */
-const ENTRY_OFFER = "pro-first-month-1";
-
-function checkout(plan: string, offer?: string) {
-  return {
-    href: `/api/pay/checkout?plan=${plan}`,
-    "data-shipsite-checkout": "",
-    "data-product": plan,
-    "data-shipsite-cta": "",
-    "data-shipsite-moment": "page",
-    ...(offer ? { "data-shipsite-offer": offer } : {}),
-  } as const;
-}
 
 export default function PricingPage({ content }: NativeRouteProps) {
   const plans = content.sections.find((section) => section.id === "plans");
@@ -74,7 +62,7 @@ export default function PricingPage({ content }: NativeRouteProps) {
                   <li>WAV, MP3 and FLAC export</li>
                   <li>20 saved presets</li>
                 </ul>
-                <a className="btn-primary" {...checkout("pro", ENTRY_OFFER)}>Start Pro for $1</a>
+                <p className="plan-terms plan-soon">Coming soon — nothing to buy today.</p>
                 <p className="plan-terms">$1 is your first month, for new customers; then $2.99/mo. Cancel anytime.</p>
               </div>
 
@@ -89,7 +77,7 @@ export default function PricingPage({ content }: NativeRouteProps) {
                   <li>Everything in Pro monthly</li>
                   <li>About a third cheaper</li>
                 </ul>
-                <a className="btn-outline" {...checkout("pro-annual")}>Buy Pro yearly</a>
+                <p className="plan-terms plan-soon">Coming soon — nothing to buy today.</p>
                 <p className="plan-terms">$24 billed once a year.</p>
               </div>
 
@@ -104,7 +92,7 @@ export default function PricingPage({ content }: NativeRouteProps) {
                   <li>Everything in Pro monthly</li>
                   <li>Pay once, keep it</li>
                 </ul>
-                <a className="btn-outline" {...checkout("lifetime")}>Buy Lifetime once</a>
+                <p className="plan-terms plan-soon">Coming soon — nothing to buy today.</p>
                 <p className="plan-terms">One payment, every Pro benefit for good.</p>
               </div>
             </div>

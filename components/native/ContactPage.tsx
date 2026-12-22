@@ -23,7 +23,7 @@ export default function ContactPage({ content }: NativeRouteProps) {
               <h2 id="form-title">Send a message</h2>
               <ContactForm action="/api/_site/contact" />
             </section>
-            <aside className="section contact-aside" aria-labelledby={about ? `${about.id}-title` : "contact-aside-title"}>
+            <aside id={about?.id} className="section contact-aside" aria-labelledby={about ? `${about.id}-title` : "contact-aside-title"}>
               {about ? (
                 <>
                   <h2 id={`${about.id}-title`}>{about.title}</h2>

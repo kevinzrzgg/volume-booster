@@ -3,14 +3,7 @@
   "description": "Sign in to your Volume Booster account to use your plan on any device and manage your subscription.",
   "h1": "Your Volume Booster account",
   "heroText": "Your account is where your plan lives. Sign in and your plan's limits apply on any device you use the site from, with no installs and nothing to configure.",
-  "ctas": [
-    {
-      "label": "Sign in with Google",
-      "href": "/account/",
-      "primary": true,
-      "action": "google_login"
-    }
-  ],
+  "ctas": [],
   "sections": [
     {
       "id": "what-sign-in-gives",

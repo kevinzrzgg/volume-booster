@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AccountArea } from "@/components/AccountArea";
 import { siteConfig } from "@/lib/site-config";
 import type { SiteConfig } from "@/lib/content";
 
@@ -43,7 +42,8 @@ export function SiteHeader({
             </Link>
           ))}
         </nav>
-        <AccountArea />
+        {/* Free-first launch: no sign-in entry point. Free use needs no
+            account; sign-in returns with a paid plan. */}
       </div>
       <div className="ledstrip" aria-hidden="true" />
     </header>

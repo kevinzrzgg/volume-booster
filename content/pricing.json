@@ -3,22 +3,7 @@
   "description": "Volume Booster Pro plans: monthly, yearly or a one-time Lifetime purchase. First month $1 for new customers. The free plan stays free.",
   "h1": "Volume Booster Pro pricing",
   "heroText": "The free tool stays free: one file, full processing, WAV export. Pro is for people who run bigger files and batches through the tool regularly and want MP3 and FLAC audio file export. Pick monthly, yearly, or pay once with Lifetime.",
-  "ctas": [
-    {
-      "label": "Start Pro for $1",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro"
-    },
-    {
-      "label": "Buy Lifetime once",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "lifetime"
-    }
-  ],
+  "ctas": [],
   "sections": [
     {
       "id": "plans",
