@@ -52,25 +52,25 @@
    Volume Booster — design system
    Dark mixing-console theme: near-black green ground, one amber
    accent (the gain), one safe green (the headroom meter).
-   Display face: Big Shoulders Display. Text face: Instrument Sans.
+   Display face: Saira Condensed. Text face: Atkinson Hyperlegible.
    ============================================================ */
 
 :root {
-  --background: #101511;
-  --surface: #1a231d;
-  --surface-2: #22302a;
-  --text: #f1efe8;
-  --text-quiet: #b9bfb4;
-  --accent: #ffb52e;
-  --accent-strong: #ffd166;
-  --accent-deep: #e69f1d;
-  --safe: #4cd97b;
-  --edge: #6f7d72;
-  --ink: #1a1204;
-  --warn: #ffb52e;
+  --background: #171512;
+  --surface: #221e19;
+  --surface-2: #2a251f;
+  --text: #f1ede2;
+  --text-quiet: #b8b1a3;
+  --accent: #f5a83c;
+  --accent-strong: #ffbd62;
+  --accent-deep: #d98e26;
+  --safe: #5bcf8a;
+  --edge: #7a7160;
+  --ink: #241503;
+  --warn: #f5a83c;
   --bad: #ff6b5e;
   --radius-card: 16px;
-  --radius-btn: 9px;
+  --radius-btn: 10px;
   --measure: 640px;
   --step-display: clamp(52px, 7vw, 96px);
   --step-h2: 40px;
@@ -97,13 +97,13 @@ html {
 body {
   background: var(--background);
   color: var(--text);
-  font: var(--step-body)/1.55 'Instrument Sans', system-ui, sans-serif;
+  font: var(--step-body)/1.55 'Atkinson Hyperlegible', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
 h1, h2, h3 {
   text-wrap: balance;
-  font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+  font-family: 'Saira Condensed', 'Arial Narrow', sans-serif;
   font-weight: 700;
 }
 
@@ -202,7 +202,7 @@ select:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
 
 .ledstrip {
   height: 3px;
-  background: linear-gradient(90deg, var(--accent), var(--safe));
+  background: var(--accent);
 }
 
 /* Header / footer */
@@ -222,7 +222,7 @@ select:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+  font-family: 'Saira Condensed', 'Arial Narrow', sans-serif;
   font-size: 26px;
   font-weight: 700;
   letter-spacing: .02em;
@@ -394,12 +394,12 @@ select:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
 }
 
 .btn-primary:hover {
-  background: #ffc14d;
+  background: #ffbd62;
 }
 
 .btn-primary[aria-disabled="true"] {
-  background: #5d4d22;
-  color: #d8c58e;
+  background: #6a4d22;
+  color: #e8cba0;
   cursor: not-allowed;
 }
 
@@ -419,46 +419,114 @@ select:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
 }
 
 .btn-ghost[aria-disabled="true"] {
-  color: #5d655c;
-  border-color: #3a463c;
+  color: #6b6357;
+  border-color: #464036;
   cursor: not-allowed;
 }
 
-/* Gain select — styled, ≥3:1 edge on the dark panel */
+/* Gain field — number + % unit in one edged field, ≥3:1 edge on the dark panel */
 .gain-row {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-.gain-select select {
-  appearance: none;
-  width: 100%;
+.gain-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: max-content;
+  min-width: 132px;
   min-height: 44px;
-  padding: 8px 40px 8px 14px;
-  background: var(--background)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236f7d72' stroke-width='2'/%3E%3C/svg%3E")
-    no-repeat right 14px center;
-  border: 1px solid #6f7d72;
+  padding: 0 16px 0 14px;
+  background: var(--background);
+  border: 1px solid #7a7160;
   border-radius: 8px;
-  color: var(--text);
-  font: inherit;
-  cursor: pointer;
+  transition: border-color .15s ease-out;
 }
 
-.gain-select select:hover {
+.gain-field:hover,
+.gain-field:focus-within {
   border-color: var(--accent);
 }
 
-.gain-select select:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+.gain-field input[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+  width: 4.5ch;
+  min-width: 3ch;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--text);
+  font-family: "Saira Condensed", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
 }
 
-.gain-select select:disabled {
-  color: #5d655c;
-  border-color: #6f7d72;
-  cursor: not-allowed;
+.gain-field input[type="number"]::-webkit-outer-spin-button,
+.gain-field input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.gain-unit {
+  color: var(--text-quiet);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.gain-db {
+  color: var(--text-quiet);
+  font-size: 0.875rem;
+}
+
+/* The fader's live output: the big amber percentage the drawing asks for. */
+.gain-big {
+  display: block;
+  margin-block-start: 2px;
+  font-family: "Saira Condensed", sans-serif;
+  font-weight: 700;
+  font-size: clamp(44px, 5vw, 64px);
+  line-height: 1;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.gain-fader {
+  width: 100%;
+  margin-block: 8px 4px;
+}
+
+.gain-presets {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block-start: 2px;
+}
+
+.gain-presets .gain-field {
+  min-width: 118px;
+}
+
+/* Phone: the header keeps one compact row — brand left, nav and a small
+   sign-in right. Nothing wraps into a full-width second row. */
+@media (max-width: 600px) {
+  .site-head-in > * {
+    flex: 0 0 auto;
+  }
+
+  .site-head-in .brand {
+    margin-right: auto;
+  }
+
+  .site-head-in [data-shipsite-google-login] {
+    width: auto;
+    min-height: 36px;
+    padding: 4px 12px;
+    font-size: 13px;
+  }
 }
 
 .result-audio {
@@ -469,6 +537,12 @@ select:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
 
 /* Upload area */
 .dropzone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
   border: 2px dashed var(--edge);
   border-radius: 12px;
   background: var(--background);
@@ -477,49 +551,54 @@ select:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
   transition: border-color .15s ease-out, background-color .15s ease-out;
 }
 
+.dropzone:focus-within {
+  border-color: var(--accent);
+}
+
 .dropzone:hover,
 .dropzone.drag-over {
   border-color: var(--accent);
-  background: #141b16;
+  background: #1c1814;
 }
 
 .dropzone:active {
-  background: #0c100d;
+  background: #100e0b;
   transform: scale(.98);
 }
 
-/* Visible file picker (native control, styled) */
+/* File picker: the native input sits invisibly over the whole zone, so any
+   click in the zone opens the picker and no native caption shows. The zone's
+   own edge and the Choose-file button carry the look. */
 .file-input {
-  font: inherit;
-  font-size: 0.9rem;
-  color: var(--text);
-  max-width: 100%;
-  margin-top: 10px;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
   color-scheme: dark;
 }
 
-.file-input::file-selector-button {
-  font: inherit;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--text);
+/* Visible choose-file affordance under the invisible input. */
+.drop-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  margin-top: 12px;
   background: var(--surface-2);
   border: 1px solid var(--edge);
   border-radius: 8px;
-  padding: 10px 18px;
-  margin-right: 12px;
-  cursor: pointer;
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  pointer-events: none;
   transition: border-color .15s ease-out, background-color .15s ease-out;
 }
 
-.file-input::file-selector-button:hover {
-  border-color: var(--accent);
-  background: #141b16;
-}
-
-.file-input:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+/* Anchor the closing links scroll to. */
+.tool-anchor {
+  scroll-margin-top: 24px;
 }
 
 /* Range slider (the gain fader) */
@@ -529,7 +608,7 @@ input[type=range] {
   height: 10px;
   border-radius: 999px;
   border: 1px solid var(--edge);
-  background: #2a352d;
+  background: #322d25;
   cursor: pointer;
   accent-color: var(--accent);
 }
@@ -570,7 +649,7 @@ input[type=range]:focus-visible {
 
 .preset:active {
   transform: scale(.95);
-  background: #2c3b31;
+  background: #332d24;
 }
 
 .preset[aria-pressed="true"] {
@@ -586,7 +665,7 @@ input[type=range]:focus-visible {
 }
 
 .readout dt {
-  font-family: 'Instrument Sans', sans-serif;
+  font-family: 'Atkinson Hyperlegible', sans-serif;
   font-size: 13px;
   font-weight: 600;
   color: var(--text-quiet);
@@ -595,11 +674,42 @@ input[type=range]:focus-visible {
 
 .readout dd {
   margin: 0;
-  font-family: 'Big Shoulders Display', sans-serif;
+  font-family: 'Saira Condensed', sans-serif;
   color: var(--accent);
   font-size: clamp(30px, 4vw, 40px);
   line-height: 1;
   font-variant-numeric: tabular-nums;
+}
+
+/* The console reads as one wide strip on the desktop: drop zone left, gain
+   fader, chips and meter right; it stacks below 900px. */
+@media (min-width: 900px) {
+  .console-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 32px;
+    align-items: start;
+  }
+
+  .console-grid > * + * {
+    margin-block-start: 0;
+  }
+
+  /* The drop zone fills its column, so the console reads as one panel with
+     no empty hole under the ingest area. */
+  .console-left {
+    height: 100%;
+  }
+
+  .console-left .dropzone {
+    height: 100%;
+    min-height: 300px;
+  }
+}
+
+/* Reading measures under the tool: the lede never crosses the console's width. */
+.top .lede {
+  max-width: var(--measure);
 }
 
 /* Level meter: 12 segments + safe-ceiling mark */
@@ -619,7 +729,7 @@ input[type=range]:focus-visible {
 .meter .seg {
   flex: 1;
   border-radius: 2px;
-  background: #26312a;
+  background: #322d25;
   position: relative;
 }
 
@@ -665,7 +775,7 @@ input[type=range]:focus-visible {
   top: -2px;
   bottom: -2px;
   width: 2px;
-  background: var(--safe);
+  background: #fff;
 }
 
 /* Waveform bars */
@@ -760,7 +870,7 @@ input[type=range]:focus-visible {
   grid-template-rows: auto auto;
   gap: 2px var(--space-related);
   padding: 0;
-  border: 1px solid #2e3b33;
+  border: 1px solid #3a342c;
   border-radius: var(--radius-btn);
   background: var(--surface);
   line-height: 1.35;
@@ -792,7 +902,7 @@ input[type=range]:focus-visible {
 /* Tool console panel */
 .console {
   background: var(--surface);
-  border: 1px solid #2e3b33;
+  border: 1px solid #3a342c;
   border-radius: var(--radius-card);
   padding: 24px;
 }
@@ -875,11 +985,11 @@ input[type=range]:focus-visible {
 /* FAQ */
 .faq details {
   padding: 16px 0;
-  border-top: 1px solid #2e3b33;
+  border-top: 1px solid #3a342c;
 }
 
 .faq details:last-child {
-  border-bottom: 1px solid #2e3b33;
+  border-bottom: 1px solid #3a342c;
 }
 
 .faq summary {
@@ -938,7 +1048,7 @@ input[type=range]:focus-visible {
 .top {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: stretch;
 }
 
 .hero {
@@ -955,7 +1065,6 @@ input[type=range]:focus-visible {
 }
 
 .lede {
-  order: 2;
   max-width: var(--measure);
   margin: 8px 0 12px;
   color: var(--text-quiet);
@@ -965,7 +1074,6 @@ input[type=range]:focus-visible {
 }
 
 .console {
-  order: 3;
   width: 100%;
   margin: 0 0 var(--space-section);
 }
@@ -987,7 +1095,6 @@ input[type=range]:focus-visible {
   padding: 0 0 0 20px;
   line-height: 1.45;
   margin: 0;
-  border: 1px solid #2e3b33;
   border-radius: var(--radius-btn);
   background: var(--surface);
 }
@@ -1034,12 +1141,12 @@ input[type=range]:focus-visible {
 }
 
 .peaks-figure .pf-label {
-  font: 600 13px 'Instrument Sans', sans-serif;
+  font: 600 13px 'Atkinson Hyperlegible', sans-serif;
   fill: var(--text-quiet);
 }
 
 .peaks-figure .pf-num {
-  font: 700 13px 'Instrument Sans', sans-serif;
+  font: 700 13px 'Atkinson Hyperlegible', sans-serif;
   fill: var(--text);
   font-variant-numeric: tabular-nums;
 }
@@ -1049,11 +1156,11 @@ input[type=range]:focus-visible {
 }
 
 .peaks-figure .pf-track {
-  fill: #26312a;
+  fill: #322d25;
 }
 
 .peaks-figure .pf-bar {
-  fill: #4d9c6a;
+  fill: #4aa471;
 }
 
 .peaks-figure .pf-bar.pf-hot {
@@ -1067,7 +1174,7 @@ input[type=range]:focus-visible {
 }
 
 .peaks-figure .pf-safe-label {
-  font: 600 12px 'Instrument Sans', sans-serif;
+  font: 600 12px 'Atkinson Hyperlegible', sans-serif;
   fill: var(--safe);
 }
 
@@ -1091,7 +1198,7 @@ input[type=range]:focus-visible {
 }
 
 .boost-path .bp-box {
-  fill: #26312a;
+  fill: #322d25;
   stroke: var(--edge);
 }
 
@@ -1101,7 +1208,7 @@ input[type=range]:focus-visible {
 }
 
 .boost-path .bp-label {
-  font: 700 13px 'Instrument Sans', sans-serif;
+  font: 700 13px 'Atkinson Hyperlegible', sans-serif;
   fill: var(--text);
 }
 
@@ -1125,7 +1232,7 @@ input[type=range]:focus-visible {
 .boost-table td {
   text-align: left;
   padding: 8px 12px;
-  border-bottom: 1px solid #2e3b33;
+  border-bottom: 1px solid #3a342c;
   vertical-align: top;
 }
 
@@ -1149,7 +1256,7 @@ input[type=range]:focus-visible {
 .target-table td {
   text-align: left;
   padding: 8px 12px;
-  border: 1px solid #2e3b33;
+  border: 1px solid #3a342c;
   vertical-align: top;
 }
 
@@ -1217,7 +1324,6 @@ input[type=range]:focus-visible {
   }
 
   .lede {
-    order: 4;
     margin-top: 16px;
   }
 }
@@ -1381,7 +1487,7 @@ main a.btn-primary {
 }
 
 .before-after-figure .figure-label {
-  font-family: 'Instrument Sans', sans-serif;
+  font-family: 'Atkinson Hyperlegible', sans-serif;
   font-size: 13px;
   font-weight: 600;
   color: var(--text-quiet);
@@ -1397,8 +1503,8 @@ main a.btn-primary {
   z-index: 100;
   padding: 10px 16px;
   border-radius: 8px;
-  background: var(--panel, #1a231d);
-  color: var(--text-strong, #f2f5f0);
+  background: var(--panel, #221e19);
+  color: var(--text-strong, #f1ede2);
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
@@ -1408,4 +1514,141 @@ main a.btn-primary {
 .skip-link:focus,
 .skip-link:focus-visible {
   top: 12px;
+}
+
+/* --- Home: pricing aside card beside the why-browser prose, and the
+   underlined closing link back to the tool (drawing: actions node). --- */
+.aside-card {
+  margin: 0 0 var(--spacing-related, 16px);
+  padding: 20px 22px;
+  border-radius: var(--radius, 12px);
+  background: var(--surface-alt, #2a251f);
+  align-self: start;
+}
+.aside-title {
+  margin: 0 0 6px;
+  font-family: var(--font-display, inherit);
+  font-size: var(--type-heading, 22px);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text, #f1ede2);
+}
+.aside-body {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text-muted, #b8b1a3);
+}
+.aside-link,
+.closing-action {
+  margin: 0;
+}
+.aside-link a,
+.text-link {
+  display: inline-block;
+  padding: 6px 0;
+  color: var(--accent, #f5a83c);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.aside-link a:hover,
+.text-link:hover {
+  color: var(--accent-hover, #ffbd62);
+}
+.aside-link a:focus-visible,
+.text-link:focus-visible {
+  outline: 2px solid var(--accent, #f5a83c);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.aside-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: var(--spacing-group, 32px);
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .aside-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Media row: a section's prose beside the photograph that evidences it (tool pages' row drawing) */
+.media-row {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--space-group);
+  align-items: start;
+  margin-bottom: var(--space-section);
+}
+.media-row .section {
+  margin: 0;
+}
+.framed-photo {
+  margin: 0;
+}
+.framed-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius, 14px);
+  border: 1px solid var(--line);
+}
+.photo-credit {
+  margin-top: var(--space-related);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  max-width: 46ch;
+}
+@media (max-width: 820px) {
+  .media-row {
+    grid-template-columns: 1fr;
+    gap: var(--space-related);
+  }
+  .photo-credit {
+    max-width: none;
+  }
+}
+
+/* Contact drawing: the form takes the wide column, guidance the narrow one */
+@media (min-width: 821px) {
+  .contact-split {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+}
+
+/* --- Why-audio-clips guide: safe-listening band, row photo, quiet closing link --- */
+.alert-band {
+  background: var(--surface-alt);
+  border-radius: var(--radius-card, 16px);
+  padding: 20px 26px;
+  max-width: 68ch;
+}
+.alert-band h2 {
+  margin-bottom: 8px;
+}
+.alert-band p {
+  margin: 0;
+  color: var(--text-muted);
+}
+.row-photo {
+  margin: 0;
+  align-self: start;
+}
+.row-photo img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius-card, 16px);
+}
+.closing-action .text-link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--accent);
+  font-weight: 600;
+  padding: 6px 0;
+  display: inline-block;
 }

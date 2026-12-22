@@ -21,7 +21,7 @@ export default function ExtensionOrOnlinePage({ content }: NativeRouteProps) {
               <h1>{content.h1}</h1>
             </div>
             <p className="lede">{md(content.heroText)}</p>
-            <div id="tool" className="console" data-tool="volume-booster">
+            <div id="tool" className="tool-anchor" data-tool="volume-booster">
               <VolumeBoosterTool t={t} />
             </div>
           </div>

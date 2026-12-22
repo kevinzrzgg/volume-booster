@@ -1,91 +1,107 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { md } from "@/components/site/md";
-import Link from "next/link";
 import type { NativeRouteProps } from "./registry";
 
-/** Why Audio Clips: the guide page on what clipping is, why gain past 0 dBFS
- * distorts, and how to boost with headroom. The hardcoded meter figure is an
- * illustrative diagram, not a real measurement. */
-function MeterSegment({ lit, variant }: { lit: boolean; variant?: "clip" }) {
-  return (
-    <span
-      className={`seg${lit ? " lit" : ""}${lit && variant === "clip" ? " clip" : ""}`}
-    />
-  );
-}
+type Step = string | { title?: string; body?: string };
+type SectionImage = { src: string; alt?: string; credit?: string; sourceUrl?: string };
 
-function MeterFigure() {
-  const before: Array<{ lit: boolean; variant?: "clip" }> = [];
-  for (let i = 0; i < 12; i++) before.push({ lit: true, variant: i >= 10 ? "clip" : undefined });
-  const after: Array<{ lit: boolean }> = [];
-  for (let i = 0; i < 12; i++) after.push({ lit: i < 9 });
-  return (
-    <figure className="before-after-figure">
-      <div>
-        <p className="figure-label">Before (illustrative): peaks pushed past 0 dBFS clip</p>
-        <div className="meter" aria-hidden="true">
-          {before.map((seg, i) => (
-            <MeterSegment key={i} lit={seg.lit} variant={seg.variant} />
-          ))}
-        </div>
-      </div>
-      <div>
-        <p className="figure-label">After (illustrative): peaks held at the safe limit</p>
-        <div className="meter" aria-hidden="true">
-          {after.map((seg, i) => (
-            <MeterSegment key={i} lit={seg.lit} />
-          ))}
-          <span className="safe-mark" style={{ left: "75%" }} />
-        </div>
-      </div>
-      <figcaption className="figure-label">
-        Illustrative diagram of a peak meter, drawn to explain clipping — not a measurement from a real file, and not a depiction of repair.
-      </figcaption>
-    </figure>
-  );
-}
-
+/** What Is Audio Clipping — the guide that earns trust in the limiter, then hands the file to the tool. */
 export default function WhyAudioClipsPage({ content }: NativeRouteProps) {
-  const primaryCta = content.ctas?.find((cta) => cta.primary) ?? content.ctas?.[0];
+  const clipImage = (
+    content.sections.find((s) => s.id === "boost-without-clipping") as
+      | { image?: SectionImage }
+      | undefined
+  )?.image;
+
   return (
     <>
       <SiteHeader />
       <main id="main" className="shell">
-        <article>
         <div className="hero">
           <h1>{content.h1}</h1>
           <p className="lede">{md(content.heroText)}</p>
         </div>
-        {content.sections.map((section) => (
-          <section key={section.id} id={section.id} className="section" aria-labelledby={`${section.id}-title`}>
-            <h2 id={`${section.id}-title`}>{section.title}</h2>
-            {section.body ? <p className="prose-p">{md(section.body)}</p> : null}
-            {section.id === "before-and-after" ? <MeterFigure /> : null}
-            {section.items?.length ? (
-              <ul className="point-list">
-                {section.items.map((item, index) => (
-                  <li key={item.title ?? index}>
-                    {item.title ? <strong>{item.title}</strong> : null}
-                    {item.body
-                      ? item.body
-                          .split("\n")
-                          .filter((part) => part.trim())
-                          .map((part, line) => <span key={line}>{md(part)}</span>)
-                      : null}
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-          </section>
-        ))}
+        {content.sections.map((section) => {
+          const steps = ((section as { steps?: Step[] }).steps ?? []) as Step[];
+          const items = section.items ?? [];
+          const inner = (
+            <>
+              <h2 id={`${section.id}-title`}>{section.title}</h2>
+              {section.body ? <p className="prose-p">{md(section.body)}</p> : null}
+              {steps.length ? (
+                <ol className="steps">
+                  {steps.map((step, i) => (
+                    <li key={i}>
+                      {typeof step === "string" ? (
+                        step
+                      ) : (
+                        <>
+                          {step.title ? <strong>{step.title} </strong> : null}
+                          {step.body ?? ""}
+                        </>
+                      )}
+                    </li>
+                  ))}
+                </ol>
+              ) : null}
+              {items.length ? (
+                <ul className="point-list">
+                  {items.map((item, index) => (
+                    <li key={item.title ?? index}>
+                      {item.title ? <strong>{item.title}</strong> : null}
+                      {item.title && item.body ? " " : null}
+                      {item.body ? <span>{md(item.body)}</span> : null}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </>
+          );
+          if (section.id === "how-to-tell" && clipImage) {
+            return (
+              <div key={section.id} className="media-row">
+                <section id={section.id} className="section" aria-labelledby={`${section.id}-title`}>
+                  {inner}
+                </section>
+                <figure className="framed-photo row-photo">
+                  <img
+                    src={clipImage.src}
+                    alt={clipImage.alt ?? ""}
+                    width={1820}
+                    height={1300}
+                    loading="lazy"
+                  />
+                  <figcaption className="photo-credit">
+                    <a href={clipImage.sourceUrl} rel="noopener noreferrer nofollow">
+                      {clipImage.credit}
+                    </a>
+                  </figcaption>
+                </figure>
+              </div>
+            );
+          }
+          if (section.id === "hearing-safety") {
+            return (
+              <aside key={section.id} id={section.id} className="alert-band" aria-labelledby={`${section.id}-title`}>
+                <h2 id={`${section.id}-title`}>{section.title}</h2>
+                <p>{md(section.body)}</p>
+              </aside>
+            );
+          }
+          return (
+            <section key={section.id} id={section.id} className="section" aria-labelledby={`${section.id}-title`}>
+              {inner}
+            </section>
+          );
+        })}
         {content.faq?.length ? (
           <section className="section" aria-labelledby="faq-title">
-            <h2 id="faq-title">Questions about clipping</h2>
+            <h2 id="faq-title">Questions about audio clipping</h2>
             <div className="faq">
-              {content.faq.map((entry) => (
-                <details key={entry.question}>
-                  <summary>{entry.question}</summary>
-                  <p className="prose-p">{md(entry.answer)}</p>
+              {content.faq.map((qa) => (
+                <details key={qa.question}>
+                  <summary>{qa.question}</summary>
+                  <p>{md(qa.answer)}</p>
                 </details>
               ))}
             </div>
@@ -93,16 +109,11 @@ export default function WhyAudioClipsPage({ content }: NativeRouteProps) {
         ) : null}
         <section className="section closing" aria-label="Back to the tool">
           <p className="closing-action">
-            <a className="btn-primary" href={primaryCta?.href ?? "/"}>
-              {primaryCta?.label ?? "Boost a file now"}
+            <a className="text-link" href="/">
+              Boost a file now
             </a>
           </p>
-          <p className="prose-p">
-            Working out whether a browser extension or an online tool is right for your job?{" "}
-            <Link href="/extension-or-online/">Volume Booster extension or online tool</Link> compares both.
-          </p>
         </section>
-        </article>
       </main>
       <SiteFooter />
     </>

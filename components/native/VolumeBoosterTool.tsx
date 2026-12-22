@@ -4,7 +4,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
   AMBER_GAIN_PCT,
   buildBoostChain,
-  MAX_FILE_BYTES,
   MAX_GAIN_PCT,
   MIN_GAIN_PCT,
   type Analysis,
@@ -18,16 +17,24 @@ import {
   waveformBars,
 } from "@/lib/audio-boost";
 import { track } from "@/lib/events";
+import { LimitCard, OfferCard, type PaywallOffer } from "@/components/Paywall";
 import type { UiStrings } from "@/lib/ui-strings";
 
 type Phase = "idle" | "ready" | "rendering" | "encoding" | "done" | "error";
 
-const BOOST_OPTIONS = [100, 150, 200, 300, 600];
+type PlanLimits = {
+  max_gain_percent?: number;
+  max_file_mb?: number;
+  max_files_per_job?: number;
+  export_formats?: string[];
+};
 
-function boostLabel(pct: number, t: UiStrings): string {
-  const db = gainToDb(pct);
-  return `${pct}% (${dbStr(db)} dB)${pct > AMBER_GAIN_PCT ? ` — ${t.hotOption}` : ""}`;
-}
+type PlanOfferApi = { plan?: string; offer_id?: string };
+
+/** Free-plan ceilings, from the pricing contract. Pro lifts them; the paid
+ * numbers arrive with /api/pay/plan. */
+const FREE_GAIN_PCT = 600;
+const FREE_FILE_MB = 100;
 
 function dbStr(db: number): string {
   return `${db >= 0 ? "+" : ""}${db.toFixed(1)}`;
@@ -54,10 +61,14 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
   const rafRef = useRef(0);
   const meterRef = useRef<HTMLDivElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const selectRef = useRef<HTMLSelectElement>(null);
+  const gainInputRef = useRef<HTMLInputElement>(null);
   const lastFileRef = useRef("");
   const [playing, setPlaying] = useState<"original" | "boosted" | null>(null);
   const [moreOpen, setMoreOpen] = useState(false);
+  const [planLimits, setPlanLimits] = useState<PlanLimits | null>(null);
+  const [paidCaps, setPaidCaps] = useState<{ gainPct: number; fileMb: number }>({ gainPct: 800, fileMb: 500 });
+  const [entryOffer, setEntryOffer] = useState<PaywallOffer | null>(null);
+  const [paidCard, setPaidCard] = useState<"gain" | "export" | "size" | "result" | null>(null);
 
   // Anonymous measurement funnel: one attempt per page load, tool_job once at
   // the visitor's first action after a result or a failure. Nothing about the
@@ -82,10 +93,21 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
     });
   };
 
-  const decoded = phase !== "idle" && phase !== "error";
-  const safeCapPct = analysis?.safeGainPct ?? MAX_GAIN_PCT;
+  // The gain field holds the requested percent; `applied` is what renders:
+  // floored at 100%, capped at the plan's ceiling (Free 600%, Pro 800%).
+  // Above the hard ceiling of 800% nothing applies — that is an error.
+  const planGainCap = planLimits?.max_gain_percent ?? FREE_GAIN_PCT;
+  const capError = gain > MAX_GAIN_PCT;
+  const overPlan = !capError && gain > planGainCap;
+  const appliedRef = useRef(200);
+  const applied = capError ? appliedRef.current : Math.min(Math.max(gain, MIN_GAIN_PCT), planGainCap);
+  if (!capError) appliedRef.current = applied;
+  const decoded = phase !== "idle" && phase !== "error" && !capError && bufferRef.current !== null;
+  const safeCapPct = Math.min(analysis?.safeGainPct ?? MAX_GAIN_PCT, planGainCap);
   const safePos = ((Math.min(safeCapPct, MAX_GAIN_PCT) - MIN_GAIN_PCT) / (MAX_GAIN_PCT - MIN_GAIN_PCT)) * 100;
   const canPlay = decoded && phase !== "rendering" && phase !== "encoding";
+  const shownError = error || (capError ? t.errAboveCeiling : "");
+  const canMp3 = (planLimits?.export_formats ?? ["wav"]).includes("mp3");
 
   const stopPlayback = useCallback(() => {
     for (const s of sourcesRef.current) {
@@ -101,6 +123,42 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
   }, [playing]);
 
   useEffect(() => () => stopPlayback(), []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // The visitor's plan, read once: Free (600%, 100 MB, WAV) or Pro (800%,
+  // 500 MB, MP3/FLAC). Offline or unanswered, the tool behaves as Free.
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/pay/plan")
+      .then((r) => (r.ok ? r.json() : null))
+      .then(
+        (d: {
+          limits?: PlanLimits;
+          plans?: Record<string, { limits?: PlanLimits }>;
+          offers?: PlanOfferApi[];
+        } | null) => {
+          if (!alive || !d) return;
+          setPlanLimits(d.limits ?? null);
+          setPaidCaps({
+            gainPct: d.plans?.pro?.limits?.max_gain_percent ?? 800,
+            fileMb: d.plans?.pro?.limits?.max_file_mb ?? 500,
+          });
+          const o = d.offers?.[0];
+          if (o?.offer_id && o.plan) {
+            setEntryOffer({
+              id: o.offer_id,
+              tierId: o.plan,
+              button: t.entryOfferButton,
+              terms: t.entryOfferTerms,
+              href: `/api/pay/checkout?plan=${encodeURIComponent(o.plan)}&offer=${encodeURIComponent(o.offer_id)}`,
+            });
+          }
+        },
+      )
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [t]);
 
   // Live meter while the boosted preview plays.
   const driveMeter = useCallback(() => {
@@ -143,7 +201,7 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
           analyser.connect(ctx.destination);
           return built;
         })();
-        chain.input.gain.value = gain / 100;
+        chain.input.gain.value = applied / 100;
         source.connect(chain.input);
         driveMeter();
       }
@@ -159,7 +217,7 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
       setPlaying(which);
       reportToolJob("play");
     },
-    [gain, driveMeter, stopPlayback],
+    [applied, driveMeter, stopPlayback],
   );
 
   const loadSample = useCallback(async () => {
@@ -208,10 +266,12 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
         setPhase("error");
         return;
       }
-      if (file.size > MAX_FILE_BYTES) {
+      const fileCapMb = planLimits?.max_file_mb ?? FREE_FILE_MB;
+      if (file.size > fileCapMb * 1024 * 1024) {
         outcomeRef.current = "error";
         track("task_error", { attempt_id: attemptIdRef.current, reason: "too_large" });
-        setError(t.errTooLarge);
+        setError(fileCapMb >= 500 ? t.errTooLargePro : t.errTooLarge);
+        setPaidCard("size");
         setPhase("error");
         return;
       }
@@ -257,7 +317,7 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
         setPhase("error");
       }
     },
-    [t],
+    [t, planLimits],
   );
 
   // Measure the boosted preview whenever gain changes on a decoded file:
@@ -266,10 +326,10 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
   useEffect(() => {
     const buffer = bufferRef.current;
     if (!decoded || !buffer) return;
-    if (boostedChainRef.current) boostedChainRef.current.input.gain.value = gain / 100;
+    if (boostedChainRef.current) boostedChainRef.current.input.gain.value = applied / 100;
     let cancelled = false;
     const timer = window.setTimeout(() => {
-      renderBoosted(buffer, gain)
+      renderBoosted(buffer, applied)
         .then((rendered) => {
           if (!cancelled) setBoostedPeakDb(20 * Math.log10(Math.max(bufferPeak(rendered), 1e-6)));
         })
@@ -279,13 +339,23 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, [gain, decoded]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [applied, decoded]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Slider + presets move together; presets carry their dB in the label.
+  // The gain field holds the requested percent; the applied gain clamps to
+  // the plan's ceiling and the meter reads the applied value.
   const setGainPct = (pct: number) => {
-    setGain(pct);
+    if (!Number.isFinite(pct) || pct <= 0) return;
+    setGain(Math.round(pct));
     reportToolJob("adjust");
   };
+
+  // A free request above the plan ceiling is the limit moment at the gain
+  // field — unless the visitor just opened the export card (one paid choice
+  // on screen at a time).
+  useEffect(() => {
+    if (overPlan && paidCard !== "export") setPaidCard("gain");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [overPlan]);
 
   // The acceptance probe sets files and the select with untrusted synthetic
   // "change" events, which React's synthetic onChange never sees — listen
@@ -293,20 +363,20 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
   // setGainPct are idempotent for the same value/file).
   useEffect(() => {
     const fi = fileInputRef.current;
-    const si = selectRef.current;
+    const si = gainInputRef.current;
     const onFile = () => {
       const f = fi?.files?.[0];
       if (f) void decode(f);
     };
-    const onSel = () => {
+    const onGain = () => {
       const v = Number(si?.value);
-      if (v >= MIN_GAIN_PCT && v <= MAX_GAIN_PCT) setGain(v);
+      if (Number.isFinite(v) && v > 0) setGainPct(v);
     };
     fi?.addEventListener("change", onFile);
-    si?.addEventListener("change", onSel);
+    si?.addEventListener("change", onGain);
     return () => {
       fi?.removeEventListener("change", onFile);
-      si?.removeEventListener("change", onSel);
+      si?.removeEventListener("change", onGain);
     };
   }, [decode]);
 
@@ -324,14 +394,14 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
       }
       const f = fileInputRef.current?.files?.[0];
       if (f) void decode(f);
-      const v = Number(selectRef.current?.value);
-      if (v >= MIN_GAIN_PCT && v <= MAX_GAIN_PCT && v !== gainRef.current) setGain(v);
+      const v = Number(gainInputRef.current?.value);
+      if (Number.isFinite(v) && v > 0 && v !== gainRef.current) setGain(v);
     }, 150);
     return () => window.clearInterval(iv);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [decode]);
 
-  const hotWarning = analysis !== null && gain > AMBER_GAIN_PCT;
+  const hotWarning = analysis !== null && applied > AMBER_GAIN_PCT;
 
   // Each format encodes as its own job, in parallel: pressing WAV then MP3
   // while a render runs gives each press its own download as soon as that
@@ -344,6 +414,10 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
   const download = (format: "mp3" | "wav") => {
     const buffer = bufferRef.current;
     if (!buffer) return;
+    if (format !== "wav" && !canMp3) {
+      if (entryOffer) setPaidCard("export");
+      return;
+    }
     if (jobsRef.current[format]) return; // this format is already being prepared
     const startJobs = Object.keys(jobsRef.current).length;
     if (startJobs === 0) setPhase("encoding");
@@ -352,11 +426,11 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
       try {
         let rendered: AudioBuffer;
         const cached = renderedRef.current;
-        if (cached && cached.gain === gain) {
+        if (cached && cached.gain === applied) {
           rendered = cached.rendered;
         } else {
-          rendered = await renderBoosted(buffer, gain);
-          renderedRef.current = { gain, rendered };
+          rendered = await renderBoosted(buffer, applied);
+          renderedRef.current = { gain: applied, rendered };
         }
         let blob: Blob;
         if (format === "wav") {
@@ -369,14 +443,15 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
         const a = document.createElement("a");
         const base = fileName.replace(/\.[^.]+$/, "") || "boosted";
         a.href = url;
-        a.download = `${base}-boosted-${gain}.${format}`;
+        a.download = `${base}-boosted-${applied}.${format}`;
         a.click();
         setResultUrl((old) => {
           if (old) URL.revokeObjectURL(old);
           return url;
         });
         setBoostedPeakDb(20 * Math.log10(Math.max(bufferPeak(rendered), 1e-6)));
-        track("export", { attempt_id: attemptIdRef.current, format, gain_pct: gainRef.current });
+        if (entryOffer) setPaidCard("result");
+        track("export", { attempt_id: attemptIdRef.current, format, gain_pct: applied });
         reportToolJob("download");
       } catch {
         setError(t.errDecode);
@@ -390,24 +465,24 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
   };
 
   decodeRef.current = decode;
-  gainRef.current = gain;
+  gainRef.current = applied;
   // Tracks the phase for the job bookkeeping above without re-creating `download`.
   const phaseRef = useRef(phase);
   phaseRef.current = phase;
 
-  const meterClass = hotWarning || (analysis !== null && gain > AMBER_GAIN_PCT) ? "m-hot" : "m-idle";
+  const meterClass = hotWarning ? "m-hot" : "m-idle";
 
   return (
     <div
       className="console"
       data-capability="volume-booster"
       data-operation="file-transform"
-      data-state={phase === "idle" ? "idle" : error ? "runtime_error" : decoded ? "success" : "busy"}
+      data-state={phase === "idle" ? "idle" : shownError ? "runtime_error" : decoded ? "success" : "busy"}
     >
       <div
         className="console-grid"
         data-tool-output=""
-        data-state={phase === "idle" ? "idle" : error ? "runtime_error" : decoded ? "success" : "busy"}
+        data-state={phase === "idle" ? "idle" : shownError ? "runtime_error" : decoded ? "success" : "busy"}
       >
         <div className="console-left">
           <div
@@ -430,6 +505,7 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
           >
             <p className="drop-title">{fileName || t.dropTitle}</p>
             <p className="drop-hint">{decoded ? (fileKind === "video" ? t.videoNote : t.dropHint) : t.dropHint}</p>
+            <span className="drop-btn" aria-hidden="true">{decoded ? t.dropChange : t.dropButton}</span>
             <input
               ref={fileInputRef}
               id="source"
@@ -445,16 +521,29 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
               }}
             />
           </div>
+          {paidCard === "size" && entryOffer && (
+            <LimitCard
+              id="size-limit-card"
+              offer={entryOffer}
+              title={`${Math.max(1, Math.round((fileInputRef.current?.files?.[0]?.size ?? 0) / 1048576))} MB ${t.sizeOverFree}`}
+              limit={{ free: planLimits?.max_file_mb ?? FREE_FILE_MB, paid: paidCaps.fileMb, unit: "megabyte" }}
+              freeLabel={t.planFree}
+              paidLabel={t.planPro}
+              workaround={t.sizeWorkaround}
+            />
+          )}
           {analysis && (
             <dl className="readouts">
               <div className="readout">
                 <dt>{t.origPeak}</dt>
                 <dd>{`${dbStr(analysis.peakDb)} dBFS`}</dd>
               </div>
-              <div className="readout">
-                <dt>{t.boostedPeak}</dt>
-                <dd>{boostedPeakDb !== null ? `${dbStr(boostedPeakDb)} dBFS` : "—"}</dd>
-              </div>
+              {boostedPeakDb !== null && (
+                <div className="readout">
+                  <dt>{t.boostedPeak}</dt>
+                  <dd>{`${dbStr(boostedPeakDb)} dBFS`}</dd>
+                </div>
+              )}
               <div className="readout">
                 <dt>{t.loudness}</dt>
                 <dd>{`${Math.round(analysis.lufs)} LUFS`}</dd>
@@ -462,7 +551,7 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
               <div className="readout">
                 <dt>{t.appliedGain}</dt>
                 <dd>
-                  {gain}% · {dbStr(gainToDb(gain))} dB
+                  {applied}% · {dbStr(gainToDb(applied))} dB
                 </dd>
               </div>
               <div className="readout readout-cap">
@@ -480,29 +569,79 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
 
         <div className="console-right">
           <div className="gain-row">
-            <label htmlFor="target-boost" className="meter-label">
+            <label htmlFor="gain" className="meter-label">
               {t.gainLabel}
             </label>
-            <div className="gain-select">
-              <select
-                id="target-boost"
-                name="target-boost"
-                data-tool-input="target-boost"
-                value={gain}
-                onChange={(e) => setGainPct(Number(e.target.value))}
-                ref={selectRef}
-              >
-                {BOOST_OPTIONS.map((p) => (
-                  <option key={p} value={p}>
-                    {boostLabel(p, t)}
-                  </option>
-                ))}
-              </select>
+            <output htmlFor="gain" className="gain-big">
+              {gain}%
+            </output>
+            <input
+              id="gain-fader"
+              name="gain-fader"
+              data-tool-input="gain-fader"
+              type="range"
+              min={MIN_GAIN_PCT}
+              max={MAX_GAIN_PCT}
+              step={10}
+              value={gain}
+              onChange={(e) => setGainPct(Number(e.target.value))}
+              aria-label={t.gainLabel}
+              aria-valuetext={`${gain}% · ${dbStr(gainToDb(gain))} dB`}
+              className="gain-fader"
+            />
+            <div className="gain-presets">
+              {[200, 400, 600].map((v) => (
+                <button
+                  key={v}
+                  type="button"
+                  className="preset"
+                  aria-pressed={gain === v}
+                  onClick={() => setGainPct(v)}
+                >
+                  {v}%
+                </button>
+              ))}
+              <div className="gain-field">
+                <input
+                  ref={gainInputRef}
+                  id="gain"
+                  name="gain"
+                  data-tool-input="gain"
+                  type="number"
+                  inputMode="numeric"
+                  min={MIN_GAIN_PCT}
+                  max={MAX_GAIN_PCT}
+                  step={10}
+                  value={gain}
+                  onChange={(e) => setGainPct(Number(e.target.value))}
+                  aria-invalid={capError || undefined}
+                />
+                <span className="gain-unit" aria-hidden="true">
+                  %
+                </span>
+              </div>
             </div>
             <span className="gain-db">
-              {dbStr(gainToDb(gain))} dB gain · {t.limiterOn}
+              {applied}% · {dbStr(gainToDb(applied))} dB gain · {t.limiterOn}
             </span>
           </div>
+          {capError && (
+            <p className="error-line" role="alert">
+              {t.errAboveCeiling}
+            </p>
+          )}
+          {paidCard === "gain" && entryOffer && (
+            <LimitCard
+              id="gain-limit-card"
+              offer={entryOffer}
+              title={`${gain}% ${t.planLimitSuffix}`}
+              limit={{ free: planGainCap, paid: paidCaps.gainPct, unit: "%" }}
+              freeLabel={t.planFree}
+              paidLabel={t.planPro}
+              formatValue={(v) => `${v}%`}
+              workaround={t.planLimitWorkaround}
+            />
+          )}
           <div>
             <p className="meter-label">{t.meterLabel}</p>
             <div
@@ -550,12 +689,35 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
             >
               {phase === "rendering" || phase === "encoding" ? busyLabel : decoded ? t.downloadWav : fileName ? t.prepare : t.notReady}
             </button>
-            {decoded && (
+            {decoded && canMp3 && (
               <button type="button" className="btn btn-ghost" onClick={() => void download("mp3")}>
                 {t.downloadMp3}
               </button>
             )}
+            {decoded && !canMp3 && entryOffer && (
+              <button type="button" className="btn btn-ghost" onClick={() => setPaidCard("export")}>
+                {t.downloadMp3}
+              </button>
+            )}
           </div>
+          {paidCard === "export" && entryOffer && (
+            <OfferCard
+              moment="export"
+              offer={entryOffer}
+              title={t.exportProTitle}
+              bullets={[t.offerBulletBoost, t.offerBulletFormats, t.offerBulletFiles]}
+              workaround={t.exportWorkaround}
+            />
+          )}
+          {paidCard === "result" && entryOffer && decoded && (
+            <OfferCard
+              moment="result"
+              offer={entryOffer}
+              title={t.resultOfferTitle}
+              bullets={[t.offerBulletBoost, t.offerBulletFormats, t.offerBulletFiles]}
+              workaround={t.exportWorkaround}
+            />
+          )}
           {decoded && <p className="dl-note">{t.downloadNote}</p>}
           {resultUrl && (
             <audio controls src={resultUrl} aria-label={t.resultAudio} className="result-audio" />

@@ -13,7 +13,7 @@
     {
       "id": "paid-plans",
       "title": "Plans, billing and cancelling",
-      "body": "Paid plans are billed through Stripe at the prices and periods shown on the pricing page and at checkout. Subscriptions renew each period until you cancel; cancelling stops future billing and is described on the refund policy page. Plan entitlements are the limits stated on the pricing page at the time of purchase."
+      "body": "Paid plans are billed through Waffo at the prices and periods shown on the pricing page and at checkout. Subscriptions renew each period until you cancel; cancelling stops future billing and is described on the refund policy page. Plan entitlements are the limits stated on the pricing page at the time of purchase."
     },
     {
       "id": "no-guarantee",

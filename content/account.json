@@ -20,7 +20,7 @@
     {
       "id": "manage-your-plan",
       "title": "Manage your plan",
-      "body": "Inside the account you can see which plan you are on and manage its billing, including cancelling a subscription. Payments are handled by Stripe, so your card details never touch this site. If a plan or a charge looks wrong, write to us through the form on the contact page and we will look into it."
+      "body": "Inside the account you can see which plan you are on and manage its billing, including cancelling a subscription. Payments are handled by Waffo, so your card details never touch this site. If a plan or a charge looks wrong, write to us through the form on the contact page and we will look into it."
     }
   ],
   "schema": {

@@ -29,13 +29,6 @@ export default function PrivacyPage({ content }: NativeRouteProps) {
             ) : null}
           </section>
         ))}
-        <section className="section closing" aria-label="Back to the tool">
-          <p className="closing-action">
-            <a className="btn-primary" href="/">
-              Boost a file now
-            </a>
-          </p>
-        </section>
       </main>
       <SiteFooter />
     </>

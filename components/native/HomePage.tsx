@@ -5,12 +5,19 @@ import VolumeBoosterTool from "./VolumeBoosterTool";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 
+/** The aside that sits beside the "no extension" prose: what Pro adds, in the
+ * contract's own numbers, linking to the pricing page where tiers compare. */
+const PRO_ASIDE = {
+  title: "Need more than 600%?",
+  body: "Pro lifts the cap to 500 MB, boosts up to 10 files in one pass and exports MP3 and FLAC. First month $1, then $2.99.",
+  href: "/pricing/",
+  label: "See Pro pricing",
+};
+
 /** The home page: the boost console on the first screen, then the sections
  * the copy gives, in their order, and the page ends back at the tool. */
 export default function HomePage({ content }: NativeRouteProps) {
   const t = uiStringsFor("en");
-  const closing = content.sections[content.sections.length - 1];
-  const body = content.sections.slice(0, content.sections.length - 1);
   const cta = content.ctas?.[0];
   return (
     <>
@@ -20,22 +27,16 @@ export default function HomePage({ content }: NativeRouteProps) {
           <div className="hero">
             <h1>{content.h1}</h1>
           </div>
-          <div id="tool" className="console" data-tool="volume-booster">
+          <div id="tool" className="tool-anchor" data-tool="volume-booster">
             <VolumeBoosterTool t={t} />
           </div>
           <p className="lede">{md(content.heroText)}</p>
         </div>
 
-        {body.map((section) => (
+        {content.sections.map((section) => (
           <section key={section.id} id={section.id} className="section" aria-labelledby={`${section.id}-title`}>
             <h2 id={`${section.id}-title`}>{section.title}</h2>
             {section.body ? <p className="prose-p">{md(section.body)}</p> : null}
-            {section.id === "how-it-works" ? (
-              <>
-                <BoostPathFigure />
-                <BoostStageTable />
-              </>
-            ) : null}
             {section.steps?.length ? (
               <ol className="steps">
                 {section.steps.map((step, index) => (
@@ -46,7 +47,6 @@ export default function HomePage({ content }: NativeRouteProps) {
                 ))}
               </ol>
             ) : null}
-            {section.id === "limits-and-safety" ? <PeaksFigure /> : null}
             {section.items?.length ? (
               <ul className="point-list">
                 {section.items.map((item, index) => (
@@ -57,6 +57,15 @@ export default function HomePage({ content }: NativeRouteProps) {
                   </li>
                 ))}
               </ul>
+            ) : null}
+            {section.id === "why-browser" ? (
+              <aside className="aside-card" aria-label="What the paid plan adds">
+                <p className="aside-title">{PRO_ASIDE.title}</p>
+                <p className="aside-body">{PRO_ASIDE.body}</p>
+                <p className="aside-link">
+                  <Link href={PRO_ASIDE.href}>{PRO_ASIDE.label}</Link>
+                </p>
+              </aside>
             ) : null}
           </section>
         ))}
@@ -75,101 +84,17 @@ export default function HomePage({ content }: NativeRouteProps) {
           </section>
         ) : null}
 
-        {closing ? (
-          <section id={closing.id} className="section closing" aria-labelledby={`${closing.id}-title`}>
-            <h2 id={`${closing.id}-title`}>{closing.title}</h2>
-            {closing.body ? <p className="prose-p">{md(closing.body)}</p> : null}
-            {cta ? (
-              <p className="closing-action">
-                <Link className="btn-primary" href="#tool">
-                  {cta.label}
-                </Link>
-              </p>
-            ) : null}
+        {cta ? (
+          <section id="closing" className="section closing" aria-label="Back to the tool">
+            <p className="closing-action">
+              <Link className="text-link" href="#tool">
+                {cta.label}
+              </Link>
+            </p>
           </section>
         ) : null}
       </main>
       <SiteFooter />
     </>
-  );
-}
-
-/** Stage table of the same four local steps, so the how-to stretch has a landing. */
-function BoostStageTable() {
-  const rows = [
-    ["Decode", "Browser reads the file locally"],
-    ["Peak", "True peak is measured"],
-    ["Gain", "Your preset raises the whole file"],
-    ["Limit", "Ceiling holds peaks under 0 dB"],
-  ];
-  return (
-    <table className="boost-table">
-      <caption>What each stage of the boost does</caption>
-      <thead>
-        <tr>
-          <th scope="col">Stage</th>
-          <th scope="col">What happens</th>
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map(([stage, what]) => (
-          <tr key={stage}>
-            <th scope="row">{stage}</th>
-            <td>{what}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  );
-}
-
-/** Four local stages of a boost, drawn in code so the how-to is not a wall of text. */
-function BoostPathFigure() {
-  const stages = ["Decode", "Peak", "Gain", "Limit"];
-  return (
-    <figure className="boost-path" aria-label="Four stages of a local boost: decode, peak, gain, limiter">
-      <svg viewBox="0 0 520 72" role="img" focusable="false" aria-hidden="true">
-        {stages.map((label, i) => {
-          const x = i * 132;
-          return (
-            <g key={label}>
-              {i < stages.length - 1 ? (
-                <line x1={x + 96} y1="28" x2={x + 128} y2="28" className="bp-arrow" />
-              ) : null}
-              <rect x={x} y="8" width="96" height="40" rx="8" className="bp-box" />
-              <text x={x + 48} y="34" textAnchor="middle" className="bp-label">
-                {label}
-              </text>
-            </g>
-          );
-        })}
-      </svg>
-      <figcaption>Decode, measure the peak, apply gain, then hold the ceiling — all in the browser.</figcaption>
-    </figure>
-  );
-}
-
-/** One figure of the section's own subject: a before/after peak diagram drawn
- * in code, the way the limiter works — the boosted peak lands just under the
- * ceiling. Numbers are the tool's documented example, not a live result. */
-function PeaksFigure() {
-  return (
-    <figure className="peaks-figure" aria-label="Diagram of a peak before and after boosting with the limiter engaged">
-      <svg viewBox="0 0 560 128" role="img" focusable="false" aria-label="Peak diagram: the boosted waveform touches the 0 dBFS ceiling without clipping over it">
-        <text x="0" y="20" className="pf-label">Peak before boost</text>
-        <rect x="0" y="28" width="230" height="18" rx="4" className="pf-track" />
-        <rect x="0" y="28" width="118" height="18" rx="4" className="pf-bar" />
-        <text x="126" y="42" className="pf-num">−14.2 dB</text>
-        <text x="0" y="80" className="pf-label">After +9.5 dB, limiter on</text>
-        <rect x="0" y="88" width="230" height="18" rx="4" className="pf-track" />
-        <rect x="0" y="88" width="214" height="18" rx="4" className="pf-bar pf-hot" />
-        <text x="222" y="102" className="pf-num pf-num-accent">−0.6 dB</text>
-        <line x1="242" y1="16" x2="242" y2="112" className="pf-safe" />
-        <text x="250" y="112" className="pf-safe-label">0 dB ceiling</text>
-      </svg>
-      <figcaption>
-        The limiter holds the boosted peak just under full scale, so loud never turns into distorted.
-      </figcaption>
-    </figure>
   );
 }

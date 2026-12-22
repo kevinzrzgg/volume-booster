@@ -25,9 +25,14 @@
       ]
     },
     {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (settings, duration, whether it succeeded), with no copy of your audio or video and no way to link it back to you."
+    },
+    {
       "id": "third-parties",
       "title": "Third parties we rely on",
-      "body": "Google sign-in handles authentication, so we never see your Google password. Stripe processes payments for paid plans, so card details go to Stripe, not to us. These providers process data under their own privacy terms."
+      "body": "Google sign-in handles authentication, so we never see your Google password. Waffo processes payments for paid plans, so card details go to Waffo, not to us. These providers process data under their own privacy terms."
     },
     {
       "id": "cookies",

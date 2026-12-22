@@ -13,7 +13,7 @@
     {
       "id": "how-to-request",
       "title": "How to request a refund",
-      "body": "Write to us through the form on the [contact page](/contact/) within 14 days of the charge. Include the email address on the account and the date of the charge. We refund to the original payment method through Stripe, and refunds usually reach your statement within a few business days, depending on your bank."
+      "body": "Write to us through the form on the [contact page](/contact/) within 14 days of the charge. Include the email address on the account and the date of the charge. We refund to the original payment method through Waffo, and refunds usually reach your statement within a few business days, depending on your bank."
     },
     {
       "id": "what-is-refundable",

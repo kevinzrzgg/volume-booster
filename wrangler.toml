@@ -21,6 +21,12 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-a4a5b4b5-2f2-volume-booster.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_a4a5b4b5-2f2"
+WAFFO_STORE_ID = "STO_1brOQwrBbiBbVWrU9MEB81"
+WAFFO_PRODUCT_PRO = "PROD_78JmyhE2tAszvppUSCIsJo"
+WAFFO_PRODUCT_PRO_ANNUAL = "PROD_6v1t5IFoqWMtBy8K0esGdl"
+WAFFO_PRODUCT_LIFETIME = "PROD_5cLY34xd6SGenCI7OzVxKv"
+WAFFO_COUPON_PRO_INTRO = "CPN_5fRksSNSUkuvTTDZqMx15u"
 
 [env.preview]
 name = "shipsite-site-prj-a4a5b4b5-2f2-volume-booster-preview"
@@ -40,6 +46,13 @@ binding = "CF_VERSION_METADATA"
 
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-a4a5b4b5-2f2-volume-booster.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_a4a5b4b5-2f2"
+WAFFO_STORE_ID = "STO_1brOQwrBbiBbVWrU9MEB81"
+WAFFO_PRODUCT_PRO = "PROD_78JmyhE2tAszvppUSCIsJo"
+WAFFO_PRODUCT_PRO_ANNUAL = "PROD_6v1t5IFoqWMtBy8K0esGdl"
+WAFFO_PRODUCT_LIFETIME = "PROD_5cLY34xd6SGenCI7OzVxKv"
+WAFFO_COUPON_PRO_INTRO = "CPN_5fRksSNSUkuvTTDZqMx15u"
 
 [[env.preview.d1_databases]]
 binding = "DB"
@@ -63,10 +76,16 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-a4a5b4b5-2f2-volume-booster.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://volumebooster.shop"
+SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_a4a5b4b5-2f2"
+WAFFO_STORE_ID = "STO_1brOQwrBbiBbVWrU9MEB81"
+WAFFO_PRODUCT_PRO = "PROD_78JmyhE2tAszvppUSCIsJo"
+WAFFO_PRODUCT_PRO_ANNUAL = "PROD_6v1t5IFoqWMtBy8K0esGdl"
+WAFFO_PRODUCT_LIFETIME = "PROD_5cLY34xd6SGenCI7OzVxKv"
+WAFFO_COUPON_PRO_INTRO = "CPN_5fRksSNSUkuvTTDZqMx15u"
 
 [[env.production.d1_databases]]
 binding = "DB"
 database_name = "volume-booster-production"
 database_id = "9e1e427e-a2d2-4d86-a334-e9942c1676e7"
-SHIPSITE_ENVIRONMENT = "production"

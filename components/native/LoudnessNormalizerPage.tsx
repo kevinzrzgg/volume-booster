@@ -66,7 +66,7 @@ export default function LoudnessNormalizerPage({ content }: NativeRouteProps) {
               target needs, watch the limiter warning before a peak would clip, and download — the
               file never leaves your device.
             </p>
-            <div id="tool" className="console">
+            <div id="tool" className="tool-anchor">
               <LoudnessNormalizerTool />
             </div>
           </div>

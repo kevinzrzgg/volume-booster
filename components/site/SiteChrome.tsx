@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { AccountArea } from "@/components/AccountArea";
 import { siteConfig } from "@/lib/site-config";
 import type { SiteConfig } from "@/lib/content";
 
@@ -42,6 +43,7 @@ export function SiteHeader({
             </Link>
           ))}
         </nav>
+        <AccountArea />
       </div>
       <div className="ledstrip" aria-hidden="true" />
     </header>
@@ -51,7 +53,7 @@ export function SiteHeader({
 /** The site's shared footer: the link groups from config, the contact email
  * on every page, and the smallprint. */
 export function SiteFooter({ config = siteConfig }: { config?: SiteConfig }) {
-  const email = config.contactEmail;
+  const email = config.contactEmail ?? "hello@volumebooster.shop";
   return (
     <footer className="site-foot">
       <div className="shell site-foot-in">
@@ -77,10 +79,7 @@ export function SiteFooter({ config = siteConfig }: { config?: SiteConfig }) {
             </ul>
           </div>
         </div>
-        <p className="foot-note">
-          {config.footerNote}{" "}
-          <time dateTime="2026-12-06">Last updated 6 December 2026</time>.
-        </p>
+        <p className="foot-note">{config.footerNote}</p>
       </div>
     </footer>
   );

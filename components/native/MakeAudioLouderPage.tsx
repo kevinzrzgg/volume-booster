@@ -47,7 +47,7 @@ export default function MakeAudioLouderPage({ content }: NativeRouteProps) {
                       on, audition the boost, then download — all of it on this page, with the file
                       never leaving your device.
                     </p>
-                    <div className="console">
+                    <div className="tool-anchor">
                       <VolumeBoosterTool t={t} />
                     </div>
                   </>

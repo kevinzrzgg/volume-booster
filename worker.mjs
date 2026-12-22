@@ -1,3 +1,6 @@
+import { handleAuth } from "./backend/auth.mjs";
+import { handlePay } from "./backend/pay.mjs";
+
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -110,10 +113,10 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
-// Rate limit, per IP, in the isolate's memory: 5 messages per 10 minutes.
-const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
-const RATE_LIMIT_MAX = 5;
-const rateBuckets = new Map();
+// Contact rate limit, per IP, in D1 so the counter survives restarts and is
+// shared across isolates: 3 messages per hour per IP (backend contract be-6).
+const CONTACT_WINDOW_MS = 60 * 60 * 1000;
+const CONTACT_MAX = 3;
 
 function ipHash(request) {
   const ip = request.headers.get("cf-connecting-ip") ?? "";
@@ -127,13 +130,24 @@ function ipHash(request) {
   return h.toString(16);
 }
 
-function rateLimited(request) {
+// True when this IP already sent CONTACT_MAX messages this hour. One row per
+// key in rate_limits; a window started more than an hour ago opens a new one.
+async function contactRateLimited(env, request) {
+  const key = "contact:" + ipHash(request);
   const now = Date.now();
-  const key = ipHash(request);
-  const hits = (rateBuckets.get(key) ?? []).filter((t) => now - t < RATE_LIMIT_WINDOW_MS);
-  hits.push(now);
-  rateBuckets.set(key, hits);
-  return hits.length > RATE_LIMIT_MAX;
+  const row = await env.DB.prepare("SELECT window_start, count FROM rate_limits WHERE key = ?").bind(key).first();
+  const started = row ? new Date(row.window_start + (row.window_start.endsWith("Z") ? "" : "Z")).getTime() : NaN;
+  if (!row || !Number.isFinite(started) || started < now - CONTACT_WINDOW_MS) {
+    const iso = new Date().toISOString();
+    await env.DB
+      .prepare("INSERT INTO rate_limits (key, window_start, count) VALUES (?, ?, 1) ON CONFLICT(key) DO UPDATE SET window_start = excluded.window_start, count = 1")
+      .bind(key, iso)
+      .run();
+    return false;
+  }
+  if (row.count >= CONTACT_MAX) return true;
+  await env.DB.prepare("UPDATE rate_limits SET count = count + 1 WHERE key = ? AND window_start = ?").bind(key, row.window_start).run();
+  return false;
 }
 
 async function handleContact(request, env) {
@@ -143,7 +157,7 @@ async function handleContact(request, env) {
   if (!env.DB) {
     return json({ error: "storage_unavailable" }, 503);
   }
-  if (rateLimited(request)) {
+  if (await contactRateLimited(env, request)) {
     return json({ error: "too_many_requests" }, 429);
   }
   let body;
@@ -223,6 +237,40 @@ async function handleEvents(request, env) {
   return json({ ok: true }, 201);
 }
 
+// Security headers shared by every answer the Worker writes itself — pages,
+// assets and the API's JSON and redirects alike (transport contract: HSTS,
+// nosniff, CSP with frame rules, referrer and permissions policy; a preview
+// keeps no X-Frame-Options so the Studio preview frame still works).
+function applySecurityHeaders(headers, requestUrl, env) {
+  const preview = env.SHIPSITE_ENVIRONMENT === "preview";
+  headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com`);
+  headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+  headers.set("X-Content-Type-Options", "nosniff");
+  if (!preview) headers.set("X-Frame-Options", "DENY");
+  else headers.delete("X-Frame-Options");
+  headers.set("Referrer-Policy", referrerPolicyFor(requestUrl.href));
+  headers.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");
+  if (env.CF_VERSION_METADATA?.id) headers.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);
+}
+
+// The Worker's own API surface: contact, events, sign-in and payments. Every
+// answer gets the security headers; a preview marks each one noindex, since
+// the transport contract counts redirects as pages.
+async function handleApi(request, env, path) {
+  if (request.method === "GET" || request.method === "HEAD") {
+    if (path === "/api/_site/contact" || path === "/api/_site/events" || path === "/api/pay/webhook") {
+      // Write-only endpoints answer a browser visit with a page, not raw JSON.
+      return new Response(null, { status: 303, headers: { Location: "/" } });
+    }
+  }
+  if (path === "/api/_site/contact") return handleContact(request, env);
+  if (path === "/api/_site/events") return handleEvents(request, env);
+  const authResponse = await handleAuth(request, env, path);
+  if (authResponse) return authResponse;
+  if (path.startsWith("/api/pay/")) return handlePay(request, env, path);
+  return null;
+}
+
 function json(data, status) {
   return new Response(JSON.stringify(data), {
     status,
@@ -235,8 +283,17 @@ export default {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const requestUrl = new URL(request.url);
-    if (requestUrl.pathname === "/api/_site/contact") return handleContact(request, env);
-    if (requestUrl.pathname === "/api/_site/events") return handleEvents(request, env);
+    const path = requestUrl.pathname;
+    if (path === "/api/_site/contact" || path === "/api/_site/events" || path.startsWith("/api/auth") || path.startsWith("/api/pay")) {
+      const apiResponse = (await handleApi(request, env, path)) ?? new Response(null, { status: 404 });
+      const headers = new Headers(apiResponse.headers);
+      applySecurityHeaders(headers, requestUrl, env);
+      // The transport contract counts a preview's redirects as pages: every
+      // API answer on a preview carries noindex alongside the pages' own meta.
+      if (env.SHIPSITE_ENVIRONMENT === "preview") headers.set("X-Robots-Tag", "noindex, nofollow");
+      headers.set("Cache-Control", "no-store");
+      return new Response(apiResponse.body, { status: apiResponse.status, statusText: apiResponse.statusText, headers });
+    }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(requestUrl.pathname, response.status);
@@ -249,15 +306,7 @@ export default {
     // without a declared type is served as plain text, so the block message
     // names an honest type and the 404 stays diagnosable as a 404.
     if (!headers.has("Content-Type")) headers.set("Content-Type", "text/plain; charset=utf-8");
-    const preview = env.SHIPSITE_ENVIRONMENT === "preview";
-    headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://connect.stripe.com`);
-    headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
-    headers.set("X-Content-Type-Options", "nosniff");
-    if (!preview) headers.set("X-Frame-Options", "DENY");
-    else headers.delete("X-Frame-Options");
-    headers.set("Referrer-Policy", referrerPolicyFor(request.url));
-    headers.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");
-    if (env.CF_VERSION_METADATA?.id) headers.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);
+    applySecurityHeaders(headers, requestUrl, env);
     const enforceScriptSrc = String(env.CSP_SCRIPT_SRC ?? "").toLowerCase() === "enforce";
     if (enforceScriptSrc && (headers.get("Content-Type") ?? "").toLowerCase().includes("text/html")) {
       const manifest = await loadCspManifest(env, request.url);
