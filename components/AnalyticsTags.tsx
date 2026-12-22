@@ -24,6 +24,12 @@ export function AnalyticsTags() {
       (siteConfig as { analyticsTags?: AnalyticsTags }).analyticsTags ?? {};
     const head = document.head;
     const addScript = (src: string, attrs: Record<string, string> = {}) => {
+      // Never the same tag twice: if a previous run (or another load of this
+      // component) already appended this exact src, keep the working tag as
+      // it is instead of adding a duplicate.
+      for (const existing of Array.from(head.querySelectorAll("script[src]"))) {
+        if (existing.getAttribute("src") === src) return;
+      }
       const script = document.createElement("script");
       script.src = src;
       script.async = true;
@@ -80,11 +86,20 @@ export function AnalyticsTags() {
       });
     }
 
-    // Plausible (self-hosted src comes from the config).
+    // Plausible (self-hosted src comes from the config). Only an https src
+    // loads; anything malformed or non-https is skipped, not guessed at.
     if (tags.plausible?.src) {
-      const attrs: Record<string, string> = {};
-      if (tags.plausible.domain) attrs["data-domain"] = tags.plausible.domain;
-      addScript(tags.plausible.src, attrs);
+      try {
+        const plausibleUrl = new URL(tags.plausible.src);
+        if (plausibleUrl.protocol !== "https:") {
+          throw new Error("plausible src must be https");
+        }
+        const attrs: Record<string, string> = {};
+        if (tags.plausible.domain) attrs["data-domain"] = tags.plausible.domain;
+        addScript(tags.plausible.src, attrs);
+      } catch {
+        // Invalid or non-https src: skip the tag entirely.
+      }
     }
   }, []);
 
