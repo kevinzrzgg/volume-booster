@@ -13,7 +13,7 @@
 // helper posts there itself). In "aggregate" mode a browser sending Do Not Track or Global Privacy Control is not
 // counted, as the site's privacy page says. An automated browser's events are marked probe: 1 (automated()).
 import { eventAliases } from "./shipsite-funnel";
-import measurementMode from "./shipsite-measure-mode";
+import measurementMode, { firstPartyOnly } from "./shipsite-measure-mode";
 
 type Props = Record<string, string | number | boolean>;
 type Recorded = { name: string; path: string; at: string; props?: Props; kit?: boolean };
@@ -44,15 +44,18 @@ export function allowMeasurement(allowed = true): void {
   const w = win();
   if (!w || measurementMode !== "session" || w.__shipsiteConsent === allowed) return;
   w.__shipsiteConsent = allowed;
+  delete w.__shipsitePricingVisible;
   pending.clear();
   last.clear();
+  lastViews.clear();
   ownReports.length = 0;
   attempt = "";
   if (!allowed) {
-    try { sessionStorage.removeItem(SID_KEY); } catch { /* storage unavailable */ }
+    try { sessionStorage.removeItem(SID_KEY); sessionStorage.removeItem(exampleKey); } catch { /* storage unavailable */ }
   }
   w.__shipsitePageViews = 0;
-  if (mayReport()) pageView();
+  delete w.__shipsiteViewPath;
+  if (mayReport()) { pageView(); exampleReady(); }
   // Refresh on withdrawal too. Remove the old reference even when there is no link on screen.
   w.__shipsiteFunnel?.refresh?.();
 }
@@ -94,6 +97,8 @@ function mayLink(): boolean {
 // Allowing an anonymous count alone must never authorize a reference.
 const page = win();
 if (page) {
+  page.__shipsiteCopyExample = copyExample;
+  page.__shipsiteExampleReady = exampleReady;
   page.__shipsiteMeasurementAllowed = mayReport;
   page.__shipsiteFunnelLinkAllowed = mayLink;
 }
@@ -114,6 +119,7 @@ function visitId(): string {
 }
 
 const last = new Map<string, number>();
+const lastViews = new Map<string, number>();
 
 /** Reports the site's own helper sent to the events route itself (name, when), for trackSeen; the kit's own sends excluded. */
 const ownReports: Array<{ name: string; path: string; at: number }> = [];
@@ -178,13 +184,20 @@ function watchOwnReports(): void {
 watchOwnReports();
 
 /** Report one event: the in-page record, every analytics platform the page loads (production), and the site's own record. */
-export function track(name: string, props: Props = {}, options: { kit?: boolean; path?: string } = {}): void {
+export function track(name: string, props: Readonly<Record<string, unknown>> = {}, options: { kit?: boolean; path?: string } = {}): void {
   const w = win();
   if (!w || !NAME.test(name)) return;
   name = canonical(name);
   if (name === "cta_click") for (const send of pending) send();
   const path = options.path || w.location.pathname || "/";
-  const body: Props = { ...props };
+  if (name.startsWith("sample_share_") && (!mayLink() || !visitId())) return;
+  // Older helpers pass untyped records. Filter before recording or forwarding.
+  const body: Props = {};
+  for (const [field, value] of Object.entries(props ?? {})) {
+    if (field === "__proto__" || field === "site_version_id") continue;
+    if (typeof value === "string" || typeof value === "boolean" ||
+        (typeof value === "number" && Number.isFinite(value))) body[field] = value;
+  }
   // Older callers can still supply their own ids. Strip these before
   // sending an anonymous count to either the site or an analytics vendor.
   if (!mayLink()) {
@@ -192,15 +205,31 @@ export function track(name: string, props: Props = {}, options: { kit?: boolean;
       if (/^(?:sid|shipsite_sid|session_?id|attempt_?id|ref|sfr|shipsite_ref)$/i.test(field)) delete body[field];
     }
   } else if (/^(?:task_|cta_click$|paywall_shown$|price_view$|export$)/.test(name) && !body.attempt_id) body.attempt_id = attemptId();
-  if (automated()) body.probe = 1;
-  const key = `${name}|${path}|${String(body.attempt_id ?? "")}|${body.offer_id ?? ""}|${body.variant ?? ""}|${body.moment ?? ""}`;
+  // Mirror the platform exclusion contract. Never forward QA run ids.
+  const marked = (v: unknown) => v === 1 || v === true || (typeof v === "string" && /^(1|true)$/i.test(v.trim()));
+  if (automated() || [body.self_test, body.own_or_test, body.ownOrTest, body.is_test, body.qa_probe].some(marked)
+    || marked(body.probe) || marked(body.synthetic) || marked(body.test)
+    || body.livemode === false || body.livemode === 0 || /^(false|0)$/i.test(String(body.livemode).trim())
+    || /^(test|sandbox)$/i.test(String(body.mode).trim()) || /^(probe|smoke|deploy_probe)_/i.test(name)
+    || [body.test_run_id,body.testRunId].some(value => typeof value === "string" && value.trim())) body.probe = 1;
+  else delete body.probe;
+  delete body.test_run_id;
+  delete body.testRunId;
+  if (firstPartyOnly) {
+    for (const field of Object.keys(body)) if (/^(referrer|referer|source|utm_.*)$/i.test(field)) delete body[field];
+  }
+  const key = `${body.sample_code ?? ""}|${body.probe || 0}|${name}|${path}|${String(body.attempt_id ?? "")}|${body.offer_id ?? ""}|${body.variant ?? ""}|${body.moment ?? ""}`;
   const now = Date.now();
   if (!options.kit && mayReport()) sentBySite(name, path, now);
-  if (now - (last.get(key) ?? 0) < REPEAT_MS) return;
-  last.set(key, now);
+  const recent = name === "page_view" ? lastViews : last;
+  if (now - (recent.get(key) ?? 0) < REPEAT_MS) return;
+  recent.set(key, now);
   (w.__shipsiteEvents ||= []).push({ name, path, at: new Date(now).toISOString(), props: body, ...(options.kit ? { kit: true } : {}) } satisfies Recorded);
   if (!mayReport()) return;
-  if (process.env.NEXT_PUBLIC_BUILD_ENV === "production") {
+  if (firstPartyOnly && process.env.NEXT_PUBLIC_BUILD_ENV === "production" && body.probe) return;
+  // The production loaders own vendor page views. Sending another GA4
+  // page_view here doubles automatic views. Forward only custom actions.
+  if (!firstPartyOnly && name !== "page_view" && !name.startsWith("sample_share_") && process.env.NEXT_PUBLIC_BUILD_ENV === "production" && !body.probe) {
     try { w.gtag?.("event", name, body); } catch { /* a vendor's failure is never the page's */ }
     try { w.plausible?.(name, { props: body }); } catch { /* idem */ }
     try { w.clarity?.("event", name); w.clarity?.("set", "funnel_step", name); } catch { /* idem */ }
@@ -209,9 +238,35 @@ export function track(name: string, props: Props = {}, options: { kit?: boolean;
   // A provider may return the reference even if the browser closed while
   // reporting the CTA. Keep it on the consenting view too, first-party only.
   const ref = sid && w.__shipsiteFunnel?.ref;
-  const firstParty = name === "page_view" && sid && typeof ref === "string" && /^[0-9a-f]{16}$/.test(ref)
+  const firstParty: Props = name === "page_view" && sid && typeof ref === "string" && /^[0-9a-f]{16}$/.test(ref)
     ? { ...body, ref } : body;
-  const payload = JSON.stringify({ name, path, props: firstParty, sid });
+  // Capture the build that rendered this page, including an old tab after a release.
+  // Only the site's own endpoint receives this marker. It is never a visit id.
+  // A cached HTML document and its scripts can come from different releases.
+  // Keep the event unassigned if two sources disagree, even on duplicate tags.
+  const versions = new Set<unknown>();
+  try {
+    const build = process.env.NEXT_PUBLIC_SHIPSITE_VERSION_ID;
+    if (build) versions.add(build);
+  } catch { /* static bundles without process */ }
+  const selector = 'meta[name="shipsite-version"]';
+  const markers = w.document?.querySelectorAll?.(selector) ?? [w.document?.querySelector?.(selector)];
+  for (const marker of markers) if (marker?.content) versions.add(marker.content);
+  const version = versions.size === 1 ? versions.values().next().value : undefined;
+  // Some deployed Workers take the first 12 properties before validating them.
+  // Put attribution and exclusion fields ahead of optional tool details, only
+  // after stripping disallowed identifiers and caller-provided versions.
+  const tagged: Props = {};
+  if (typeof version === "string" && /^ver_[a-zA-Z0-9_.-]{1,124}$/.test(version)) tagged.site_version_id = version;
+  for (const field of ["probe", "entrance", "attempt_id", "ref", "retry", "sample", "demo", "source", "offer_id", "variant", "moment", "plan_id"]) {
+    const value = firstParty[field];
+    if (value !== undefined) tagged[field] = value;
+  }
+  // Integer keys sort before all string keys in JSON and are not event fields.
+  for (const [field, value] of Object.entries(firstParty)) {
+    if (!/^[0-9]+$/.test(field) && field !== "__proto__") tagged[field] = value;
+  }
+  const payload = JSON.stringify({ name, path, props: tagged, sid });
   kitSending = true;
   try {
     try {
@@ -227,7 +282,7 @@ export function track(name: string, props: Props = {}, options: { kit?: boolean;
 
 /** Defer only to an actual report on this page, never a queue entry or a different route.
  * Flush on pagehide before navigation can discard the timer. A buy press goes straight to track(). */
-export function trackSeen(name: string, props: Props = {}): void {
+export function trackSeen(name: string, props: Readonly<Record<string, unknown>> = {}): void {
   const w = win();
   if (!w) return;
   // A pre-consent action must not turn into a consenting action just
@@ -250,23 +305,95 @@ export function pageView(): void {
   const w = win();
   if (!w) return;
   if (measurementMode === "session" && !mayReport()) return;
+  // Header, Footer and ToolFrame may hydrate or remount seconds apart.
+  // Deduplicate by the displayed route, not by elapsed time. A -> B -> A
+  // is three views even if all three render within the helper grace period.
+  const path = w.location.pathname || "/";
+  if (w.__shipsiteViewPath === path) return;
+  if (w.__shipsiteViewPath != null) {
+    for (const send of pending) send();
+    lastViews.clear();
+    for (let i = ownReports.length - 1; i >= 0; i--) {
+      if (ownReports[i]?.name === "page_view" && ownReports[i]?.path !== path) ownReports.splice(i, 1);
+    }
+  }
+  w.__shipsiteViewPath = path;
   const props: Props = {};
   let host = "";
   try { host = w.document?.referrer ? new URL(w.document.referrer).hostname : ""; } catch { host = ""; }
   const navigation = w.performance?.getEntriesByType?.("navigation")?.[0] as { type?: string } | undefined;
   const first = !(w.__shipsitePageViews > 0);
+  if (first) w.addEventListener?.("shipsite:login-start", () => {
+    if (mayReport()) track("login_start", {}, { kit: true });
+  });
   w.__shipsitePageViews = (w.__shipsitePageViews || 0) + 1;
-  if (first && host !== w.location.hostname && navigation?.type !== "reload") {
+  if (first && host !== w.location.hostname && navigation?.type !== "reload" && navigation?.type !== "back_forward") {
     props.entrance = true;
     if (host) props.referrer = host;
-    const utm = new URLSearchParams(w.location.search).get("utm_source");
-    if (utm && /^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/.test(utm)) props.utm_source = utm.toLowerCase();
+    const query = new URLSearchParams(w.location.search);
+    for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_content"]) {
+      if (key !== "utm_source" && !props.utm_source) break;
+      const [tag, duplicate] = query.getAll(key);
+      if (!tag || duplicate != null || !/^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/.test(tag)) continue;
+      if (key === "utm_content" && !/^bl_[0-9a-f]{8}-[0-9a-f]{3}$/.test(tag)) continue;
+      props[key] = tag.toLowerCase();
+    }
   }
   // Record the entrance before the visitor can open checkout, even if
   // navigation happens during the usual own-helper detection delay.
   if (measurementMode === "session") track("page_view", props, { kit: true });
   else trackSeen("page_view", props);
-  if (/^\/(?:pricing|plans)\/?$/.test(w.location.pathname) && w.document.querySelector?.("[data-shipsite-checkout], [data-shipsite-cta]")) {
-    trackSeen("price_view", { where: "pricing", moment: "page" });
+  // A return parameter is only a browser observation. Never accept a paid
+  // status or a payment identifier here. Don't replay it on refresh.
+  if (first && navigation?.type !== "reload" && navigation?.type !== "back_forward") {
+    const returns = new URLSearchParams(w.location.search).getAll("checkout");
+    if (returns.length === 1 && /^(cancelled|canceled|failed)$/.test(returns[0]!)) {
+      track(returns[0] === "failed" ? "checkout_failure_return" : "checkout_cancel_return", {}, { kit: true });
+    }
   }
+  delete w.__shipsitePricingVisible;
+  if (/^\/(?:pricing|plans)\/?$/.test(path) && mayReport()) {
+    w.__shipsitePricingVisible = () => {
+      if (w.location.pathname !== path || !mayReport()) return;
+      delete w.__shipsitePricingVisible;
+      trackSeen("price_view", { where: "pricing", moment: "page" });
+    };
+    w.__shipsiteFunnel?.refresh?.();
+  }
+}
+
+// Only the public, synthesized homepage example opts in. Never copy the
+// current URL, title, file, effect settings, result or visitor identifier.
+const exampleKey = "shipsite_synth_links";
+function measurableExample() {
+  const w = win();
+  return w?.location?.pathname === "/" && w.document?.querySelector?.('[data-public-synth="v1"]')
+    && mayLink() && !automated() && !w.__shipsiteOwner && !w.__shipsiteTest && visitId();
+}
+function ownExamples(): string[] {
+  const saved = JSON.parse(sessionStorage.getItem(exampleKey) || "[]");
+  return saved.filter((item: string) => Number(item.split(":")[1]) > Date.now() - IDLE_MS);
+}
+async function copyExample() {
+  let code = "";
+  const sid = measurableExample();
+  if (sid) {
+    try {
+      const own = ownExamples();
+      code = hex(12);
+      sessionStorage.setItem(exampleKey, JSON.stringify([...own.slice(-63), code + ":" + Date.now()]));
+    } catch { code = ""; }
+  }
+  await navigator.clipboard.writeText(location.origin + "/#public-synth" + (code ? "." + code : ""));
+  if (code && measurableExample() === sid) track("sample_share_created", { sample_code: code }, { kit: true, path: "/" });
+}
+function exampleReady() {
+  if (!measurableExample()) return;
+  track("sample_share_available", {}, { kit: true, path: "/" });
+  const code = /^#public-synth\.([0-9a-f]{24})$/.exec(location.hash)?.[1];
+  if (!code) return;
+  try {
+    if (ownExamples().some(item => item.startsWith(code + ":"))) return;
+  } catch { return; }
+  track("sample_share_opened", { sample_code: code }, { kit: true, path: "/" });
 }

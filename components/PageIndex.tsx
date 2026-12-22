@@ -44,22 +44,34 @@ export function PageIndex({ indexedPage }: { indexedPage: string }) {
   // Sticky beside the prose from the first indexed heading to the end of the last indexed section.
   useEffect(() => {
     if (!index) return;
+    const track = index.sections[0]?.querySelector<HTMLElement>(":scope > .ss-container");
     let frame = 0;
     const place = () => {
       frame = 0;
       const box = nav.current;
-      if (!box) return;
+      if (!box || !box.getClientRects().length) return;
+      if (track && !track.getClientRects().length) {
+        box.style.visibility = "hidden";
+        return;
+      }
       const host = box.parentElement?.parentElement;
       const stickyTop = host ? Number.parseFloat(getComputedStyle(host).top) || 0 : 0;
       const first = index.sections[0]?.querySelector("h2, h3") ?? index.sections[0];
       const last = index.sections[index.sections.length - 1]?.querySelector(":scope > .ss-container") ?? index.sections[index.sections.length - 1];
       if (!first || !last) return;
       // The rail is the reading sections' own second column, measured, so the index lines up whatever font it has.
-      const track = index.sections[0]?.querySelector<HTMLElement>(":scope > .ss-container");
       const grid = box.parentElement;
-      if (track && grid) {
+      if (track && grid && host) {
         const style = getComputedStyle(track);
         if (/px\s+\S+px/.test(style.gridTemplateColumns)) {
+          // The portal lives outside the site's reading wrapper. Match both
+          // edges as well as the columns, even when the wrapper is off centre.
+          const rail = host.getBoundingClientRect();
+          const reading = track.getBoundingClientRect();
+          grid.style.inlineSize = "auto";
+          grid.style.marginLeft = `${reading.left - rail.left}px`;
+          grid.style.marginRight = `${rail.right - reading.right}px`;
+          grid.style.direction = style.direction;
           grid.style.gridTemplateColumns = style.gridTemplateColumns;
           grid.style.columnGap = style.columnGap;
         }
@@ -75,9 +87,18 @@ export function PageIndex({ indexedPage }: { indexedPage: string }) {
     };
     const queue = () => { if (!frame) frame = requestAnimationFrame(place); };
     place();
+    // A late font changes the 80ch column without resizing the grid. Watch
+    // the reading column, never the portal whose position we write.
+    const column = track?.querySelector(":scope > .ss-body");
+    const observer = new ResizeObserver(queue);
+    if (track) observer.observe(track);
+    if (column) observer.observe(column);
+    document.fonts.addEventListener("loadingdone", queue);
     window.addEventListener("scroll", queue, { passive: true });
     window.addEventListener("resize", queue);
     return () => {
+      observer.disconnect();
+      document.fonts.removeEventListener("loadingdone", queue);
       if (frame) cancelAnimationFrame(frame);
       window.removeEventListener("scroll", queue);
       window.removeEventListener("resize", queue);
