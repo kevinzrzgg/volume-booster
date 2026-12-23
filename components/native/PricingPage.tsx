@@ -167,6 +167,13 @@ export default function PricingPage({ content }: NativeRouteProps) {
               Already bought a plan? Sign in to restore it.
             </a>
           </p>
+          <p className="plan-note">
+            Already paying?{" "}
+            <a href="/api/pay/portal" data-shipsite-billing-portal>
+              Manage or cancel your plan
+            </a>{" "}
+            in the payment provider&rsquo;s billing portal — sign in with Google and it opens straight there.
+          </p>
         </section>
 
         {comparison && table ? (

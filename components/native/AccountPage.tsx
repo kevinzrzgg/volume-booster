@@ -29,6 +29,12 @@ export default function AccountPage({ content, config }: NativeRouteProps) {
         <section className="section account-section" id="account-state" aria-labelledby="account-state-title">
           <h2 id="account-state-title">Your account</h2>
           <AccountArea layout="list" className="account-area" planName={PLAN_NAMES} />
+          <p className="plan-note account-portal-note">
+            <a href="/api/pay/portal" data-shipsite-billing-portal>
+              Manage or cancel your plan
+            </a>{" "}
+            — sign in with Google, and the payment provider&rsquo;s billing portal opens where you can cancel; the plan then runs to the end of the period already paid for.
+          </p>
           <AccountFacts t={t} />
         </section>
 
