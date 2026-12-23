@@ -18,7 +18,7 @@ import {
   waveformBars,
 } from "@/lib/audio-boost";
 import { boostVideoFile, isVideoFile, VIDEO_CORE_MB, type EngineStage } from "@/lib/video-export";
-import { ContainerLimitCard, FilesLimitCard, ResultOfferCard, SizeLimitCard, usePlanLimits } from "@/components/native/PaywallCards";
+import { ResultOfferCard, SizeLimitCard, usePlanLimits } from "@/components/native/PaywallCards";
 import { track } from "@/lib/events";
 import type { UiStrings } from "@/lib/ui-strings";
 
@@ -78,6 +78,7 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
   const meterRef = useRef<HTMLDivElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const gainInputRef = useRef<HTMLInputElement>(null);
+  const selectRef = useRef<HTMLSelectElement | null>(null);
   const lastFileRef = useRef("");
   const [playing, setPlaying] = useState<"original" | "boosted" | null>(null);
   const [moreOpen, setMoreOpen] = useState(false);
@@ -236,7 +237,7 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
       if (file.size > maxBytes) {
         outcomeRef.current = "error";
         track("task_error", { attempt_id: attemptIdRef.current, reason: "too_large" });
-        setSizeLimitHit(paid ? null : "size");
+        setLimitHit(paid ? null : "size");
         setError(paid ? t.errTooLarge : "");
         setPhase("error");
         return;
@@ -554,7 +555,7 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
               {error}
             </p>
           )}
-          {sizeLimitHit && <SizeLimitCard t={t} paid={paid} proMaxFileMb={proMaxFileMb} />}
+          {limitHit === "size" && <SizeLimitCard t={t} paid={paid} proMaxFileMb={proMaxFileMb} />}
         </div>
 
         <div className="console-right">
