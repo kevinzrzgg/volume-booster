@@ -62,14 +62,20 @@ export async function recordTrialTaskSettlement(env, settlement) {
   if (!env?.DB) return "skipped";
 
   // Unknowns null: each field is written only when the caller holds server
-  // evidence for it, never a guess.
+  // evidence for it, never a guess. Enum fields accept only their real values;
+  // anything else (a caller passing a guess) is stored as null.
+  const nonNegative = (value) =>
+    typeof value === "number" && Number.isFinite(value) && value >= 0 ? value : null;
   const props = {
-    access: settlement.access ?? null,
-    outcome: settlement.outcome ?? null,
-    cost_micros: settlement.costMicros ?? null,
-    allowance: settlement.allowance ?? null,
-    hit: settlement.hit ?? null,
-    covered_from: settlement.coveredFrom ?? null,
+    access: settlement.access === "free" || settlement.access === "paid" ? settlement.access : null,
+    outcome: settlement.outcome === "ok" || settlement.outcome === "error" ? settlement.outcome : null,
+    cost_micros: nonNegative(settlement.costMicros),
+    allowance: nonNegative(settlement.allowance),
+    hit: settlement.hit === 0 || settlement.hit === 1 ? settlement.hit : null,
+    covered_from:
+      typeof settlement.coveredFrom === "string" && /^\d{4}-\d{2}-\d{2}T/.test(settlement.coveredFrom)
+        ? settlement.coveredFrom
+        : null,
   };
   const id = await trialTaskRowId(projectId, stableJobId);
   try {
