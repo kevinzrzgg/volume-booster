@@ -188,7 +188,10 @@ async function handleContact(request, env) {
 // rows get an "evt_" id; the payment-authoritative names the contract
 // reserves are refused with a 400 and stored nothing: a page cannot vouch
 // for a payment, so those four names never enter the log from a browser.
-const RESERVED_EVENT_NAMES = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
+// "trial_task" is server-only settlement (backend/trial-task.mjs): a browser
+// POST can never vouch for a job's entitlement, delivery or cost, so it is
+// refused here like the payment names.
+const RESERVED_EVENT_NAMES = new Set(["purchase", "refund", "checkout_started", "checkout_completed", "trial_task"]);
 
 async function handleEvents(request, env) {
   if (!env.DB) return json({ error: "no_database" }, 503);
