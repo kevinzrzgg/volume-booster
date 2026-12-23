@@ -4,6 +4,7 @@
 // rendered head via React's stylesheet precedence, so the link lands beside
 // the site's recipe sheet.
 import "./globals.css";
+import { SiteEvents } from "@/components/SiteEvents";
 
 export const metadata = {
   title: "Shipsite Generated Site",
@@ -11,5 +12,13 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  // Mounted once here so the selling funnel (cta_click, paywall_shown) and the
+  // tool-step watcher run on every page, native ones included; the component
+  // guards itself against double installs (window.__shipsiteKit).
+  return (
+    <>
+      {children}
+      <SiteEvents />
+    </>
+  );
 }

@@ -24,6 +24,17 @@ const proFeatures = [
   "Priority email support",
 ];
 
+// The yearly card shares Pro's allowances (the comparison table below lists
+// them once per plan), so its list carries facts this page does not state
+// elsewhere instead of repeating the monthly card's lines.
+const proYearlyFeatures = [
+  "Everything in Pro monthly",
+  "Refundable within 14 days of the yearly charge",
+  "MP3 and MP4 export",
+  "Boosts run in your browser — files never upload",
+  "Priority email support",
+];
+
 const lifetimeFeatures = [
   "Everything in Pro, one payment",
   "25 files per task",
@@ -77,7 +88,7 @@ export default function PricingPage({ content }: NativeRouteProps) {
             >
               <ul className="ss-plan-features plan-next" aria-label="What the next plan adds">
                 <li>10 files per task</li>
-                <li>Files up to 2 GB</li>
+                <li>Cancel anytime</li>
                 <li>Original video containers kept</li>
               </ul>
             </PlanCard>
@@ -108,15 +119,15 @@ export default function PricingPage({ content }: NativeRouteProps) {
                 </a>
               }
             >
-              {savingLine("First month $3.99 off for new customers.")}
+              {savingLine("First month $1 for new customers — then the regular $4.99/month.")}
             </PlanCard>
 
             <PlanCard
               name="Pro yearly"
-              price="$3.25"
-              period="/mo"
-              terms="$39 billed once a year. Cancel anytime."
-              features={proFeatures}
+              price="$39"
+              period="per year"
+              terms="About $3.25/mo, billed once a year. Cancel anytime."
+              features={proYearlyFeatures}
               billing="year"
               action={
                 <a
@@ -132,7 +143,9 @@ export default function PricingPage({ content }: NativeRouteProps) {
                 </a>
               }
             >
-              {savingLine("Save $20.88 a year compared to monthly billing (35% off).")}
+              {savingLine(
+                "First year: $39 against $55.89 paying monthly ($1 first month, then 11 months at $4.99) — save $16.89. Later years: $39 against $59.88 at the regular $4.99/month.",
+              )}
             </PlanCard>
 
             <PlanCard
@@ -155,7 +168,9 @@ export default function PricingPage({ content }: NativeRouteProps) {
                 </a>
               }
             >
-              {savingLine("Pays for itself from month 10 of Pro monthly — every month after is free.")}
+              {savingLine(
+                "Less than even an introductory first year of Pro monthly ($55.89): at the regular $4.99/month it has paid for itself by month 10.",
+              )}
             </PlanCard>
           </Plans>
           <p className="lede plans-lede">{md(content.heroText)}</p>

@@ -30,8 +30,8 @@
           "body": "For regular users. Up to 10 files per task, files up to 2 GB, MP3 and MP4 export plus original containers for MOV/MKV/AVI/WebM video. $1 first month for new customers, then $4.99/mo, cancel anytime. [Also yearly at $39](/pricing/)."
         },
         {
-          "title": "Pro yearly — $3.25/mo billed $39 yearly",
-          "body": "The same Pro limits for a year, at about a third off the monthly price. Save 35% against paying $4.99 monthly; billed $39 once a year."
+          "title": "Pro yearly — $39/year, billed once a year",
+          "body": "The same Pro limits for a year, billed $39 once. First year: $39 against $55.89 paying monthly ($1 first month, then 11 months at $4.99) — $16.89 saved. Later years: $39 against $59.88 at the regular $4.99/month."
         },
         {
           "title": "Lifetime — $49 once",
@@ -127,7 +127,7 @@
     },
     {
       "question": "How do I cancel a subscription?",
-      "answer": "Use the \"Manage or cancel your plan\" button on this page or in your account: it signs you in with Google and opens the payment provider's billing portal, where you cancel in a click. The plan then runs to the end of the period you already paid for and does not renew after that. You keep full Pro limits until the paid period ends, and cancellation needs no email or support request."
+      "answer": "Three steps: open the payment provider's billing portal from the \"Manage or cancel your plan\" link on this page or in your account; sign in with Google if the portal asks; choose Cancel. The plan then runs to the end of the period you already paid for and stops instead of renewing — you keep full Pro limits until then, and no email or support request is needed."
     },
     {
       "question": "Can I get a refund?",
