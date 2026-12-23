@@ -19,6 +19,10 @@
 // and audio worklets). A missing manifest or an unmapped route fails open: no
 // script-src is sent for that response, with a console note so the gap is
 // observable.
+import { handleAuthRoutes } from "./backend/auth.mjs";
+import { handlePayRoutes } from "./backend/pay.mjs";
+import { checkoutHandoff } from "./lib/shipsite-checkout.mjs";
+
 const cspManifestCache = new WeakMap();
 
 function loadCspManifest(env, requestUrl) {
@@ -155,7 +159,9 @@ async function handleContact(request, env) {
   const name = String(body.name ?? "").trim();
   const email = String(body.email ?? "").trim();
   const message = String(body.message ?? "").trim();
-  if (!name || name.length > 120) return json({ error: "invalid_name" }, 400);
+  // name is optional: the form asks for a reply address and the message; a
+  // signed-in visitor may send a name alongside.
+  if (name.length > 120) return json({ error: "invalid_name" }, 400);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 200) return json({ error: "invalid_email" }, 400);
   if (!message || message.length > 4000) return json({ error: "invalid_message" }, 400);
   // The owner's Studio inbox reads shipsite_contact_messages: one row per
@@ -230,13 +236,14 @@ function json(data, status) {
   });
 }
 
-export default {
-  async fetch(request, env) {
+async function handleFetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const requestUrl = new URL(request.url);
     if (requestUrl.pathname === "/api/_site/contact") return handleContact(request, env);
     if (requestUrl.pathname === "/api/_site/events") return handleEvents(request, env);
+    if (requestUrl.pathname.startsWith("/api/auth/")) return handleAuthRoutes(request, env);
+    if (requestUrl.pathname.startsWith("/api/pay/")) return handlePayRoutes(request, env);
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(requestUrl.pathname, response.status);
@@ -255,6 +262,9 @@ export default {
     headers.set("X-Content-Type-Options", "nosniff");
     if (!preview) headers.set("X-Frame-Options", "DENY");
     else headers.delete("X-Frame-Options");
+    // A preview (dev and preview Workers alike; production declares itself
+    // "production") must tell robots to stay out, whatever the build set.
+    if (preview) headers.set("X-Robots-Tag", "noindex, nofollow");
     headers.set("Referrer-Policy", referrerPolicyFor(request.url));
     headers.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");
     if (env.CF_VERSION_METADATA?.id) headers.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);
@@ -275,5 +285,10 @@ export default {
     }
     const status = permanentRedirectStatus(response.status);
     return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
-  },
-};
+}
+
+// The selling kit's checkout handoff, wrapped once around the handler: it
+// turns the checkout route's redirect into the inline JSON the funnel
+// delegate navigates to, and stamps /api/pay/status so the page knows
+// hosted-redirect checkout is live. Every other request passes through.
+export default { fetch: checkoutHandoff(handleFetch) };

@@ -5,6 +5,7 @@ import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { md } from "@/components/site/md";
 import Link from "next/link";
 import LoudnessNormalizerTool from "./LoudnessNormalizerTool";
+import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 
 /** The tool's own peak meter, re-drawn as a headroom diagram: gain slides the peak toward the ceiling; the limiter holds it. */
@@ -67,7 +68,7 @@ export default function LoudnessNormalizerPage({ content }: NativeRouteProps) {
               file never leaves your device.
             </p>
             <div id="tool" className="console">
-              <LoudnessNormalizerTool />
+              <LoudnessNormalizerTool t={uiStringsFor("en")} />
             </div>
           </div>
           {content.sections

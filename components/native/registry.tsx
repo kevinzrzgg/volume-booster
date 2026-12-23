@@ -6,14 +6,18 @@ import type { PageContent } from "../../lib/content";
 
 import HomePage from "./HomePage";
 import AboutPage from "./AboutPage";
+import AccountPage from "./AccountPage";
 import ContactPage from "./ContactPage";
-import PrivacyPage from "./PrivacyPage";
-import TermsPage from "./TermsPage";
-import LoudnessNormalizerPage from "./LoudnessNormalizerPage";
-import VideoVolumeBoosterPage from "./VideoVolumeBoosterPage";
-import MakeAudioLouderPage from "./MakeAudioLouderPage";
-import WhyAudioClipsPage from "./WhyAudioClipsPage";
+import CookiesPage from "./CookiesPage";
 import ExtensionOrOnlinePage from "./ExtensionOrOnlinePage";
+import LoudnessNormalizerPage from "./LoudnessNormalizerPage";
+import MakeAudioLouderPage from "./MakeAudioLouderPage";
+import PricingPage from "./PricingPage";
+import PrivacyPage from "./PrivacyPage";
+import RefundPage from "./RefundPage";
+import TermsPage from "./TermsPage";
+import VideoVolumeBoosterPage from "./VideoVolumeBoosterPage";
+import WhyAudioClipsPage from "./WhyAudioClipsPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -28,13 +32,17 @@ export type NativeRouteProps = {
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/about/": AboutPage,
+  "/account/": AccountPage,
   "/contact/": ContactPage,
-  "/privacy/": PrivacyPage,
-  "/terms/": TermsPage,
-  "/loudness-normalizer/": LoudnessNormalizerPage,
-  "/video-volume-booster/": VideoVolumeBoosterPage,
-  "/make-audio-louder/": MakeAudioLouderPage,
-  "/why-audio-clips/": WhyAudioClipsPage,
+  "/cookies/": CookiesPage,
   "/extension-or-online/": ExtensionOrOnlinePage,
+  "/loudness-normalizer/": LoudnessNormalizerPage,
+  "/make-audio-louder/": MakeAudioLouderPage,
+  "/pricing/": PricingPage,
+  "/privacy/": PrivacyPage,
+  "/refund/": RefundPage,
+  "/terms/": TermsPage,
+  "/video-volume-booster/": VideoVolumeBoosterPage,
+  "/why-audio-clips/": WhyAudioClipsPage,
 };
 

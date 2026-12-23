@@ -9,22 +9,30 @@ import {
   gainPctForTarget,
   gainToDb,
   LOUDNESS_TARGETS,
-  MAX_FILE_BYTES,
   parseWavHeader,
   renderBoosted,
 } from "@/lib/audio-boost";
+import { extractAudioWav, isVideoFile, VIDEO_CORE_MB, type EngineStage } from "@/lib/video-export";
+import { ResultOfferCard, SizeLimitCard, usePlanLimits } from "@/components/native/PaywallCards";
 import { track } from "@/lib/events";
+import type { UiStrings } from "@/lib/ui-strings";
 
 type Phase = "idle" | "ready" | "rendering" | "encoding" | "done" | "error";
 
-const ACCEPT = "audio/*,video/mp4,video/webm,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.webm";
+const ACCEPT = "audio/*,video/mp4,video/webm,.mp3,.wav,.m4a,.ogg,.oga,.flac,.aac,.mp4,.webm,.mov,.mkv";
 
 function dbStr(db: number): string {
   return `${db >= 0 ? "+" : ""}${db.toFixed(1)}`;
 }
 
+function targetNote(n: number, t: UiStrings): string {
+  if (n === -16) return ` — ${t.normTargetGeneral}`;
+  if (n === -14) return ` — ${t.normTargetPodcast}`;
+  return ` — ${t.normTargetBroadcast}`;
+}
+
 /** On-device loudness normalizer: pick a file, see its LUFS, pick a target, download. */
-export default function LoudnessNormalizerTool() {
+export default function LoudnessNormalizerTool({ t }: { t: UiStrings }) {
   const [phase, setPhase] = useState<Phase>("idle");
   const [fileName, setFileName] = useState("");
   const [target, setTarget] = useState<number>(-16);
@@ -34,6 +42,8 @@ export default function LoudnessNormalizerTool() {
   const [busyLabel, setBusyLabel] = useState("");
   const [dragOver, setDragOver] = useState(false);
   const [resultUrl, setResultUrl] = useState("");
+  const [sizeLimitHit, setSizeLimitHit] = useState(false);
+  const { limits, paid, proMaxFileMb } = usePlanLimits();
 
   const bufferRef = useRef<AudioBuffer | null>(null);
   const resultUrlRef = useRef("");
@@ -51,56 +61,74 @@ export default function LoudnessNormalizerTool() {
     setResultUrl("");
   };
 
-  const loadFile = useCallback(async (file: File) => {
-    clearResult();
-    setError("");
-    setMeasured(null);
-    setPhase("idle");
-    if (file.size > MAX_FILE_BYTES) {
-      setPhase("error");
-      setError("That file is over 200 MB. Pick a smaller one.");
-      return;
+  // Video files whose sound the browser cannot decode alone: pull the sound
+  // track out with the video engine (loaded here, size said first), then
+  // measure as usual. Audio files decode directly; a zero-sample WAV keeps
+  // its real header instead of failing decodeAudioData.
+  const decodeBytes = async (bytes: ArrayBuffer, file: File): Promise<AudioBuffer> => {
+    const header = parseWavHeader(bytes);
+    if (header && header.frames === 0) {
+      return new AudioBuffer({ length: 1, numberOfChannels: header.channels, sampleRate: header.sampleRate });
     }
-    const name = file.name.toLowerCase();
-    const looksAudio =
-      file.type.startsWith("audio/") ||
-      file.type.startsWith("video/") ||
-      /\.(mp3|wav|m4a|ogg|flac|mp4|webm|aac)$/.test(name);
-    if (file.type && !looksAudio) {
-      setPhase("error");
-      setError("That format is not supported. Use MP3, WAV, M4A, OGG, FLAC, MP4 or WebM.");
-      return;
-    }
-    setFileName(file.name);
-    setBusyLabel("Reading the file…");
+    const ctx = new AudioContext();
     try {
-      const bytes = await file.arrayBuffer();
-      const header = parseWavHeader(bytes);
-      let buffer: AudioBuffer;
-      if (header && header.frames === 0) {
-        buffer = new AudioBuffer({ length: 1, numberOfChannels: header.channels, sampleRate: header.sampleRate });
-      } else {
-        const ctx = new AudioContext();
-        try {
-          buffer = await ctx.decodeAudioData(bytes.slice(0));
-        } finally {
-          await ctx.close();
-        }
-      }
-      bufferRef.current = buffer;
-      const analysis = analyzeBuffer(buffer);
-      setPeak(analysis.peak);
-      setMeasured(Number.isFinite(analysis.lufs) ? analysis.lufs : null);
-      setPhase("ready");
-      track("tool_use", { tool: "loudness-normalizer" });
+      return await ctx.decodeAudioData(bytes.slice(0));
     } catch {
-      bufferRef.current = null;
-      setPhase("error");
-      setError("That file could not be read. It may be corrupt, or it is not a supported audio format.");
+      if (!isVideoFile(file)) throw new Error("undecodable");
+      const stage = (s: EngineStage) =>
+        setBusyLabel(s === "engine" ? t.engineLine.replace("{mb}", String(VIDEO_CORE_MB)) : t.engineStart);
+      const wav = await extractAudioWav(file, stage);
+      return await ctx.decodeAudioData(wav.slice(0));
     } finally {
-      setBusyLabel("");
+      await ctx.close();
     }
-  }, []);
+  };
+
+  const loadFile = useCallback(
+    async (file: File) => {
+      clearResult();
+      setError("");
+      setMeasured(null);
+      setSizeLimitHit(false);
+      setPhase("idle");
+      const maxBytes = (limits.max_file_mb || 100) * 1024 * 1024;
+      if (file.size > maxBytes) {
+        setSizeLimitHit(!paid);
+        setPhase("error");
+        if (paid) setError(t.errTooLarge);
+        return;
+      }
+      const name = file.name.toLowerCase();
+      const looksMedia =
+        file.type.startsWith("audio/") ||
+        file.type.startsWith("video/") ||
+        /\.(mp3|wav|m4a|ogg|oga|flac|aac|mp4|webm|mov|mkv)$/.test(name);
+      if (file.type && !looksMedia) {
+        setPhase("error");
+        setError(t.errNotMedia);
+        return;
+      }
+      setFileName(file.name);
+      setBusyLabel(t.normReading);
+      try {
+        const bytes = await file.arrayBuffer();
+        const buffer = await decodeBytes(bytes, file);
+        bufferRef.current = buffer;
+        const analysis = analyzeBuffer(buffer);
+        setPeak(analysis.peak);
+        setMeasured(Number.isFinite(analysis.lufs) ? analysis.lufs : null);
+        setPhase("ready");
+        track("tool_use", { tool: "loudness-normalizer" });
+      } catch {
+        bufferRef.current = null;
+        setPhase("error");
+        setError(t.errNormRead);
+      } finally {
+        setBusyLabel("");
+      }
+    },
+    [t, limits, paid],
+  );
 
   const onPick = (list: FileList | null) => {
     const file = list?.[0];
@@ -116,21 +144,20 @@ export default function LoudnessNormalizerTool() {
     if (!buffer || phase === "rendering" || phase === "encoding") return;
     setError("");
     setPhase("rendering");
-    setBusyLabel("Normalizing…");
+    setBusyLabel(t.normRendering);
     try {
       const rendered = await renderBoosted(buffer, gainPct);
       const peakOut = bufferPeak(rendered);
       setPhase("encoding");
-      setBusyLabel("Encoding…");
-      const wav = encodeWav(rendered);
+      setBusyLabel(t.normEncoding);
       let blob: Blob;
-      let ext = "wav";
+      let ext = "mp3";
       try {
         const mp3 = await encodeMp3(rendered);
         blob = new Blob([mp3.buffer as ArrayBuffer], { type: "audio/mpeg" });
-        ext = "mp3";
       } catch {
-        blob = new Blob([wav.buffer as ArrayBuffer], { type: "audio/wav" });
+        blob = new Blob([encodeWav(rendered).buffer as ArrayBuffer], { type: "audio/wav" });
+        ext = "wav";
       }
       clearResult();
       const url = URL.createObjectURL(blob);
@@ -146,8 +173,8 @@ export default function LoudnessNormalizerTool() {
       setPhase("done");
       track("download", { tool: "loudness-normalizer", target, clipped: wouldClip, peakOut });
     } catch {
-      setPhase("ready");
-      setError("The file could not be normalized. Try it again, or pick a different file.");
+      setPhase("ready"); // the file and its measurement stay; retry from the same button
+      setError(t.errNormRun);
     } finally {
       setBusyLabel("");
     }
@@ -170,56 +197,50 @@ export default function LoudnessNormalizerTool() {
           onPick(e.dataTransfer.files);
         }}
       >
-        <p className="field-label">Audio file</p>
+        <p className="field-label">{t.normFileLabel}</p>
         <div className="row">
           <button type="button" className="btn-primary" onClick={() => inputRef.current?.click()}>
-            Choose a file
+            {t.normChoose}
           </button>
-          <input
-            ref={inputRef}
-            type="file"
-            accept={ACCEPT}
-            hidden
-            onChange={(e) => onPick(e.target.files)}
-          />
-          <span className="foot-line">{fileName || "MP3, WAV, M4A, OGG, FLAC, MP4 or WebM. Nothing is uploaded."}</span>
+          <input ref={inputRef} type="file" accept={ACCEPT} hidden onChange={(e) => onPick(e.target.files)} />
+          <span className="foot-line">{fileName || t.normHint}</span>
         </div>
       </div>
 
+      {sizeLimitHit && <SizeLimitCard t={t} paid={paid} proMaxFileMb={proMaxFileMb} />}
+
       <div className="row" style={{ marginTop: 16 }}>
         <div>
-          <p className="field-label">Measured loudness</p>
+          <p className="field-label">{t.normMeasured}</p>
           <p className="readout" data-tool-output="lufs">
             {measured === null ? "—" : `${measured.toFixed(1)} LUFS`}
           </p>
         </div>
         <div>
           <label className="field-label" htmlFor="lufs-target">
-            Target loudness
+            {t.normTarget}
           </label>
-          <select
-            id="lufs-target"
-            value={target}
-            onChange={(e) => setTarget(Number(e.target.value))}
-          >
-            {LOUDNESS_TARGETS.map((n) => (
-              <option key={n} value={n}>
-                {n} LUFS{n === -16 ? " — general" : n === -14 ? " — YouTube / podcasts" : " — broadcast"}
-              </option>
-            ))}
-          </select>
+          <div className="gain-select">
+            <select id="lufs-target" value={target} onChange={(e) => setTarget(Number(e.target.value))}>
+              {LOUDNESS_TARGETS.map((n) => (
+                <option key={n} value={n}>
+                  {`${n} LUFS${targetNote(n, t)}`}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
       </div>
 
       {measured !== null ? (
         <p className="foot-line">
-          Gain applied: {gainPct}% ({dbStr(gainToDb(gainPct))} dB) to land on {target} LUFS.
+          {t.normGainLine.replace("{pct}", `${gainPct}%`).replace("{db}", `${dbStr(gainToDb(gainPct))} dB`).replace("{target}", String(target))}
         </p>
       ) : null}
 
       {wouldClip ? (
         <p className="hot-line" role="status">
-          This target may sound off: the file’s peaks would pass 0 dBFS, so the limiter holds them and the loudest moments can sound a little squeezed. A quieter target, or a file with more headroom, stays cleaner. The download still runs — you decide.
+          {t.normClipLine}
         </p>
       ) : null}
 
@@ -231,15 +252,32 @@ export default function LoudnessNormalizerTool() {
       ) : null}
 
       <div className="row" style={{ marginTop: 16 }}>
-        <button type="button" className="btn-primary" disabled={!canRun} onClick={() => void download()}>
-          Download normalized file
+        <button
+          type="button"
+          className="btn-primary"
+          data-tool-primary="download"
+          aria-disabled={!canRun || undefined}
+          onClick={() => (canRun ? void download() : inputRef.current?.click())}
+        >
+          {canRun ? t.normRun : fileName ? busyLabel || t.normReading : t.notReady}
         </button>
         {resultUrl ? (
           <a className="btn-ghost" href={resultUrl} download>
-            Save again
+            {t.normAgain}
           </a>
         ) : null}
       </div>
+
+      {resultUrl ? (
+        <div data-tool-output="result" style={{ marginTop: 16 }}>
+          <audio controls src={resultUrl} aria-label={t.normResult} className="result-audio" />
+          <p className="foot-line">
+            {t.normAfter}: {target} LUFS
+          </p>
+        </div>
+      ) : null}
+
+      {resultUrl && <ResultOfferCard t={t} paid={paid} />}
     </div>
   );
 }

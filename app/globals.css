@@ -52,22 +52,24 @@
    Volume Booster — design system
    Dark mixing-console theme: near-black green ground, one amber
    accent (the gain), one safe green (the headroom meter).
-   Display face: Big Shoulders Display. Text face: Instrument Sans.
+   Display face: Saira Condensed. Text face: Chivo.
    ============================================================ */
 
 :root {
-  --background: #101511;
-  --surface: #1a231d;
-  --surface-2: #22302a;
-  --text: #f1efe8;
-  --text-quiet: #b9bfb4;
-  --accent: #ffb52e;
-  --accent-strong: #ffd166;
-  --accent-deep: #e69f1d;
-  --safe: #4cd97b;
-  --edge: #6f7d72;
-  --ink: #1a1204;
-  --warn: #ffb52e;
+  --background: #14110d;
+  --surface: #1f1b15;
+  --surface-2: #2a251d;
+  --text: #f3ede2;
+  --text-quiet: #c9c1b2;
+  --accent: #f2a33c;
+  --accent-strong: #f7b35c;
+  --accent-deep: #d98c1f;
+  --safe: #7dd8a2;
+  --edge: #6b6250;
+  --ink: #1c1206;
+  --on-accent: #1c1206;
+  --radius-chip: 4px;
+  --warn: #f7b35c;
   --bad: #ff6b5e;
   --radius-card: 16px;
   --radius-btn: 9px;
@@ -97,14 +99,14 @@ html {
 body {
   background: var(--background);
   color: var(--text);
-  font: var(--step-body)/1.55 'Instrument Sans', system-ui, sans-serif;
+  font: var(--step-body)/1.6 'Chivo', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
 h1, h2, h3 {
   text-wrap: balance;
-  font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
-  font-weight: 700;
+  font-family: 'Saira Condensed', 'Arial Narrow', sans-serif;
+  font-weight: 600;
 }
 
 p, li, figcaption {
@@ -123,6 +125,12 @@ a:focus-visible, button:focus-visible, input:focus-visible,
 select:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 2px;
+}
+
+/* No control wider than its column, at any width */
+select, input, textarea {
+  min-width: 0;
+  max-width: 100%;
 }
 
 ::selection {
@@ -165,6 +173,7 @@ select:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
 
 /* Header bar (site-head markup): brand left, nav right, one row */
 .site-head {
+  position: relative;
   background: var(--surface);
 }
 
@@ -202,27 +211,15 @@ select:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
 
 .ledstrip {
   height: 3px;
-  background: linear-gradient(90deg, var(--accent), var(--safe));
+  background: var(--accent);
 }
 
-/* Header / footer */
-.site-header {
-  background: var(--surface);
-}
-
-.site-header .bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  min-height: 64px;
-}
-
+/* Brand */
 .brand {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+  font-family: 'Saira Condensed', 'Arial Narrow', sans-serif;
   font-size: 26px;
   font-weight: 700;
   letter-spacing: .02em;
@@ -242,60 +239,63 @@ select:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
   flex-shrink: 0;
 }
 
-.nav {
-  display: flex;
+/* The chrome's right end: the account, then the phone menu button */
+.head-account {
+  display: inline-flex;
   align-items: center;
-  gap: 28px;
+  gap: 10px;
 }
 
-.nav a {
-  color: var(--text-quiet);
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 15px;
-  padding: 8px 2px;
-}
-
-.nav a:hover {
-  color: var(--text);
-}
-
-.nav a[aria-current="page"] {
-  color: var(--accent);
-}
-
-.menu-btn {
+.head-menu-btn {
   display: none;
-  background: transparent;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
   border: 2px solid var(--edge);
   border-radius: var(--radius-btn);
+  background: var(--surface-2);
   color: var(--text);
-  font: inherit;
-  font-weight: 700;
-  min-height: 44px;
-  padding: 0 14px;
   cursor: pointer;
 }
 
-.site-footer {
+.head-menu-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.head-menu-btn[aria-expanded="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Footer: the config's link groups, the contact email, the smallprint */
+.site-foot {
   background: var(--surface);
   margin-top: var(--space-section);
 }
 
-.site-footer .cols {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 40px 64px;
-  padding-block: 48px;
+.site-foot-in {
+  padding-block: 48px 32px;
 }
 
-.site-footer h3 {
-  font-size: 16px;
+.foot-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px 64px;
+}
+
+.foot-group {
+  min-width: 140px;
+}
+
+.foot-title {
+  font-size: 15px;
   margin: 0 0 12px;
   color: var(--text);
 }
 
-.site-footer ul {
+.foot-group ul {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -303,13 +303,20 @@ select:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
   gap: 10px;
 }
 
-.site-footer a {
+.foot-group a {
   color: var(--text-quiet);
   text-decoration: none;
+  min-height: 24px;
 }
 
-.site-footer a:hover {
+.foot-group a:hover {
   color: var(--text);
+}
+
+.foot-note {
+  color: var(--text-quiet);
+  font-size: var(--step-small);
+  margin: 32px 0 0;
 }
 
 .smallprint {
@@ -439,7 +446,7 @@ select:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
   background: var(--background)
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236f7d72' stroke-width='2'/%3E%3C/svg%3E")
     no-repeat right 14px center;
-  border: 1px solid #6f7d72;
+  border: 1px solid #6b6250;
   border-radius: 8px;
   color: var(--text);
   font: inherit;
@@ -457,7 +464,7 @@ select:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
 
 .gain-select select:disabled {
   color: #5d655c;
-  border-color: #6f7d72;
+  border-color: #6b6250;
   cursor: not-allowed;
 }
 
@@ -586,7 +593,7 @@ input[type=range]:focus-visible {
 }
 
 .readout dt {
-  font-family: 'Instrument Sans', sans-serif;
+  font-family: 'Chivo', sans-serif;
   font-size: 13px;
   font-weight: 600;
   color: var(--text-quiet);
@@ -595,7 +602,7 @@ input[type=range]:focus-visible {
 
 .readout dd {
   margin: 0;
-  font-family: 'Big Shoulders Display', sans-serif;
+  font-family: 'Saira Condensed', sans-serif;
   color: var(--accent);
   font-size: clamp(30px, 4vw, 40px);
   line-height: 1;
@@ -760,7 +767,7 @@ input[type=range]:focus-visible {
   grid-template-rows: auto auto;
   gap: 2px var(--space-related);
   padding: 0;
-  border: 1px solid #2e3b33;
+  border: 1px solid #4d4536;
   border-radius: var(--radius-btn);
   background: var(--surface);
   line-height: 1.35;
@@ -792,7 +799,7 @@ input[type=range]:focus-visible {
 /* Tool console panel */
 .console {
   background: var(--surface);
-  border: 1px solid #2e3b33;
+  border: 1px solid #4d4536;
   border-radius: var(--radius-card);
   padding: 24px;
 }
@@ -875,11 +882,11 @@ input[type=range]:focus-visible {
 /* FAQ */
 .faq details {
   padding: 16px 0;
-  border-top: 1px solid #2e3b33;
+  border-top: 1px solid #4d4536;
 }
 
 .faq details:last-child {
-  border-bottom: 1px solid #2e3b33;
+  border-bottom: 1px solid #4d4536;
 }
 
 .faq summary {
@@ -987,7 +994,7 @@ input[type=range]:focus-visible {
   padding: 0 0 0 20px;
   line-height: 1.45;
   margin: 0;
-  border: 1px solid #2e3b33;
+  border: 1px solid #4d4536;
   border-radius: var(--radius-btn);
   background: var(--surface);
 }
@@ -1034,12 +1041,12 @@ input[type=range]:focus-visible {
 }
 
 .peaks-figure .pf-label {
-  font: 600 13px 'Instrument Sans', sans-serif;
+  font: 600 13px 'Chivo', sans-serif;
   fill: var(--text-quiet);
 }
 
 .peaks-figure .pf-num {
-  font: 700 13px 'Instrument Sans', sans-serif;
+  font: 700 13px 'Chivo', sans-serif;
   fill: var(--text);
   font-variant-numeric: tabular-nums;
 }
@@ -1067,7 +1074,7 @@ input[type=range]:focus-visible {
 }
 
 .peaks-figure .pf-safe-label {
-  font: 600 12px 'Instrument Sans', sans-serif;
+  font: 600 12px 'Chivo', sans-serif;
   fill: var(--safe);
 }
 
@@ -1101,7 +1108,7 @@ input[type=range]:focus-visible {
 }
 
 .boost-path .bp-label {
-  font: 700 13px 'Instrument Sans', sans-serif;
+  font: 700 13px 'Chivo', sans-serif;
   fill: var(--text);
 }
 
@@ -1125,7 +1132,7 @@ input[type=range]:focus-visible {
 .boost-table td {
   text-align: left;
   padding: 8px 12px;
-  border-bottom: 1px solid #2e3b33;
+  border-bottom: 1px solid #4d4536;
   vertical-align: top;
 }
 
@@ -1149,7 +1156,7 @@ input[type=range]:focus-visible {
 .target-table td {
   text-align: left;
   padding: 8px 12px;
-  border: 1px solid #2e3b33;
+  border: 1px solid #4d4536;
   vertical-align: top;
 }
 
@@ -1186,29 +1193,43 @@ input[type=range]:focus-visible {
     font-size: 40px;
   }
 
-  .nav {
+  .site-nav {
     display: none;
   }
 
-  .nav.open {
-    display: grid;
+  .head-menu-btn {
+    display: inline-flex;
+  }
+
+  /* The phone drawer: one floating menu under the compact bar */
+  .site-menu {
     position: absolute;
-    top: 64px;
+    top: 100%;
     left: 0;
     right: 0;
+    z-index: 50;
     background: var(--surface);
     padding: 16px 24px 24px;
-    gap: 8px;
     box-shadow: 0 12px 24px rgba(0, 0, 0, .45);
   }
 
-  .menu-btn {
-    display: inline-flex;
-    align-items: center;
+  .site-menu-nav {
+    display: grid;
+    gap: 4px;
   }
 
-  .site-header .bar {
-    position: relative;
+  .site-menu-nav a {
+    display: block;
+    color: var(--text-quiet);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 16px;
+    padding: 10px 4px;
+  }
+
+  .site-menu-nav a:hover,
+  .site-menu-nav a[aria-current="page"] {
+    color: var(--accent);
   }
 
   /* Keep the tool in the phone's first screen: the lede drops below it */
@@ -1381,7 +1402,7 @@ main a.btn-primary {
 }
 
 .before-after-figure .figure-label {
-  font-family: 'Instrument Sans', sans-serif;
+  font-family: 'Chivo', sans-serif;
   font-size: 13px;
   font-weight: 600;
   color: var(--text-quiet);
@@ -1397,8 +1418,8 @@ main a.btn-primary {
   z-index: 100;
   padding: 10px 16px;
   border-radius: 8px;
-  background: var(--panel, #1a231d);
-  color: var(--text-strong, #f2f5f0);
+  background: var(--panel, #1f1b15);
+  color: var(--text, #f3ede2);
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
@@ -1408,4 +1429,153 @@ main a.btn-primary {
 .skip-link:focus,
 .skip-link:focus-visible {
   top: 12px;
+}
+
+/* ============================================================
+   Pricing page: plan card extras, comparison table, closing band
+   ============================================================ */
+.pricing-hero .lede {
+  color: var(--text-quiet);
+}
+
+.plan-save {
+  margin: 0;
+  font-size: var(--step-small);
+  color: var(--safe);
+}
+
+.plan-was {
+  color: var(--text-quiet);
+  font-size: 0.62em;
+  font-weight: 400;
+  margin-right: 0.3em;
+}
+
+.plan-lower .ss-plan-features > li::before {
+  color: var(--text-quiet);
+}
+
+.plan-next {
+  margin-top: var(--space-related);
+  padding-top: var(--space-related);
+}
+
+.plan-next > li::before {
+  content: "×";
+  font-weight: 400;
+}
+
+.plan-next > li {
+  color: var(--text-quiet);
+}
+
+/* The billing toggle sits on the plans heading's line on desktop, and sticks
+   above the prices while a phone visitor scrolls through the stacked cards. */
+@media (min-width: 900px) {
+  #plans { position: relative; }
+  #plans .ss-plan-periods { position: absolute; top: 0.1rem; right: 0; margin: 0; }
+}
+@media (max-width: 899.5px) {
+  #plans .ss-plan-periods {
+    position: sticky;
+    top: 8px;
+    z-index: 30;
+    background: var(--background, var(--bg, #14110d));
+    margin: 0;
+    padding: 6px 0;
+  }
+}
+
+.plans-lede {
+  margin: var(--space-related) 0 0;
+  color: var(--text-quiet);
+  max-width: 62ch;
+}
+
+.plan-note {
+  margin: var(--space-related) 0 0;
+  color: var(--text-quiet);
+  font-size: var(--step-small);
+  max-width: 62ch;
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  font-size: var(--step-small);
+}
+
+.compare-table caption {
+  text-align: left;
+  color: var(--text-quiet);
+  padding: 0 0 10px;
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid color-mix(in srgb, var(--edge) 45%, transparent);
+}
+
+.compare-table thead th {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.compare-table tbody th {
+  color: var(--text-quiet);
+  font-weight: 400;
+}
+
+.compare-table td.is-pro {
+  background: color-mix(in srgb, var(--accent) 13%, var(--surface));
+  color: var(--text);
+}
+
+.table-note {
+  margin: 10px 0 0;
+  color: var(--text-quiet);
+  font-size: var(--step-small);
+}
+
+.closing {
+  text-align: center;
+}
+
+.closing-action {
+  margin: 0;
+}
+
+
+/* --- tool additions: video result, keep-format row, not-ready primary --- */
+
+.result-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  background: #000000;
+}
+
+.keep-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 0;
+  font-size: var(--step-small);
+  color: var(--text-quiet);
+}
+
+.keep-row input[type="checkbox"] {
+  inline-size: 16px;
+  block-size: 16px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.btn-primary[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
 }

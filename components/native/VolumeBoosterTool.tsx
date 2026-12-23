@@ -17,6 +17,8 @@ import {
   renderBoosted,
   waveformBars,
 } from "@/lib/audio-boost";
+import { boostVideoFile, isVideoFile, VIDEO_CORE_MB, type EngineStage } from "@/lib/video-export";
+import { ContainerLimitCard, FilesLimitCard, ResultOfferCard, SizeLimitCard, usePlanLimits } from "@/components/native/PaywallCards";
 import { track } from "@/lib/events";
 import type { UiStrings } from "@/lib/ui-strings";
 
@@ -33,6 +35,17 @@ function dbStr(db: number): string {
   return `${db >= 0 ? "+" : ""}${db.toFixed(1)}`;
 }
 
+function fmtDur(seconds: number): string {
+  const m = Math.floor(seconds / 60);
+  const r = Math.round(seconds - m * 60);
+  return `${m}:${String(r).padStart(2, "0")}`;
+}
+
+function fmtSize(bytes: number): string {
+  if (bytes >= 1024 * 1024 * 1024) return `${(bytes / (1024 * 1024 * 1024)).toFixed(2)} GB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
 export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
   const [phase, setPhase] = useState<Phase>("idle");
   const [fileName, setFileName] = useState("");
@@ -45,6 +58,16 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
   const [busyLabel, setBusyLabel] = useState("");
   const [dragOver, setDragOver] = useState(false);
   const [resultUrl, setResultUrl] = useState("");
+  const [resultIsVideo, setResultIsVideo] = useState(false);
+  const [videoOnly, setVideoOnly] = useState(false);
+  const [limitHit, setLimitHit] = useState<null | "size" | "files" | "container">(null);
+  const [keepContainer, setKeepContainer] = useState(false);
+  const [savedName, setSavedName] = useState("");
+  const [pct, setPct] = useState<number | null>(null);
+  const [ab, setAb] = useState<"original" | "boosted">("boosted");
+  const { limits, paid, proMaxFileMb } = usePlanLimits();
+  const fileRef = useRef<File | null>(null);
+  const videoDoneRef = useRef(false);
 
   const bufferRef = useRef<AudioBuffer | null>(null);
   const audioCtxRef = useRef<AudioContext | null>(null);
@@ -54,7 +77,7 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
   const rafRef = useRef(0);
   const meterRef = useRef<HTMLDivElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const selectRef = useRef<HTMLSelectElement>(null);
+  const gainInputRef = useRef<HTMLInputElement>(null);
   const lastFileRef = useRef("");
   const [playing, setPlaying] = useState<"original" | "boosted" | null>(null);
   const [moreOpen, setMoreOpen] = useState(false);
@@ -195,6 +218,7 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
       setError("");
       setBoostedPeakDb(null);
       renderedRef.current = null;
+      setVideoOnly(false);
       setFileName(file.name);
       setFileKind(file.type.startsWith("video") || /\.(mp4|webm|mov|mkv)$/i.test(file.name) ? "video" : "audio");
       const media =
@@ -208,13 +232,16 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
         setPhase("error");
         return;
       }
-      if (file.size > MAX_FILE_BYTES) {
+      const maxBytes = (limits.max_file_mb || 100) * 1024 * 1024;
+      if (file.size > maxBytes) {
         outcomeRef.current = "error";
         track("task_error", { attempt_id: attemptIdRef.current, reason: "too_large" });
-        setError(t.errTooLarge);
+        setSizeLimitHit(paid ? null : "size");
+        setError(paid ? t.errTooLarge : "");
         setPhase("error");
         return;
       }
+      fileRef.current = file;
       setPhase("rendering");
       setBusyLabel(t.working);
       setError("");
@@ -227,15 +254,24 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
         // decodeAudioData refuses some well-formed WAVs (e.g. a zero-sample
         // data chunk) AND detaches the buffer it was handed, so give it a
         // copy and parse the header from the original ourselves.
+        let decodedOk = true;
         try {
           buffer = await ctx.decodeAudioData(array.slice(0));
         } catch {
           const wav = parseWavHeader(array);
-          if (!wav) throw new Error("undecodable");
-          console.warn("decode fallback: parsed WAV header directly");
-          const ch = Math.max(1, Math.min(2, wav.channels));
-          const rate = Math.max(8000, Math.min(96000, wav.sampleRate));
-          buffer = ctx.createBuffer(ch, Math.max(1, wav.frames), rate);
+          if (isVideoFile(file)) {
+            // The picture track is what ffmpeg keeps and the sound is boosted
+            // at export, so preview metering is skipped rather than blocking.
+            decodedOk = false;
+            buffer = ctx.createBuffer(1, 1, 22050);
+          } else if (!wav) {
+            throw new Error("undecodable");
+          } else {
+            console.warn("decode fallback: parsed WAV header directly");
+            const ch = Math.max(1, Math.min(2, wav.channels));
+            const rate = Math.max(8000, Math.min(96000, wav.sampleRate));
+            buffer = ctx.createBuffer(ch, Math.max(1, wav.frames), rate);
+          }
         }
         bufferRef.current = buffer;
         outcomeRef.current = "success";
@@ -245,19 +281,26 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
           dur_s: Math.round(buffer.duration),
           fmt: kindRef.current,
         });
-        const a = analyzeBuffer(buffer);
-        setAnalysis(a);
-        setBars(waveformBars(buffer));
+        if (decodedOk) {
+          setAnalysis(analyzeBuffer(buffer));
+          setBars(waveformBars(buffer));
+          setVideoOnly(false);
+        } else {
+          setAnalysis(null);
+          setBars(null);
+          setVideoOnly(true);
+        }
         setPhase("ready");
       } catch (e) {
         console.warn("DECODE-FAIL", e);
         outcomeRef.current = "error";
         track("task_error", { attempt_id: attemptIdRef.current, reason: "decode_failed" });
+        lastFileRef.current = ""; // a re-press decodes again instead of bouncing off the same-file guard
         setError(t.errDecode);
         setPhase("error");
       }
     },
-    [t],
+    [t, limits, paid],
   );
 
   // Measure the boosted preview whenever gain changes on a decoded file:
@@ -336,54 +379,89 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
   // Each format encodes as its own job, in parallel: pressing WAV then MP3
   // while a render runs gives each press its own download as soon as that
   // format is ready, so a slow MP3 never delays (or gets blamed on) the WAV.
-  const jobsRef = useRef<{ wav?: Promise<void>; mp3?: Promise<void> }>({});
+  const jobsRef = useRef<{ wav?: Promise<void>; mp3?: Promise<void>; mp4?: Promise<void> }>({});
   const renderedRef = useRef<{ gain: number; rendered: AudioBuffer } | null>(null);
   const decodeRef = useRef<((file: File) => Promise<void>) | null>(null);
   const gainRef = useRef(200);
 
-  const download = (format: "mp3" | "wav") => {
+  const swapResult = (url: string, video: boolean) => {
+    setResultUrl((old) => {
+      if (old) URL.revokeObjectURL(old);
+      return url;
+    });
+    setResultIsVideo(video);
+  };
+
+  const triggerDownload = (url: string, name: string) => {
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    a.click();
+  };
+
+  const engineStage = (s: EngineStage) =>
+    setBusyLabel(s === "engine" ? t.engineLine.replace("{mb}", String(VIDEO_CORE_MB)) : t.engineStart);
+
+  // Audio formats render offline; MP4 runs the video engine on the whole
+  // file and keeps the picture. Each format is its own job, in parallel: a
+  // slow MP3 never delays (or gets blamed on) the other download.
+  const download = (format: "mp3" | "wav" | "mp4") => {
     const buffer = bufferRef.current;
     if (!buffer) return;
     if (jobsRef.current[format]) return; // this format is already being prepared
-    const startJobs = Object.keys(jobsRef.current).length;
-    if (startJobs === 0) setPhase("encoding");
-    setBusyLabel(format === "mp3" ? t.encodingMp3 : t.encodingWav);
+    if (Object.keys(jobsRef.current).length === 0) setPhase("encoding");
+    setBusyLabel(format === "mp4" && keepContainer ? t.encodingKeep : format === "mp3" ? t.encodingMp3 : format === "wav" ? t.encodingWav : t.encodingMp4);
+    const base = fileName.replace(/\.[^.]+$/, "") || "boosted";
     const job = (async () => {
       try {
-        let rendered: AudioBuffer;
-        const cached = renderedRef.current;
-        if (cached && cached.gain === gain) {
-          rendered = cached.rendered;
+        if (format === "mp4") {
+          const source = fileRef.current;
+          if (!source) return;
+          const res = await boostVideoFile({
+            file: source,
+            gainPct: gain,
+            keepContainer: keepContainer && limits.keep_original_video_container === true,
+            baseName: base,
+            onProgress: (r) => setBusyLabel(`${t.encodingMp4} ${Math.round(r * 100)}%`),
+            onStage: engineStage,
+          });
+          const url = URL.createObjectURL(res.blob);
+          swapResult(url, true);
+          triggerDownload(url, res.name);
+          if (videoOnly && !videoDoneRef.current) {
+            videoDoneRef.current = true;
+            track("task_complete", { attempt_id: attemptIdRef.current, fmt: "video" });
+          }
         } else {
-          rendered = await renderBoosted(buffer, gain);
-          renderedRef.current = { gain, rendered };
+          let rendered: AudioBuffer;
+          const cached = renderedRef.current;
+          if (cached && cached.gain === gain) {
+            rendered = cached.rendered;
+          } else {
+            rendered = await renderBoosted(buffer, gain);
+            renderedRef.current = { gain, rendered };
+          }
+          let blob: Blob;
+          if (format === "wav") {
+            blob = new Blob([encodeWav(rendered).buffer as ArrayBuffer], { type: "audio/wav" });
+          } else {
+            const mp3 = await encodeMp3(rendered, 192, (r) => setBusyLabel(`${t.encodingMp3} ${Math.round(r * 100)}%`));
+            blob = new Blob([mp3.buffer as ArrayBuffer], { type: "audio/mpeg" });
+          }
+          const url = URL.createObjectURL(blob);
+          swapResult(url, false);
+          triggerDownload(url, `${base}-boosted.${format}`);
+          setBoostedPeakDb(20 * Math.log10(Math.max(bufferPeak(rendered), 1e-6)));
         }
-        let blob: Blob;
-        if (format === "wav") {
-          blob = new Blob([encodeWav(rendered).buffer as ArrayBuffer], { type: "audio/wav" });
-        } else {
-          const mp3 = await encodeMp3(rendered, 192, (r) => setBusyLabel(`${t.encodingMp3} ${Math.round(r * 100)}%`));
-          blob = new Blob([mp3.buffer as ArrayBuffer], { type: "audio/mpeg" });
-        }
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        const base = fileName.replace(/\.[^.]+$/, "") || "boosted";
-        a.href = url;
-        a.download = `${base}-boosted-${gain}.${format}`;
-        a.click();
-        setResultUrl((old) => {
-          if (old) URL.revokeObjectURL(old);
-          return url;
-        });
-        setBoostedPeakDb(20 * Math.log10(Math.max(bufferPeak(rendered), 1e-6)));
         track("export", { attempt_id: attemptIdRef.current, format, gain_pct: gainRef.current });
         reportToolJob("download");
-      } catch {
-        setError(t.errDecode);
-        setPhase("error");
+      } catch (e) {
+        const code = (e as { code?: string } | null)?.code;
+        setError(code === "engine" ? t.errEngine : code === "render" ? t.errVideo : t.errDecode);
+        setPhase("done"); // keep the file, the gain and the last result; retry from the same button
       } finally {
         delete jobsRef.current[format];
-        if (!jobsRef.current.wav && !jobsRef.current.mp3 && phaseRef.current === "encoding") setPhase("done");
+        if (!jobsRef.current.wav && !jobsRef.current.mp3 && !jobsRef.current.mp4 && phaseRef.current === "encoding") setPhase("done");
       }
     })();
     jobsRef.current[format] = job;
@@ -476,6 +554,7 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
               {error}
             </p>
           )}
+          {sizeLimitHit && <SizeLimitCard t={t} paid={paid} proMaxFileMb={proMaxFileMb} />}
         </div>
 
         <div className="console-right">
@@ -536,30 +615,54 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
             <button
               type="button"
               className="btn btn-primary"
-              data-tool-primary="download-wav"
+              data-tool-primary="download"
               data-jtbd-action=""
               data-busy={phase === "rendering" || phase === "encoding" || undefined}
               aria-busy={phase === "rendering" || phase === "encoding" || undefined}
+              aria-disabled={!decoded && !fileName ? "true" : undefined}
               onClick={() => {
-                if (decoded) void download("wav");
+                if (decoded) void download(fileKind === "video" ? "mp4" : "mp3");
                 else if (fileName) {
                   const f = fileInputRef.current?.files?.[0];
                   if (f) void decode(f);
                 } else fileInputRef.current?.click();
               }}
             >
-              {phase === "rendering" || phase === "encoding" ? busyLabel : decoded ? t.downloadWav : fileName ? t.prepare : t.notReady}
+              {phase === "rendering" || phase === "encoding"
+                ? busyLabel
+                : decoded
+                  ? fileKind === "video"
+                    ? t.downloadMp4
+                    : t.downloadMp3
+                  : fileName
+                    ? t.prepare
+                    : t.notReady}
             </button>
-            {decoded && (
-              <button type="button" className="btn btn-ghost" onClick={() => void download("mp3")}>
-                {t.downloadMp3}
+            {decoded && !videoOnly && (
+              <button type="button" className="btn btn-ghost" onClick={() => void download(fileKind === "video" ? "mp3" : "wav")}>
+                {fileKind === "video" ? t.downloadMp3 : t.downloadWav}
               </button>
             )}
           </div>
-          {decoded && <p className="dl-note">{t.downloadNote}</p>}
-          {resultUrl && (
+          {decoded && fileKind === "video" ? (
+            paid && limits.keep_original_video_container ? (
+              <label className="keep-row">
+                <input type="checkbox" checked={keepContainer} onChange={(e) => setKeepContainer(e.target.checked)} />
+                <span>{t.keepOriginal}</span>
+              </label>
+            ) : (
+              <p className="dl-note">{t.containerBenefit}</p>
+            )
+          ) : (
+            decoded && <p className="dl-note">{t.downloadNote}</p>
+          )}
+          {resultUrl && resultIsVideo && (
+            <video controls preload="metadata" src={resultUrl} aria-label={t.resultAudio} className="result-video" />
+          )}
+          {resultUrl && !resultIsVideo && (
             <audio controls src={resultUrl} aria-label={t.resultAudio} className="result-audio" />
           )}
+          {resultUrl && <ResultOfferCard t={t} paid={paid} />}
         </div>
       </div>
       <details className="more-options" onToggle={(e) => setMoreOpen((e.target as HTMLDetailsElement).open)}>

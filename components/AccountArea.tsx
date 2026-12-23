@@ -127,8 +127,9 @@ export type AccountAreaProps = {
   /** "menu" (the header: a button opening a small menu) or "list" (the phone menu: every item in a column). */
   layout?: "menu" | "list";
   labels?: Partial<AccountAreaLabels>;
-  /** The plan's name for its id (the pricing contract's tier names); "free" → "Free" when absent. */
-  planName?: (planId: string) => string;
+  /** The plan's name for its id (the pricing contract's tier names); "free" → "Free" when absent.
+   * A record is allowed so a server-rendered page can pass tier names without a function crossing to the client. */
+  planName?: ((planId: string) => string) | Record<string, string>;
   pricingHref?: string;
   portalHref?: string;
   className?: string;
@@ -198,7 +199,8 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
   }
 
   const { user, plan, subscription } = account;
-  const shownPlan = planName?.(plan) ?? (plan === "free" ? "Free" : plan.charAt(0).toUpperCase() + plan.slice(1));
+  const shownPlan = (typeof planName === "function" ? planName(plan) : planName?.[plan]) ??
+    (plan === "free" ? "Free" : plan.charAt(0).toUpperCase() + plan.slice(1));
   const items = (
     <>
       <p style={look.meta}>{user.email}<br />{words.plan(shownPlan)}</p>

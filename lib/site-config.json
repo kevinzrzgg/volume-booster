@@ -1,4 +1,6 @@
 {
+
+  "contactEmail": "hello@volumebooster.shop",
   "title": "Volume Booster – Boost Audio & Video Volume Online Free",
   "description": "Free online volume booster that runs in your browser: make audio and video files louder without clipping, with no upload, no install and no sign-up.",
   "brandName": "Volume Booster",
@@ -415,16 +417,16 @@
 ],
   "nav": [
   {
-    "label": "Volume Booster",
-    "href": "/"
-  },
-  {
     "label": "Pricing",
     "href": "/pricing/"
   },
   {
-    "label": "Sign in",
-    "href": "/account/"
+    "label": "Loudness normalizer",
+    "href": "/loudness-normalizer/"
+  },
+  {
+    "label": "Video volume booster",
+    "href": "/video-volume-booster/"
   }
 ],
   "navGroups": [],

@@ -59,7 +59,8 @@
             "cells": [
               "Price",
               "$0",
-              "$4.99/mo ($1 first month) · $39/yr"
+              "$4.99/mo ($1 first month) · $39/yr",
+              "$49 once"
             ],
             "status": "working",
             "recordKey": "price-row",
@@ -69,7 +70,8 @@
             "cells": [
               "Files per task",
               "1",
-              "10"
+              "10",
+              "25"
             ],
             "status": "working",
             "recordKey": "files-row",
@@ -79,7 +81,8 @@
             "cells": [
               "Max file size",
               "100 MB",
-              "2 GB"
+              "2 GB",
+              "5 GB"
             ],
             "status": "working",
             "recordKey": "size-row",
@@ -89,6 +92,7 @@
             "cells": [
               "Video export",
               "MP4 only",
+              "Original container (MOV/MKV/AVI/WebM) + MP4",
               "Original container (MOV/MKV/AVI/WebM) + MP4"
             ],
             "status": "working",
@@ -99,7 +103,8 @@
             "cells": [
               "Billing",
               "Free",
-              "Monthly or yearly, cancel anytime"
+              "Monthly or yearly, cancel anytime",
+              "One-time, never bills again"
             ],
             "status": "working",
             "recordKey": "billing-row",
