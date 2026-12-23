@@ -1527,6 +1527,10 @@ main a.btn-primary {
 .compare-table tbody th {
   color: var(--text-quiet);
   font-weight: 400;
+  /* Keeps the feature label ("Files per task") on one or two lines on
+     narrow screens instead of wrapping word by word; the extra width
+     scrolls under .ss-scroll rather than squeezing the labels. */
+  min-inline-size: 14ch;
 }
 
 .compare-table td.is-pro {
