@@ -71,6 +71,8 @@ export type PageContent = {
   eyebrow?: string;
   h1: string;
   heroText: string;
+  /** One short hint line between the H1 and the tool on a tool page. */
+  toolHint?: string;
   ctas: PageCta[];
   sections: PageSection[];
   faq?: { question: string; answer: string }[];

@@ -5,7 +5,6 @@ import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { md } from "@/components/site/md";
 import Link from "next/link";
 import { uiStringsFor } from "@/lib/ui-strings";
-import VolumeBoosterTool from "./VolumeBoosterTool";
 import type { NativeRouteProps } from "./registry";
 
 /** Splits the approved gain-vs-loudness paragraph into short paragraphs at its sentence boundaries (text unchanged). */
@@ -41,16 +40,11 @@ export default function MakeAudioLouderPage({ content }: NativeRouteProps) {
                   <p className="prose-p">{md(section.body)}</p>
                 ) : null}
                 {section.id === "tool" ? (
-                  <>
-                    <p className="lede">
-                      The on-page gain engine: set the gain, watch the peak meter, keep the limiter
-                      on, audition the boost, then download — all of it on this page, with the file
-                      never leaving your device.
-                    </p>
-                    <div className="console">
-                      <VolumeBoosterTool t={t} />
-                    </div>
-                  </>
+                  <p className="prose-p">
+                    The <Link href="/">on-page gain engine</Link> lives on the tool&apos;s own
+                    page: choose a file, set the gain, watch the peak meter, keep the limiter on,
+                    audition the boost, then download — and the file never leaves your device.
+                  </p>
                 ) : null}
                 {section.id === "gain-vs-loudness" ? (
                   <table className="gain-table">
@@ -223,13 +217,13 @@ export default function MakeAudioLouderPage({ content }: NativeRouteProps) {
 
           <section className="section closing" aria-label="Back to the tool">
             <p className="prose-p">
-              Ready to hear it? The tool is at the top of this page — pick a file, set the gain and
-              download the louder result without leaving it.
+              Ready to hear it? The <Link href="/">gain tool</Link> is one click away — pick a
+              file, set the gain and download the louder result.
             </p>
             <p className="closing-action">
-              <a className="btn-primary" href="#tool">
-                Choose a file first
-              </a>
+              <Link className="btn-primary" href="/">
+                Choose a file in the tool
+              </Link>
             </p>
           </section>
         </article>

@@ -1,12 +1,13 @@
 {
   "title": "Video Volume Booster Online – Free, No Upload",
-  "description": "Make a quiet video louder in your browser. A free video volume booster with no upload: raise the audio track, keep the picture untouched, download the result.",
+  "description": "Increase video volume online, free and without uploading: make a video louder in your browser, keep the picture untouched, download the result. Plus how loud is safe and what to do with long files.",
   "h1": "Video Volume Booster",
-  "heroText": "Raise the volume of a video without touching the picture, right in your browser. Choose the file, pick how much louder it should be, and download a louder copy. The video is never uploaded, and the free tool starts with no account.",
+  "toolHint": "Drop in a quiet video, pick a gain, download a louder MP4 — the picture stays exactly as it is and the file never leaves your device.",
+  "heroText": "Raise the volume of a video without touching the picture, right in your browser — a video sound booster that runs on the file itself. Choose the file, pick how much louder it should be, and download a louder copy. The video is never uploaded, and the free tool starts with no account. This page is also the short guide to increasing a video's volume online: why clips come out quiet, how far you can safely push them, and what to do with long or silent files.",
   "ctas": [
     {
       "label": "Boost my video's volume",
-      "href": "/",
+      "href": "#tool",
       "primary": true
     },
     {
@@ -20,7 +21,7 @@
       "id": "boost-a-video-in-three-steps",
       "title": "Boost a video in three steps",
       "body": "The audio track changes; the image does not.",
-      "steps": [
+      "items": [
         {
           "title": "Choose the video",
           "body": "Pick the quiet clip, screen recording or phone video. It stays on your device while it is processed."
@@ -44,6 +45,77 @@
       "id": "video-vs-audio-boosting",
       "title": "Video vs audio boosting",
       "body": "The engine is the same one that powers [making audio louder](/make-audio-louder/); the difference is the container. A video booster has to keep picture and sound in sync while the audio track changes, and hand back a file that plays everywhere. If you only need the sound, extracting it first and boosting the audio alone is lighter and faster. If your real problem is several clips at uneven levels rather than one quiet video, the [loudness normalizer](/loudness-normalizer/) evens them out instead."
+    },
+    {
+      "id": "why-phone-videos-are-quiet",
+      "title": "Why phone videos are quiet: three common causes",
+      "body": "When a video plays back almost inaudible, the cause is nearly always in the recording, not in your speaker. Knowing which of the three causes below you have tells you how much volume to add — and whether a boost is the right fix at all.",
+      "items": [
+        {
+          "title": "Distant microphone",
+          "body": "The phone sat metres from the speaker, so the voice was captured faintly but intact. This is the case a boost fixes best: the detail is in the file, it just plays quietly, so raising the gain recovers it."
+        },
+        {
+          "title": "Conservative recording level",
+          "body": "Phone camera apps record conservatively so nothing ever clips, which leaves real headroom unused. A gain boost spends that headroom; the limiter in the tool keeps the loudest peaks below the ceiling while it does."
+        },
+        {
+          "title": "The platform played it quietly",
+          "body": "Social apps and chat clients normalise playback loudness, so a clip that sounded fine in the gallery is quiet inside the feed. Boosting the file itself makes it survive that normalisation — this is the case where increasing video volume online before uploading genuinely changes what viewers hear."
+        }
+      ]
+    },
+    {
+      "id": "how-to-make-a-video-louder",
+      "title": "How to make a video louder: step by step, with a +6 dB example",
+      "body": "Here is how to make a video louder with the tool at the top of this page. The worked example is a phone clip that needs +6 dB, the classic starting boost: doubling the level is +6 dB, which the gain control reaches at 200%.",
+      "items": [
+        {
+          "title": "Choose the file",
+          "body": "Drop the quiet video into the picker above. The picture is never re-encoded and the file never leaves your device."
+        },
+        {
+          "title": "Set the gain to 200% (+6 dB)",
+          "body": "For a recording that is clearly too quiet but intact, 200% is the honest first try. Listen to the loudest second of the preview — speech peaks, not silence — before going higher."
+        },
+        {
+          "title": "Keep the limiter on and check the warning",
+          "body": "The limiter holds the boosted peaks just under the ceiling so nothing clips. If the tool warns that the chosen gain pushes peaks into it, take the boost down a step; a crackling result is a lower gain, not a braver one."
+        },
+        {
+          "title": "Export the MP4",
+          "body": "Export writes a new MP4 with the boosted sound track and the original picture, frame for frame. Download it, play it once at the volume you will actually use, and only then delete the original."
+        }
+      ]
+    },
+    {
+      "id": "safe-loudness-limiter",
+      "title": "How loud is safe: judging distortion with the limiter",
+      "body": "Two ceilings matter, and the limiter is what tells you which one you are near. The first is the file's own digital ceiling at 0 dBFS: past it, audio clips into crackle. The limiter holds peaks just under that ceiling, so a boosted file that still sounds clean is safe to export. The second is your ear: hearing specialists put safe listening at roughly 80 dB at the ear for up to 40 hours a week, and every extra 3 dB halves the safe time ([CDC](https://www.cdc.gov/nceh/hearing_loss/what_noises_cause_hearing_loss.html)). A video you boosted to +6 dB is not a video to play at maximum volume.",
+      "items": [
+        {
+          "title": "Clean but very loud",
+          "body": "The limiter is holding a few peaks and the preview sounds crisp: fine. This is a normal, successful boost."
+        },
+        {
+          "title": "Warning on the chosen gain",
+          "body": "The tool flags a gain that would push most of the file into the limiter. The sound will start to flatten and pump — lower the boost rather than exporting through the warning."
+        },
+        {
+          "title": "Crackle in the preview",
+          "body": "Distortion already audible means the recording itself has no headroom left to spend. A boost cannot restore what was never captured; look at re-recording or a dedicated restoration pass instead."
+        }
+      ]
+    },
+    {
+      "id": "missing-or-multiple-audio-tracks",
+      "title": "No audio track, or several? What the booster does",
+      "body": "A video with no sound track has nothing to boost: the tool tells you so instead of exporting a file that plays silently and calls it louder. That is usually a screen recording made with the microphone off, and the fix is a new recording, not a gain. Videos with several audio tracks — a camera that recorded ambient sound and a separate voice track, for instance — are boosted on their main sound track, and the picture plus the remaining tracks pass through untouched. If you need per-track mixing, that is an editing job; a volume booster's promise is one thing done exactly: make the video louder, keep everything else as it was."
+    },
+    {
+      "id": "long-videos-browser-memory",
+      "title": "Long videos and browser memory: the segment workaround",
+      "body": "Everything on this page runs inside a browser tab, and a tab has a memory budget. A feature-length file can exhaust it before the export finishes — not because the site uploaded it (it never leaves your device), but because holding picture and boosted sound in memory at once is what a browser can run out of. The reliable workaround is segments: cut the video into 10–15 minute parts with any trimmer, boost each part here, and rejoin the louder parts in your editor. Each short part processes in seconds, and because the picture is copied untouched, the rejoined result plays as one continuous video. Files past the plan's size limit need the same treatment; the current limits are on the [pricing page](/pricing/)."
     }
   ],
   "faq": [
@@ -56,6 +128,10 @@
       "answer": "Most often the microphone was far away or its gain was low when it was recorded. A boost recovers volume that was captured; it cannot restore detail the microphone never recorded."
     },
     {
+      "question": "How much louder can I increase a video's volume?",
+      "answer": "Up to +16 dB with the gain control, though the limiter warns before a boost would clip. Most quiet clips land well between +6 dB and +12 dB; judge by the loudest seconds of the preview, not by the slider."
+    },
+    {
       "question": "How loud can I make a video before it distorts?",
       "answer": "Until its audio peaks hit the ceiling, the same limit audio files have. Judge by the loudest seconds of the result, and if speech crackles, lower the boost."
     },
@@ -65,7 +141,7 @@
     },
     {
       "question": "Which video formats work?",
-      "answer": "MP4, MOV, MKV, AVI and WebM. Results download as MP4 by default; the paid plan can keep the original container."
+      "answer": "MP4, MOV, MKV, AVI and WebM in, and a boosted clip downloads as MP4 by default. Long files beyond the plan's size limit are best handled in segments."
     }
   ],
   "schema": {
@@ -107,7 +183,7 @@
             "name": "Which video formats work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "MP4, MOV, MKV, AVI and WebM. Results download as MP4 by default; the paid plan can keep the original container."
+              "text": "MP4, MOV, MKV, AVI and WebM in, and a boosted clip downloads as MP4 by default. Long files beyond the plan's size limit are best handled in segments."
             }
           }
         ]

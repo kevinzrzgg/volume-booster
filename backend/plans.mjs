@@ -84,6 +84,27 @@ export const ENTRY_OFFER = {
   terms: "Then $4.99/mo. Cancel anytime.",
 };
 
+// What each paid tier's page promises, with the number that proves it — the
+// plan answer serves these so every claim is checkable against the limits.
+export const ENTITLEMENTS = {
+  pro: [
+    "Original-format video export: MOV, MKV, AVI and WebM kept as-is (keep_original_video_container: true — 4 container formats)",
+    "Save up to 20 gain presets to your account (saved_presets: 20)",
+    "Priority email support: paid tickets answered ahead of the free queue (priority_support: true)",
+    "Batch up to 10 files per task (files_per_task: 10), files up to 2048 MB (max_file_mb: 2048)",
+  ],
+  "pro-annual": [
+    "Everything in Pro monthly, billed once a year at $39 (price_usd: 39, billing_period: year)",
+    "Original-format video export: MOV, MKV, AVI and WebM kept as-is (keep_original_video_container: true)",
+    "Save up to 20 gain presets (saved_presets: 20); priority email support (priority_support: true)",
+  ],
+  lifetime: [
+    "Everything in Pro: 1 payment of $49 (price_usd: 49, billing_period: null) — no subscription, 0 renewals",
+    "All future updates included (early_access: true, never expires)",
+    "Files up to 5120 MB (max_file_mb: 5120), 25 files per task (files_per_task: 25), 100 saved presets (saved_presets: 100)",
+  ],
+};
+
 export function tierLimits(tierId) {
   const tier = TIERS[tierId];
   return tier ? tier.limits : TIERS.free.limits;
@@ -98,6 +119,7 @@ export function plansMap() {
       out[id].billing_period = tier.billing_period;
     }
     if (tier.intro) out[id].intro = tier.intro;
+    if (ENTITLEMENTS[id]) out[id].entitlements = ENTITLEMENTS[id];
   }
   return out;
 }

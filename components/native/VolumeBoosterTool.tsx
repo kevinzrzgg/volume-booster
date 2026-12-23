@@ -18,7 +18,12 @@ import {
   waveformBars,
 } from "@/lib/audio-boost";
 import { boostVideoFile, isVideoFile, VIDEO_CORE_MB, type EngineStage } from "@/lib/video-export";
-import { ResultOfferCard, SizeLimitCard, usePlanLimits } from "@/components/native/PaywallCards";
+import {
+  ResultOfferCard,
+  SizeLimitCard,
+  trackFirstPaidUse,
+  usePlanLimits,
+} from "@/components/native/PaywallCards";
 import { track } from "@/lib/events";
 import type { UiStrings } from "@/lib/ui-strings";
 
@@ -65,7 +70,7 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
   const [savedName, setSavedName] = useState("");
   const [pct, setPct] = useState<number | null>(null);
   const [ab, setAb] = useState<"original" | "boosted">("boosted");
-  const { limits, paid, proMaxFileMb } = usePlanLimits();
+  const { limits, paid, plan, proMaxFileMb } = usePlanLimits();
   const fileRef = useRef<File | null>(null);
   const videoDoneRef = useRef(false);
 
@@ -455,6 +460,7 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
           setBoostedPeakDb(20 * Math.log10(Math.max(bufferPeak(rendered), 1e-6)));
         }
         track("export", { attempt_id: attemptIdRef.current, format, gain_pct: gainRef.current });
+        if (paid && plan !== "free") trackFirstPaidUse(plan);
         reportToolJob("download");
       } catch (e) {
         const code = (e as { code?: string } | null)?.code;
@@ -479,7 +485,7 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
   return (
     <div
       className="console"
-      data-capability="volume-booster"
+      data-capability="boost-file"
       data-operation="file-transform"
       data-state={phase === "idle" ? "idle" : error ? "runtime_error" : decoded ? "success" : "busy"}
     >

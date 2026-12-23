@@ -446,7 +446,7 @@ select, input, textarea {
   background: var(--background)
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236f7d72' stroke-width='2'/%3E%3C/svg%3E")
     no-repeat right 14px center;
-  border: 1px solid #6b6250;
+  border: 1px solid #7d7260;
   border-radius: 8px;
   color: var(--text);
   font: inherit;
@@ -464,7 +464,7 @@ select, input, textarea {
 
 .gain-select select:disabled {
   color: #5d655c;
-  border-color: #6b6250;
+  border-color: #7d7260;
   cursor: not-allowed;
 }
 
@@ -880,6 +880,11 @@ input[type=range]:focus-visible {
 }
 
 /* FAQ */
+/* The FAQ block keeps one measure and one left edge with its heading. */
+.faq {
+  max-width: var(--measure);
+}
+
 .faq details {
   padding: 16px 0;
   border-top: 1px solid #4d4536;

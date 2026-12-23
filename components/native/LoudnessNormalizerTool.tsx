@@ -13,7 +13,7 @@ import {
   renderBoosted,
 } from "@/lib/audio-boost";
 import { extractAudioWav, isVideoFile, VIDEO_CORE_MB, type EngineStage } from "@/lib/video-export";
-import { ResultOfferCard, SizeLimitCard, usePlanLimits } from "@/components/native/PaywallCards";
+import { ResultOfferCard, SizeLimitCard, trackFirstPaidUse, usePlanLimits } from "@/components/native/PaywallCards";
 import { track } from "@/lib/events";
 import type { UiStrings } from "@/lib/ui-strings";
 
@@ -43,7 +43,7 @@ export default function LoudnessNormalizerTool({ t }: { t: UiStrings }) {
   const [dragOver, setDragOver] = useState(false);
   const [resultUrl, setResultUrl] = useState("");
   const [sizeLimitHit, setSizeLimitHit] = useState(false);
-  const { limits, paid, proMaxFileMb } = usePlanLimits();
+  const { limits, paid, plan, proMaxFileMb } = usePlanLimits();
 
   const bufferRef = useRef<AudioBuffer | null>(null);
   const resultUrlRef = useRef("");
@@ -172,6 +172,7 @@ export default function LoudnessNormalizerTool({ t }: { t: UiStrings }) {
       a.remove();
       setPhase("done");
       track("download", { tool: "loudness-normalizer", target, clipped: wouldClip, peakOut });
+      if (paid && plan !== "free") trackFirstPaidUse(plan);
     } catch {
       setPhase("ready"); // the file and its measurement stay; retry from the same button
       setError(t.errNormRun);
@@ -183,7 +184,15 @@ export default function LoudnessNormalizerTool({ t }: { t: UiStrings }) {
   const canRun = phase === "ready" || phase === "done";
 
   return (
-    <div className="tool" data-tool="loudness-normalizer">
+    <div
+      className="tool"
+      data-tool="loudness-normalizer"
+      data-capability="normalize-file"
+      data-operation="file-transform"
+      data-state={
+        phase === "done" ? "success" : phase === "error" ? "runtime_error" : phase === "idle" ? "idle" : "busy"
+      }
+    >
       <div
         className={`drop${dragOver ? " over" : ""}`}
         onDragOver={(e) => {
