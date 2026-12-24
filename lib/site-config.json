@@ -414,19 +414,19 @@
     }
   ],
   "nav": [
-      {
-        "label": "Loudness normalizer",
-        "href": "/loudness-normalizer/"
-      },
-      {
-        "label": "Video volume booster",
-        "href": "/video-volume-booster/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      }
-    ],
+    {
+      "label": "Loudness normalizer",
+      "href": "/loudness-normalizer/"
+    },
+    {
+      "label": "Video volume booster",
+      "href": "/video-volume-booster/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
@@ -1144,7 +1144,6 @@
     "requiresBilling": true
   },
   "publicSalesAllowed": true,
-  "freeFirstLaunch": null,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1533,5 +1532,15 @@
     }
   ],
   "footerNote": "Volume Booster is an independent site run by its owner and is not affiliated with FxSound, Letasoft or any browser extension store. Boosted files are estimates of loudness, not a mastering service. Questions: hello@volumebooster.shop.",
-  "contactEmail": "hello@volumebooster.shop"
+  "contactEmail": "hello@volumebooster.shop",
+  "analyticsTags": {
+    "ga4": "G-42QTD6F8KX",
+    "clarity": "zwu068l2bb",
+    "gtm": "GTM-56TGNTKD",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "volumebooster.shop"
+    }
+  },
+  "googleSiteVerification": "gCZoNMdyz_qBT11sl64ptq5RiVT2wReKGsJ1CcSbej8"
 }

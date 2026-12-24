@@ -14,12 +14,14 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
+- 2026-12-24 · Maker chose reprice: The Monetization Contract must be regenerated to the ladder the owner already decided (orq_r1l4md1bde, marked Met) and which pricing.md's own narrative already — why: The pricing contract layer is the stale one, not the page or the build: .shipsite/plan/pricing.md is internally split — its narrative sections (lines 4, 10, 16, 17, 35, 43) already sell the owner's decided four-plan ladder including Credit (from run_9b19f9ed-c6a)
 - 2026-12-06 · 本站全免费无账号无定价页：不做标签页增强（网页沙箱做不到）、不做 EQ/剪辑；北极星是每周调响文件下载数，收入为不打断任务的非侵入广告。 — why: PRD 与竞品拆解结论：品类免费优先，SoundBooster 只播不导出是必须击败的缺口。 (from run_76250f35-705-design)
 
 ## Open issues
 - 2026-12-22 · On this site, add_page with keyword "volume booster pro" is repeatedly (3×) rejected as add_page_needs_full_planning reason "new_pricing" even for pure third-party review articles with no pricing content — likely because — why: Avoid burning more retries on the same wording; next attempt should either drop the "pro" token, use start_planning, or wait for gate fix. (from dijiang:turn_2cc687903cec44c58a65)
 
 ## Lessons
+- 2026-12-24 · The build checker validates the page against the machine-readable tiers JSON at the bottom of .shipsite/plan/pricing.md, not the narrative sections at the top — when the owner changes the offer, that JSON (decisions, tie — why: run_9b19f9ed build failed after all engineer rounds: owner ask orq_r1l4md1bde (free、pro、studio和credit pack) was met on the page, but pricing.md's JSON half still sold the old Lifetime $49 / Pro-annual $39 ladder with credit_pack "omitted"; the correct fix was  (from run_9b19f9ed-c6a)
 - 2026-12-22 · check_design 不接受空对象 changes={}；无字段要改时不重发 check（上次通过结果仍有效），收尾直接 USE_CHECKED_DRAFT。 — why: 2026-12-22 收尾轮发送 changes={} 被拒「changes is not a JSON object」，浪费一轮。 (from run_3ef21f1f-b2b-design)
 - 2026-12-12 · ol.steps spacing is the shared .steps rule in app/globals.css: gap and li+li margin both use var(--space-related), because a flex gap alone was measured as 0px between items. --space-2xs is not defined in frame.css. — why: Post-launch packed-list finding on ver_52f15b37-77c counted 0px between four long ol.steps items at 1440px. Local measure after the shared-rule change showed a 14px gap at 17px type. (from run_412a1fbf-c3b)
 - 2026-12-12 · Growth copy on /extension-or-online is extra sections after the existing comparison; do not rewrite loudness-normalizer.json or make-audio-louder.json to add the “volume booster extension” link — those pages’ approved JS — why: run_5ed060d1: editing those two JSON files failed the frozen-copy floor; restoring 539b1695 content and putting the anchor in LoudnessNormalizerPage and MakeAudioLouderPage passed. (from run_5ed060d1-272)

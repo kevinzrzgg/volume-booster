@@ -166,6 +166,22 @@ async function recordCheckoutError(env, request, reason) {
   await writeEvent(env, "checkout_error", props);
 }
 
+// The checkout asked this browser to sign in first — the "sign-in request"
+// the funnel counts between buy click and payment. Server-only, written
+// straight to D1 like checkout_started; the browser can never vouch for it.
+async function recordSigninRequest(env, request, url) {
+  const planId = String(url.searchParams.get("plan") ?? "").slice(0, 64);
+  const tags = funnelTags(url.searchParams);
+  const props = {
+    plan_id: planId,
+    from: keptPath(url.searchParams.get("from") ?? "") ?? refererPath(request, url.origin) ?? "/",
+  };
+  if (tags.offer) props.offer_id = tags.offer;
+  if (isProbe(request)) props.probe = 1;
+  if (keysFor(env)?.mode === "test") props.test = true;
+  await writeEvent(env, "checkout_signin_required", props);
+}
+
 function amountOf(orderLike) {
   for (const candidate of [orderLike?.total?.amount, orderLike?.totalAmount, orderLike?.amount, orderLike?.total, orderLike?.paidAmount]) {
     const n = typeof candidate === "string" ? Number(candidate) : typeof candidate === "number" ? candidate : NaN;
@@ -245,10 +261,18 @@ async function statusAnswer(env) {
 // GET /api/pay/checkout?plan=<tier id>[&offer=&variant=&moment=&sfr=&from=]
 // A visitor who is not signed in is sent to sign-in first, with this exact
 // checkout carried along as ?next= so it continues after Google returns.
+// Pricing contract line 248: an abandoned checkout is recovered only with the
+// buyer's consent, through the provider. On Waffo the hosted checkout has no
+// consent option and the site has no email provider, so nothing is ever sent:
+// expiry comes only from the provider's own checkout.expired event, never
+// inferred from an unpaid open session (contract line 224).
 async function checkout(request, env, url) {
   if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405);
   const session = await getSession(request, env);
   if (!session) {
+    // Sign-in required: counted before the redirect so the funnel sees every
+    // buy click that stops at the account gate (checkout step 7).
+    await recordSigninRequest(env, request, url);
     return redirect("/account/?next=" + encodeURIComponent(url.pathname + url.search));
   }
   const keys = keysFor(env);
@@ -618,9 +642,25 @@ async function webhook(request, env) {
   }
 
   if (type === "checkout.expired") {
+    // Keep the funnel able to name who abandoned payment (conversion step 8):
+    // the provider's own expired event carries the order, so it is emitted
+    // with the same order_id digest checkout_started used — joinable, and
+    // never inferred from an unpaid open session.
+    const row = await env.DB.prepare("SELECT plan_id, provider_session_id FROM orders WHERE order_id = ?")
+      .bind(orderRef)
+      .first()
+      .catch(() => null);
     await env.DB.prepare("UPDATE orders SET status = 'expired', ended_at = ?, updated_at = ? WHERE order_id = ? AND status = 'created'")
       .bind(Date.now(), Date.now(), orderRef)
       .run();
+    const props = {
+      plan: row?.plan_id ?? planFromMeta,
+      provider: "waffo",
+      order_id: await orderRefFor(row?.provider_session_id ?? order?.id ?? ""),
+    };
+    if (Number.isFinite(amount)) props.amount_usd = amount;
+    if (keys.mode === "test") props.test = true;
+    await writeEvent(env, "checkout_expired", props);
     return json({ ok: true });
   }
 
