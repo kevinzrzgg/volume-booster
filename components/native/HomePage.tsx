@@ -64,9 +64,9 @@ export default function HomePage({ content }: NativeRouteProps) {
           </section>
         ))}
 
-        {content.faq?.length ? (
-          <section id={closing.id} className="section" aria-labelledby={`${closing.id}-title`}>
-            <h2 id={`${closing.id}-title`}>{closing.title}</h2>
+        {content.faq?.length && faqSection ? (
+          <section id={faqSection.id} className="section" aria-labelledby={`${faqSection.id}-title`}>
+            <h2 id={`${faqSection.id}-title`}>{faqSection.title}</h2>
             <div className="faq">
               {content.faq.map((entry) => (
                 <details key={entry.question}>
