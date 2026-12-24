@@ -18,6 +18,8 @@ _(none yet)_
 - 2026-12-06 · 本站全免费无账号无定价页：不做标签页增强（网页沙箱做不到）、不做 EQ/剪辑；北极星是每周调响文件下载数，收入为不打断任务的非侵入广告。 — why: PRD 与竞品拆解结论：品类免费优先，SoundBooster 只播不导出是必须击败的缺口。 (from run_76250f35-705-design)
 
 ## Open issues
+- 2026-12-24 · QA keeps finding: commerce:named-plan-cta:checkout:/pricing/ — a checkout link has a missing, unapproved or conflicting plan. Match the control, tier and billing period to the approved contract. Do not default to another — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_dfbfab2b-9ea-infra-qa)
+- 2026-12-24 · QA keeps finding: honest-selling:price-shown-not-charged: /pricing/: Pro is shown at $9.99 a month but checkout charges $4.99 or $1 a month; the approved plan already names that price, so change the page to say it (the p — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_dfbfab2b-9ea-infra-qa)
 - 2026-12-22 · On this site, add_page with keyword "volume booster pro" is repeatedly (3×) rejected as add_page_needs_full_planning reason "new_pricing" even for pure third-party review articles with no pricing content — likely because — why: Avoid burning more retries on the same wording; next attempt should either drop the "pro" token, use start_planning, or wait for gate fix. (from dijiang:turn_2cc687903cec44c58a65)
 
 ## Lessons

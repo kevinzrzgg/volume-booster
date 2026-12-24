@@ -33,12 +33,7 @@ export default function HomePage({ content }: NativeRouteProps) {
           <section key={section.id} id={section.id} className="section" aria-labelledby={`${section.id}-title`}>
             <h2 id={`${section.id}-title`}>{section.title}</h2>
             {section.body ? <p className="prose-p">{md(section.body)}</p> : null}
-            {section.id === "how-it-works" ? (
-              <>
-                <BoostPathFigure />
-                <BoostStageTable />
-              </>
-            ) : null}
+            {section.id === "how-it-works" ? <BoostPathFigure /> : null}
             {section.steps?.length ? (
               <ol className="steps">
                 {section.steps.map((step, index) => (
@@ -49,7 +44,14 @@ export default function HomePage({ content }: NativeRouteProps) {
                 ))}
               </ol>
             ) : null}
-            {section.id === "limits-and-safety" ? <PeaksFigure /> : null}
+            {section.id === "how-it-works" ? <BoostStageTable /> : null}
+            {section.id === "privacy" ? <LocalOrCloudTable /> : null}
+            {section.id === "formats" ? (
+              <>
+                <FormatsTable />
+                <PeaksFigure />
+              </>
+            ) : null}
             {section.items?.length ? (
               <ul className="point-list">
                 {section.items.map((item, index) => (
@@ -124,6 +126,65 @@ function BoostStageTable() {
           <tr key={stage}>
             <th scope="row">{stage}</th>
             <td>{what}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+/** Where the job happens: this tool vs an upload service, drawn as a table. */
+function LocalOrCloudTable() {
+  const rows = [
+    ["Processing happens on", "Your device, inside the browser", "A remote server"],
+    ["Sent during the job", "Nothing — the file never leaves the machine", "The whole file, uploaded first"],
+    ["The job starts", "The moment you set the gain", "After the upload and a queue wait"],
+  ];
+  return (
+    <table className="boost-table">
+      <caption>Local boosting against an upload service</caption>
+      <thead>
+        <tr>
+          <th scope="col"></th>
+          <th scope="col">This tool</th>
+          <th scope="col">Upload tools</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map(([what, local, cloud]) => (
+          <tr key={what}>
+            <th scope="row">{what}</th>
+            <td>{local}</td>
+            <td>{cloud}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+/** What each input saves as, per plan — same facts as the copy above it. */
+function FormatsTable() {
+  const rows = [
+    ["Audio files", "MP3", "MP3"],
+    ["Video files", "MP4", "MP4, or the original container (MOV, MKV, AVI, WebM)"],
+  ];
+  return (
+    <table className="boost-table">
+      <caption>What your file saves as</caption>
+      <thead>
+        <tr>
+          <th scope="col">You bring</th>
+          <th scope="col">Free tool saves</th>
+          <th scope="col">Paid plans save</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map(([input, free, paid]) => (
+          <tr key={input}>
+            <th scope="row">{input}</th>
+            <td>{free}</td>
+            <td>{paid}</td>
           </tr>
         ))}
       </tbody>

@@ -54,11 +54,11 @@ export function usePlanLimits(): PlanInfo {
 /** The contract's entry offer: Pro's $2 first month, straight to its checkout. */
 export function entryOffer(t: UiStrings): PaywallOffer {
   return {
-    id: "pro-first-month-1",
+    id: "pro-first-month-2",
     tierId: "pro",
     button: t.offerButton,
     terms: t.offerTerms,
-    href: "/api/pay/checkout?plan=pro&offer=pro-first-month-1",
+    href: "/api/pay/checkout?plan=pro&offer=pro-first-month-2",
   };
 }
 

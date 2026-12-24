@@ -14,7 +14,7 @@
     {
       "id": "what-we-do",
       "title": "What the site does",
-      "body": "You bring a quiet recording — a lecture, a podcast, a phone clip — and the page boosts it on your own device. Files are never uploaded, there is no account needed to use the tool, and the result downloads in its original format. [Make audio louder](/make-audio-louder/) shows the job step by step."
+      "body": "You bring a quiet recording — a lecture, a podcast, a phone clip — and the page boosts it on your own device, using the browser's built-in [Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API) and its [GainNode](https://developer.mozilla.org/en-US/docs/Web/API/GainNode) for the gain stage. Files are never uploaded, there is no account needed to use the tool, and the result downloads in its original format. [Make audio louder](/make-audio-louder/) shows the job step by step."
     },
     {
       "id": "limits",

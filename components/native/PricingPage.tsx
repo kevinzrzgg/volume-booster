@@ -13,7 +13,7 @@ import { PricingCards } from "./PricingCards";
  * Monthly / Yearly switch (monthly open by default; the yearly view shows the
  * per-month equivalent, the billed yearly amount and the saving). Every
  * figure here is the pricing contract: Free 1 file / 500 MB; Pro $4.99/mo
- * with the $2 first month for new customers, $49/yr; Studio $9.99/mo,
+ * with the $2 first month for new customers, $39/yr; Studio $9.99/mo,
  * $99/yr; Credit Pack $19.95 once for 100 boosts. The amounts must equal what
  * checkout charges (backend/plans.mjs and the Waffo products).
  */
@@ -57,11 +57,11 @@ const CARDS: readonly PricingCard[] = [
         offer: "pro-first-month-2",
       },
       year: {
-        amount: "$4.08",
+        amount: "$3.25",
         period: "/mo",
-        terms: "Billed $49 a year. Cancel anytime.",
-        save: "Save 18% vs monthly",
-        button: "Get Pro yearly — $49/yr",
+        terms: "Billed $39 a year. Cancel anytime.",
+        save: "Save 35% vs monthly",
+        button: "Get Pro yearly — $39/yr",
         href: "/api/pay/checkout?plan=pro-annual&moment=pricing",
         plan: "pro-annual",
       },

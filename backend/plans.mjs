@@ -60,7 +60,7 @@ export const TIERS = {
   },
   "pro-annual": {
     tier_id: "pro-annual",
-    price_usd: 49,
+    price_usd: 39,
     billing_period: "year",
     product: "sub",
     limits: { ...PRO_LIMITS },

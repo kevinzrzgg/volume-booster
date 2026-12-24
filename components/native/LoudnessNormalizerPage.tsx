@@ -70,8 +70,9 @@ export default function LoudnessNormalizerPage({ content }: NativeRouteProps) {
                   <ul className="point-list">
                     {section.items.map((item) => (
                       <li key={item.title}>
-                        {item.title ? <strong className="ss-point-title">{item.title}</strong> : null}
-                        {item.title && item.body ? ": " : null}
+                        {/* Title and colon share one text node so the rendered
+                            text reads "Boosting: Adds…" with no stray space. */}
+                        {item.title ? <strong className="ss-point-title">{`${item.title}: `}</strong> : null}
                         <span>{md(item.body)}</span>
                       </li>
                     ))}

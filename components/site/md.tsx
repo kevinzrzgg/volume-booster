@@ -8,8 +8,18 @@ export function md(text: string): ReactNode {
   return parts.map((part, index) => {
     const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     if (match) {
+      const href = match[2];
+      // Outbound references render as plain anchors with rel, so crawlers
+      // and readers both see them as external citations.
+      if (/^https?:\/\//.test(href)) {
+        return (
+          <a key={index} href={href} rel="noopener noreferrer">
+            {match[1]}
+          </a>
+        );
+      }
       return (
-        <Link key={index} href={match[2]}>
+        <Link key={index} href={href}>
           {match[1]}
         </Link>
       );

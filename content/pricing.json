@@ -49,7 +49,7 @@
         "columns": ["Free", "Pro", "Studio", "Credit Pack"],
         "rows": [
           {
-            "cells": ["Price", "$0", "$4.99/mo ($2 first month) · $49/yr", "$9.99/mo · $99/yr", "$19.95 once"],
+            "cells": ["Price", "$0", "$4.99/mo ($2 first month) · $39/yr", "$9.99/mo · $99/yr", "$19.95 once"],
             "status": "working",
             "recordKey": "price-row",
             "observedAt": "2026-12-24"
@@ -91,7 +91,7 @@
     {
       "id": "intro-offer",
       "title": "How the $2 first month works",
-      "body": "Checkout applies the first-month price automatically for new customers: you pay $2 today and $4.99/mo from the second month. The offer is once per customer — cancel before the month ends and you are not charged again. Yearly billing skips the intro price and instead bills $49 a year, about $4.08/mo — 18% less than paying monthly."
+      "body": "Checkout applies the first-month price automatically for new customers: you pay $2 today and $4.99/mo from the second month. The offer is once per customer — cancel before the month ends and you are not charged again. Yearly billing skips the intro price and instead bills $39 a year, about $3.25/mo — 35% less than paying monthly."
     },
     {
       "id": "cancel",
@@ -106,7 +106,7 @@
     },
     {
       "question": "What does Pro cost after the first month?",
-      "answer": "$4.99 a month, billed on the date you subscribed. If you pick yearly instead, it is $49 billed once a year — the same Pro limits for about $4.08/mo."
+      "answer": "$4.99 a month, billed on the date you subscribed. If you pick yearly instead, it is $39 billed once a year — the same Pro limits for about $3.25/mo."
     },
     {
       "question": "Can I get the Studio limits without a subscription?",
@@ -152,8 +152,8 @@
           {
             "@type": "Offer",
             "name": "Pro yearly",
-            "description": "The same Pro limits, billed $49 once a year (about $4.08/mo).",
-            "price": "49.00",
+            "description": "The same Pro limits, billed $39 once a year (about $3.25/mo).",
+            "price": "39.00",
             "priceCurrency": "USD"
           },
           {
