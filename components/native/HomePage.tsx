@@ -9,18 +9,21 @@ import type { NativeRouteProps } from "./registry";
  * the copy gives, in their order, and the page ends back at the tool. */
 export default function HomePage({ content }: NativeRouteProps) {
   const t = uiStringsFor("en");
-  const closing = content.sections[content.sections.length - 1];
-  const body = content.sections.slice(0, content.sections.length - 1);
+  // The copy's own faq section (id "faq") is where content.faq renders; the page
+  // ends inside it with the one action back at the tool.
+  const faqSection = content.sections.find((section) => section.id === "faq");
+  const closing = faqSection ?? content.sections[content.sections.length - 1];
+  const body = content.sections.filter((section) => section !== closing);
   const cta = content.ctas?.[0];
   return (
     <>
       <SiteHeader />
-      <main id="main" className="shell">
+      <main id="main" className="shell guide">
         <div className="top">
           <div className="hero">
             <h1>{content.h1}</h1>
           </div>
-          <div id="tool" className="console" data-tool="volume-booster">
+          <div id="tool" className="tool-anchor" data-tool="volume-booster">
             <VolumeBoosterTool t={t} />
           </div>
           <p className="lede">{md(content.heroText)}</p>
@@ -62,8 +65,8 @@ export default function HomePage({ content }: NativeRouteProps) {
         ))}
 
         {content.faq?.length ? (
-          <section id="faq" className="section" aria-labelledby="faq-title">
-            <h2 id="faq-title">Questions</h2>
+          <section id={closing.id} className="section" aria-labelledby={`${closing.id}-title`}>
+            <h2 id={`${closing.id}-title`}>{closing.title}</h2>
             <div className="faq">
               {content.faq.map((entry) => (
                 <details key={entry.question}>
@@ -72,10 +75,15 @@ export default function HomePage({ content }: NativeRouteProps) {
                 </details>
               ))}
             </div>
+            {cta ? (
+              <p className="closing-action">
+                <Link className="btn-primary" href="#tool">
+                  {cta.label}
+                </Link>
+              </p>
+            ) : null}
           </section>
-        ) : null}
-
-        {closing ? (
+        ) : closing ? (
           <section id={closing.id} className="section closing" aria-labelledby={`${closing.id}-title`}>
             <h2 id={`${closing.id}-title`}>{closing.title}</h2>
             {closing.body ? <p className="prose-p">{md(closing.body)}</p> : null}

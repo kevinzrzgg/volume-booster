@@ -1,5 +1,4 @@
 {
-  "contactEmail": "hello@volumebooster.shop",
   "title": "Volume Booster – Boost Audio & Video Volume Online Free",
   "description": "Free online volume booster that runs in your browser: make audio and video files louder without clipping, with no upload, no install and no sign-up.",
   "brandName": "Volume Booster",
@@ -23,7 +22,7 @@
       "compositionIdOrTemplateFamily": "route:/",
       "coverageMode": "direct_screen",
       "representativeScreenId": null,
-      "designIrHash": "03eeeb99df076be3e6f2251dc3e122cf617641ebabfcaa355d5aec026d6f3b92",
+      "designIrHash": "7f29c2741b231b38b7550615f5296f24fc57af4f9d3283693b00c305a9a732a6",
       "requiredStates": [
         "empty",
         "selected_or_uploaded",
@@ -43,13 +42,13 @@
       ],
       "copyContractRef": "copy:d483b36d2c05893e934c1a9ae2e4718fee33081ac1228560669d282641dc836a",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-22"
+      "lastModified": "2026-12-24"
     },
     {
       "path": "/pricing/",
       "contentKey": "pricing",
       "title": "Pricing – Volume Booster Pro Plans & One-Time License",
-      "description": "Volume Booster Pro from $1 for your first month. Batch boosting, files up to 5 GB and original video formats — monthly, yearly or a one-time license.",
+      "description": "Volume Booster Pro from $2 for your first month. Batch boosting, files up to 5 GB and original video formats — monthly, yearly or a one-time Credit Pack.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",
@@ -61,7 +60,7 @@
       "compositionIdOrTemplateFamily": "route:/pricing/",
       "coverageMode": "direct_screen",
       "representativeScreenId": null,
-      "designIrHash": "25acf14d2e688a6693d5a18a11d87f5331793aa527d2fb79fcf0d39cfccba654",
+      "designIrHash": "11bbc706eaa726d500f482dd51baa2b213a6f6f71edaf56c944ee8a89c5c4560",
       "requiredStates": [
         "plans_ready",
         "checkout_unavailable_or_removed"
@@ -72,7 +71,7 @@
       ],
       "copyContractRef": "copy:72f2efcd1079e52906e9e180c158dfeb3d72b7746797b63322c109e8ec93260d",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-22"
+      "lastModified": "2026-12-24"
     },
     {
       "path": "/account/",
@@ -90,7 +89,7 @@
       "compositionIdOrTemplateFamily": "route:/account/",
       "coverageMode": "direct_screen",
       "representativeScreenId": null,
-      "designIrHash": "8f7cc79bf3f8c72bad8972cfdf978ec8ec2a73feddb59a1f3fc37137c9e15fb1",
+      "designIrHash": "907a233f3be216193c05dc19bb74c7c901fb1f88ca0070d7a12312805bb457f5",
       "requiredStates": [
         "unauthenticated_redirect",
         "loading",
@@ -105,7 +104,7 @@
       ],
       "copyContractRef": "copy:c14b74a1edaf4a6cbbc6f22e12ed1b4abb01eadb49049e6318fb4523ca261bf0",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-22"
+      "lastModified": "2026-12-24"
     },
     {
       "path": "/about/",
@@ -123,7 +122,7 @@
       "compositionIdOrTemplateFamily": "route:/about/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "designIrHash": "f0abf3d8c679e8b6e6eab5ba69a1957cfd70887940c605e2daa44eb8f1a428da",
+      "designIrHash": "cdd5acac1734bc0e8381220e85e646207141409ad6ec59d33ca68177450a01df",
       "requiredStates": [
         "ready"
       ],
@@ -133,7 +132,7 @@
       ],
       "copyContractRef": "copy:2d1a03a66bd58d98ae05cbcae9e7dec782ff12419ad680d7cb8de9be2c0edb63",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-22"
+      "lastModified": "2026-12-24"
     },
     {
       "path": "/contact/",
@@ -151,7 +150,7 @@
       "compositionIdOrTemplateFamily": "route:/contact/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "designIrHash": "a297fe531b02f6041a469f285852a8dfb51e17f7f6a53df71cb95ba4edbf88d8",
+      "designIrHash": "17c68ad57b05ed222f6af2581286db811471c1d4516e939d8fef0abbf2e9bfb7",
       "requiredStates": [
         "ready"
       ],
@@ -161,7 +160,7 @@
       ],
       "copyContractRef": "copy:cc7e1edb75b4bb59d3ba778f13dffb1bc52dc3584ccca6d0444197e27269f96d",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-22"
+      "lastModified": "2026-12-24"
     },
     {
       "path": "/privacy/",
@@ -179,7 +178,7 @@
       "compositionIdOrTemplateFamily": "route:/privacy/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "designIrHash": "76a4c71f83d27c972b7322276b3c4558b4480502ffcc71e05a93be58a8d79f78",
+      "designIrHash": "e92e8b037d5ffad27c511de99760eb1ebec6cd63a7d4f75b273b1cc24f742781",
       "requiredStates": [
         "ready"
       ],
@@ -189,7 +188,7 @@
       ],
       "copyContractRef": "copy:d2f626626c38a94c174080dedb98076a6875863de9e3ea8ca5bba6d623b228bf",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-22"
+      "lastModified": "2026-12-24"
     },
     {
       "path": "/terms/",
@@ -207,7 +206,7 @@
       "compositionIdOrTemplateFamily": "route:/terms/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "designIrHash": "ae1f8b455b6fe0699495fcbf015a55f0de5f69053de63c92a285a127c381f03c",
+      "designIrHash": "f952b323d1d268efd7ad926873fe71f0aeb4f172df1ba630f6a2d69d8357dbcb",
       "requiredStates": [
         "ready"
       ],
@@ -217,7 +216,7 @@
       ],
       "copyContractRef": "copy:0baf74a17f160380d8ac86bd2636d83007b45dcf89447663cd27ef7ec7d8709b",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-22"
+      "lastModified": "2026-12-24"
     },
     {
       "path": "/loudness-normalizer/",
@@ -235,7 +234,7 @@
       "compositionIdOrTemplateFamily": "route:/loudness-normalizer/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "designIrHash": "f1d69f1c362eb68d279357fc65ba70461075ff050da2bb0852ad3f20841762c4",
+      "designIrHash": "11ac31e0a3e443310e98620dfc665b1cf01bfe111178a549ac42d204e86e7c03",
       "requiredStates": [
         "ready"
       ],
@@ -245,7 +244,7 @@
       ],
       "copyContractRef": "copy:9b404831fd78077fa936f94b4adb99c384c34d53be2a20ffe84986fdd2ea84a5",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-22"
+      "lastModified": "2026-12-24"
     },
     {
       "path": "/why-audio-clips/",
@@ -263,7 +262,7 @@
       "compositionIdOrTemplateFamily": "route:/why-audio-clips/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "designIrHash": "d73356591799869434221d2a3a97ba0c11b9185ce509f2d390cc586e88f37ef4",
+      "designIrHash": "b57b26d69ed2330b924c62a1ff72ed1f4fbb8c2da11dc0c9917f6d865ab64237",
       "requiredStates": [
         "ready"
       ],
@@ -273,7 +272,7 @@
       ],
       "copyContractRef": "copy:f6ef9b4c7aed7024985e22623e6b462ec3cf32bc12b491a5d320f1620c2b63bf",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-22"
+      "lastModified": "2026-12-24"
     },
     {
       "path": "/make-audio-louder/",
@@ -291,7 +290,7 @@
       "compositionIdOrTemplateFamily": "route:/make-audio-louder/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "designIrHash": "32bdd8c7cecea1829768e2ac405ace4a19dbd79c5d52d96b33263480253eae48",
+      "designIrHash": "c5198ca75cb5651bf69327eb0506ba4d8f99a763240661cb7386ac68198a10b7",
       "requiredStates": [
         "ready"
       ],
@@ -301,7 +300,7 @@
       ],
       "copyContractRef": "copy:2d6fac6f0334e969b9531077eb24c9abfc231254cf519dee9a56b929114e29a8",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-22"
+      "lastModified": "2026-12-24"
     },
     {
       "path": "/extension-or-online/",
@@ -319,7 +318,7 @@
       "compositionIdOrTemplateFamily": "route:/extension-or-online/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "designIrHash": "3181d6b4699f60d63650bcab8e02d7d010583b608457df5373a5a5957b96497b",
+      "designIrHash": "414c51466e094d9f1792beb5426c770cd883315c37686fc3e470eaf428c4d336",
       "requiredStates": [
         "ready"
       ],
@@ -329,7 +328,7 @@
       ],
       "copyContractRef": "copy:d12359f7d076747caa2aa8654b0db2b81a7f65ae82b8a33cd60db69d519598ab",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-22"
+      "lastModified": "2026-12-24"
     },
     {
       "path": "/video-volume-booster/",
@@ -347,7 +346,7 @@
       "compositionIdOrTemplateFamily": "route:/video-volume-booster/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "designIrHash": "87d7a9741bc558b80ce7f22f943f7b4a07774fc42b8e0f57319811d507b4e14f",
+      "designIrHash": "a13f0f1fbeb3a03ce0d37ce6b958cc95c1ee890d018d9ff33968b6c5ceb3fc8f",
       "requiredStates": [
         "ready"
       ],
@@ -357,7 +356,7 @@
       ],
       "copyContractRef": "copy:c954f50c012dfa7787e4e8d4b0e4ef00e969c4ba3d867bcd60733e705e909fe3",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-22"
+      "lastModified": "2026-12-24"
     },
     {
       "path": "/cookies/",
@@ -374,7 +373,7 @@
       "compositionIdOrTemplateFamily": "route:/cookies/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "designIrHash": "83d28afd33fe27b20ec0d22e56896d3aa195254b8bcaa5d032083ea8ce277e16",
+      "designIrHash": "7c804b4d77c73e44741fae406be6309a35197388b36d8c66fd2a5e3ca3e458b1",
       "requiredStates": [
         "ready"
       ],
@@ -384,7 +383,7 @@
       ],
       "copyContractRef": "copy:9adbfbe78171f07457a46f99a58c98140f4d8d215085cef0c3900c5c1aeb78d6",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-22"
+      "lastModified": "2026-12-24"
     },
     {
       "path": "/refund/",
@@ -401,7 +400,7 @@
       "compositionIdOrTemplateFamily": "route:/refund/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "designIrHash": "6238f052f90108beef5422244fe6d5c37c6831331c9d7a69ce9eeb6388dbe9e2",
+      "designIrHash": "bfe1cbbfe8a5c7ecec66779235f55928b4a7aeecb8d36670d5f3f1f5824a15be",
       "requiredStates": [
         "ready"
       ],
@@ -411,105 +410,110 @@
       ],
       "copyContractRef": "copy:f15ca9ea4238492252a3167a3ded97b2175ccb2e2858657d7e944997fca57bd2",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-22"
+      "lastModified": "2026-12-24"
     }
   ],
   "nav": [
-    {
-      "label": "Pricing",
-      "href": "/pricing/"
-    },
-    {
-      "label": "Loudness normalizer",
-      "href": "/loudness-normalizer/"
-    },
-    {
-      "label": "Video volume booster",
-      "href": "/video-volume-booster/"
-    }
-  ],
+      {
+        "label": "Loudness normalizer",
+        "href": "/loudness-normalizer/"
+      },
+      {
+        "label": "Video volume booster",
+        "href": "/video-volume-booster/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      }
+    ],
   "navGroups": [],
   "navMore": [],
   "design": {
-    "background": "#14110d",
-    "surface": "#1f1b15",
-    "text": "#f3ede2",
-    "accent": "#f2a33c",
+    "background": "#0d1417",
+    "surface": "#1a2327",
+    "text": "#eef2f0",
+    "accent": "#f5b942",
     "font": "system-ui, sans-serif"
   },
   "visual": {
-    "layoutArchetype": "A dark console panel: one wide workbench card per task, read",
-    "navigationModel": "Header holds the brand, Pricing and the account entry only (",
-    "heroComposition": "One compact condensed headline line, then the tool card fill",
-    "radiusFamily": "16px on the tool card, cards and photographs; 10px on button",
-    "buttonGeometry": "48-52px tall, flat amber fill, 10px corners, ink label; not-",
-    "surfaceTreatment": "panels one tone step lighter than the warm near-black ground",
-    "backgroundTexture": "none: a flat warm near-black panel; the only drawn marks are",
-    "dataDisplay": "tabular figures, ink table header, LED meters for levels, pe",
-    "iconLanguage": "single-weight 2px line drawn only where a control needs it (",
+    "layoutArchetype": "One committed dark field; every page is a single bright cons",
+    "navigationModel": "Header: brand mark left, Pricing and Sign in grouped right;",
+    "heroComposition": "One compact title line that reads as the tool's name, then t",
+    "radiusFamily": "Cards, panels and photographs 14px; buttons, fields and sele",
+    "buttonGeometry": "48–52px tall, flat fill, 10px corners; primary solid amber w",
+    "surfaceTreatment": "Panels sit one lightness step above the ground, flat paint,",
+    "backgroundTexture": "None — flat charcoal-slate; the only drawn marks are the lev",
+    "dataDisplay": "Tabular figures for numbers; the level scale (green→amber→re",
+    "iconLanguage": "Single-weight 2px line, drawn only where a control needs it:",
     "sectionSequence": [
-      "tool",
-      "short-answer",
+      "tool-first-screen",
+      "short-answer-under-the-tool",
       "how-it-works",
       "privacy-promise",
-      "formats",
+      "formats-table",
       "faq",
-      "hand-back-to-the-tool"
+      "one-verb-back-to-the-tool"
     ],
     "density": "comfortable",
     "motion": "subtle",
     "motionMotifs": [
-      "the header LED strip's amber segment widens as the gain rise",
-      "meter segments fill left to right when a level is known",
-      "result waveforms enter with a short opacity rise"
+      "Waveform bars breathe (1.1s alternate) only while audio play",
+      "Progress fills under a stage word; finished steps tick",
+      "Press scales the button to 0.97"
     ],
-    "typeScale": 1.35,
+    "typeScale": 1.36,
     "headingWeight": 600,
     "headingCase": "none",
-    "contentMeasure": 72,
-    "maxWidth": 1180,
+    "contentMeasure": 70,
+    "maxWidth": 1200,
     "colors": {
-      "background": "#14110d",
-      "surface": "#1f1b15",
-      "text": "#f3ede2",
-      "accent": "#f2a33c",
-      "secondary": "#7dd8a2",
+      "background": "#0d1417",
+      "surface": "#1a2327",
+      "text": "#eef2f0",
+      "accent": "#f5b942",
+      "secondary": "#62c98d",
       "gradient": {
         "angle": 165,
-        "from": "#2f2313",
-        "to": "#573d1b"
+        "from": "#29281c",
+        "to": "#534624"
       },
-      "font": "'Chivo',system-ui,sans-serif",
-      "headingFont": "'Saira Condensed','Arial Narrow',sans-serif"
+      "font": "'Public Sans', system-ui, sans-serif",
+      "headingFont": "'Saira Semi Condensed', system-ui, sans-serif"
     },
     "variantDefaults": {
-      "hero": "one compact condensed line that names the page's thing; noth",
-      "actions": "one filled amber button using the tool's own verb, anchored",
-      "cards": "titled paragraphs on the surface tone, no icons, no borders",
-      "faq": "question in body-bold, answer in reading text, no boxes",
-      "steps": "plain numbers at text size, one sentence each",
-      "tool": "console workbench card one tone above the ground: drop zone"
+      "hero": "One compact display line naming the tool, nothing else; the",
+      "tool": "Console channel strip: full-width drop band, giant amber per",
+      "actions": "One filled amber button using the tool's own verb, anchored",
+      "cards": "Titled paragraphs on the surface tone, no icons, no borders.",
+      "faq": "Question in body-bold, answer in reading text, no boxes.",
+      "media": "Column-width photograph, 14px corners, one caption line with",
+      "primary": "Primary button: 48px tall, 10px corners, flat amber #f5b942",
+      "secondary": "Secondary button: 48px tall, transparent fill, 1.5px #5a6b71",
+      "input": "Text input: 48px tall, surface #1a2327 fill, 1.5px #5a6b71 e",
+      "select": "Select: same body as the text input with appearance:none and",
+      "slider": "Boost slider: 8px rounded track with the green→amber→red saf",
+      "upload": "Drop zone: full-width band, 2px dashed #5a6b71 edge, a \"Choo"
     },
-    "aestheticDirection": "console panel",
+    "aestheticDirection": "midnight-metering",
     "customDialect": {
       "space": {
         "related": 1,
         "group": 1.15,
-        "section": 1.3
+        "section": 1.2
       },
-      "headingTracking": "-0.01em",
       "displayFloorBoost": 1.1,
       "textureOpacity": 0,
       "motion": {
-        "duration": 0.9,
+        "duration": 0.8,
         "distance": 1,
         "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
     },
     "firstScreenBrief": "",
     "brandVoice": {
-      "headline": "Turn the quiet up.",
-      "lede": "Drop a quiet audio or video file, boost it in your browser, and download the louder file — nothing is uploaded."
+      "headline": "Quiet in, loud out.",
+      "lede": "Make any quiet audio or video file louder in your browser — nothing uploaded, your filename kept."
     },
     "signatureObject": "",
     "subjectInventory": []
@@ -523,42 +527,29 @@
         },
         {
           "type": "hero",
-          "variant": "one compact condensed line that reads as the tool's title, n",
+          "variant": "one compact amber-tinted title line naming the tool, nothing",
           "emphasis": "lead"
         },
         {
           "type": "tool",
-          "variant": "console workbench card one tone above the ground: drop zone",
-          "capability": "boost-file"
+          "variant": "console channel strip: full-width drop zone band on top, gia",
+          "capability": "boost-file",
+          "motion": "waveform bars breathe while playing; progress fills under a"
         },
         {
-          "type": "hero",
-          "variant": "the no-upload short answer rendered as one quiet sentence di",
-          "source": "privacy",
-          "emphasis": "quiet"
+          "type": "prose",
+          "variant": "quiet reading column with the level-scale strip as its only",
+          "source": "privacy"
         },
         {
-          "type": "row",
-          "children": [
-            {
-              "type": "steps",
-              "variant": "plain numbers at text size, one sentence each",
-              "source": "how-it-works",
-              "span": 7
-            },
-            {
-              "type": "prose",
-              "variant": "quiet panel on the surface tone carrying the privacy promise",
-              "source": "privacy",
-              "span": 5
-            }
-          ]
+          "type": "cards",
+          "variant": "three titled paragraphs on the surface tone, each headed by",
+          "source": "how-it-works"
         },
         {
           "type": "table",
-          "variant": "ink header, tabular figures, rows on the surface tone",
-          "source": "formats",
-          "mobilePresentation": "cards"
+          "variant": "ink header, tabular figures, rows divided by the safe-limit",
+          "source": "formats"
         },
         {
           "type": "faq",
@@ -577,6 +568,123 @@
     }
   },
   "routeCompositions": {
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "One compact tool title line, nothing else",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "Midnight desk workbench: full-width upload area on top, gain readout and safe-limit scale slider beneath it, primary button at the bottom",
+            "capability": "boost-file"
+          },
+          {
+            "type": "prose",
+            "source": "how-it-works"
+          },
+          {
+            "type": "table",
+            "source": "formats"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "One solid amber button anchoring back to this page tool with the tool own verb"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/video-volume-booster/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "One compact tool title line",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "Same workbench preset for video: upload copy and placeholder speak of video files; export keeps the original video container by default with the audio track boosted",
+            "capability": "boost-file"
+          },
+          {
+            "type": "steps",
+            "source": "boost-a-video-in-three-steps"
+          },
+          {
+            "type": "prose",
+            "source": "exports-and-formats"
+          },
+          {
+            "type": "prose",
+            "source": "video-vs-audio-boosting"
+          },
+          {
+            "type": "actions",
+            "variant": "One solid amber button anchoring back to this page tool with the tool own verb"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/loudness-normalizer/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "One compact tool title line",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "Same workbench preset as loudness normalization: the slider becomes target-loudness steps and the readout shows the target loudness",
+            "capability": "boost-file"
+          },
+          {
+            "type": "prose",
+            "source": "how-normalizing-works"
+          },
+          {
+            "type": "prose",
+            "source": "normalize-or-boost"
+          },
+          {
+            "type": "prose",
+            "source": "who-normalizes"
+          },
+          {
+            "type": "actions",
+            "variant": "One solid amber button anchoring back to this page tool with the tool own verb"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
     "/pricing/": {
       "root": {
         "type": "shell",
@@ -586,22 +694,19 @@
           },
           {
             "type": "hero",
-            "variant": "one compact line naming the page, the billing toggle beside"
+            "emphasis": "lead"
           },
           {
             "type": "cards",
-            "variant": "four plan cards side by side at 1440, the recommended one ba",
+            "variant": "Four plan cards side by side: the Pro card carries a heavier border and the only solid button, Free stays quiet",
             "source": "plans"
           },
           {
             "type": "table",
-            "variant": "grouped rows under small headings, recommended column tinted",
-            "source": "comparison",
-            "mobilePresentation": "priority"
+            "source": "comparison"
           },
           {
             "type": "faq",
-            "variant": "collapsed questions on billing, cancelling and refunds",
             "source": "faq"
           },
           {
@@ -618,17 +723,14 @@
             "type": "nav"
           },
           {
-            "type": "hero",
-            "variant": "one compact line"
+            "type": "hero"
           },
           {
-            "type": "prose",
-            "variant": "key facts lead as data, then the reference text",
+            "type": "dataGrid",
             "source": "what-your-account-holds"
           },
           {
             "type": "prose",
-            "variant": "reading column",
             "source": "trouble-signing-in"
           },
           {
@@ -645,43 +747,19 @@
             "type": "nav"
           },
           {
-            "type": "hero",
-            "variant": "one compact line"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "prose",
-                "source": "what-we-do",
-                "span": 7
-              },
-              {
-                "type": "media",
-                "variant": "column-width photograph, one caption line",
-                "span": 5
-              }
-            ]
+            "type": "hero"
           },
           {
             "type": "prose",
-            "variant": "quiet surface band",
+            "source": "what-we-do"
+          },
+          {
+            "type": "prose",
             "source": "limits"
           },
           {
-            "type": "row",
-            "children": [
-              {
-                "type": "prose",
-                "source": "who-runs",
-                "span": 7
-              },
-              {
-                "type": "media",
-                "variant": "column-width photograph, one caption line",
-                "span": 5
-              }
-            ]
+            "type": "prose",
+            "source": "who-runs"
           },
           {
             "type": "footer"
@@ -697,22 +775,10 @@
             "type": "nav"
           },
           {
-            "type": "hero",
-            "variant": "one compact line"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "prose",
-                "source": "what-to-write",
-                "span": 6
-              }
-            ]
+            "type": "hero"
           },
           {
             "type": "prose",
-            "variant": "quiet reading column",
             "source": "what-we-cant-help"
           },
           {
@@ -729,8 +795,7 @@
             "type": "nav"
           },
           {
-            "type": "hero",
-            "variant": "one compact line"
+            "type": "hero"
           },
           {
             "type": "prose",
@@ -762,8 +827,7 @@
             "type": "nav"
           },
           {
-            "type": "hero",
-            "variant": "one compact line"
+            "type": "hero"
           },
           {
             "type": "prose",
@@ -787,6 +851,106 @@
         ]
       }
     },
+    "/why-audio-clips/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "what-clipping-sounds-like"
+          },
+          {
+            "type": "prose",
+            "source": "where-clipping-comes-from"
+          },
+          {
+            "type": "prose",
+            "source": "boost-without-clipping"
+          },
+          {
+            "type": "actions",
+            "variant": "An underlined link returns to the home tool with the tool own verb"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/make-audio-louder/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "steps",
+            "source": "how-to-make-audio-louder"
+          },
+          {
+            "type": "prose",
+            "source": "batch-volume-boost"
+          },
+          {
+            "type": "prose",
+            "source": "when-boosting-is-the-wrong-tool"
+          },
+          {
+            "type": "actions",
+            "variant": "An underlined link returns to the home tool with the tool own verb"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/extension-or-online/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "table",
+            "source": "the-options-compared"
+          },
+          {
+            "type": "prose",
+            "source": "when-an-extension-fits"
+          },
+          {
+            "type": "prose",
+            "source": "when-an-online-tool-fits"
+          },
+          {
+            "type": "prose",
+            "source": "our-take"
+          },
+          {
+            "type": "actions",
+            "variant": "An underlined link returns to the home tool with the tool own verb"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
     "/cookies/": {
       "root": {
         "type": "shell",
@@ -795,8 +959,7 @@
             "type": "nav"
           },
           {
-            "type": "hero",
-            "variant": "one compact line"
+            "type": "hero"
           },
           {
             "type": "prose",
@@ -824,8 +987,7 @@
             "type": "nav"
           },
           {
-            "type": "hero",
-            "variant": "one compact line"
+            "type": "hero"
           },
           {
             "type": "prose",
@@ -841,7 +1003,6 @@
           },
           {
             "type": "steps",
-            "variant": "plain numbers at text size",
             "source": "how-to-request"
           },
           {
@@ -853,430 +1014,125 @@
           }
         ]
       }
-    },
-    "/loudness-normalizer/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "one compact line naming this tool"
-          },
-          {
-            "type": "tool",
-            "variant": "the same console card preset for normalization: no gain fade",
-            "capability": "normalize-file"
-          },
-          {
-            "type": "prose",
-            "source": "how-normalizing-works"
-          },
-          {
-            "type": "prose",
-            "source": "normalize-or-boost"
-          },
-          {
-            "type": "prose",
-            "source": "who-normalizes"
-          },
-          {
-            "type": "actions",
-            "variant": "one filled button using the tool's own verb, anchored to the",
-            "label": "Normalize a file now"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/why-audio-clips/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "one compact line"
-          },
-          {
-            "type": "prose",
-            "variant": "reading column with the code-drawn clipped-vs-clean waveform",
-            "source": "what-clipping-sounds-like"
-          },
-          {
-            "type": "prose",
-            "source": "where-clipping-comes-from"
-          },
-          {
-            "type": "prose",
-            "source": "boost-without-clipping"
-          },
-          {
-            "type": "actions",
-            "variant": "one underlined link to the home tool",
-            "label": "Boost a file without clipping"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/make-audio-louder/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "one compact line"
-          },
-          {
-            "type": "steps",
-            "variant": "plain numbers at text size, one sentence each",
-            "source": "how-to-make-audio-louder"
-          },
-          {
-            "type": "prose",
-            "source": "batch-volume-boost"
-          },
-          {
-            "type": "prose",
-            "variant": "quiet surface band",
-            "source": "when-boosting-is-the-wrong-tool"
-          },
-          {
-            "type": "actions",
-            "variant": "one underlined link to the home tool",
-            "label": "Make my audio louder"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/extension-or-online/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "one compact line"
-          },
-          {
-            "type": "table",
-            "variant": "deciding facts as rows: what you boost, install, privacy, pr",
-            "source": "the-options-compared",
-            "mobilePresentation": "cards"
-          },
-          {
-            "type": "prose",
-            "source": "when-an-extension-fits"
-          },
-          {
-            "type": "prose",
-            "source": "when-an-online-tool-fits"
-          },
-          {
-            "type": "prose",
-            "variant": "one short honest verdict",
-            "source": "our-take"
-          },
-          {
-            "type": "actions",
-            "variant": "one underlined link to the home tool",
-            "label": "Boost a file online now"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/video-volume-booster/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "one compact line naming this variant"
-          },
-          {
-            "type": "tool",
-            "variant": "the same console card preset for video: placeholder and expo",
-            "capability": "boost-file"
-          },
-          {
-            "type": "steps",
-            "variant": "plain numbers at text size",
-            "source": "boost-a-video-in-three-steps"
-          },
-          {
-            "type": "cards",
-            "variant": "titled paragraphs on the surface tone, no icons",
-            "source": "exports-and-formats"
-          },
-          {
-            "type": "prose",
-            "variant": "quiet surface band",
-            "source": "video-vs-audio-boosting"
-          },
-          {
-            "type": "actions",
-            "variant": "one filled button anchored to this page's tool",
-            "label": "Make my video louder"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "one compact condensed line that reads as the tool's title, n",
-            "emphasis": "lead"
-          },
-          {
-            "type": "tool",
-            "variant": "console workbench card one tone above the ground: drop zone",
-            "capability": "boost-file"
-          },
-          {
-            "type": "hero",
-            "variant": "the no-upload short answer rendered as one quiet sentence di",
-            "source": "privacy",
-            "emphasis": "quiet"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "steps",
-                "variant": "plain numbers at text size, one sentence each",
-                "source": "how-it-works",
-                "span": 7
-              },
-              {
-                "type": "prose",
-                "variant": "quiet panel on the surface tone carrying the privacy promise",
-                "source": "privacy",
-                "span": 5
-              }
-            ]
-          },
-          {
-            "type": "table",
-            "variant": "ink header, tabular figures, rows on the surface tone",
-            "source": "formats",
-            "mobilePresentation": "cards"
-          },
-          {
-            "type": "faq",
-            "variant": "question in body-bold, answer in reading text, no boxes",
-            "source": "faq"
-          },
-          {
-            "type": "actions",
-            "variant": "one filled amber button using the tool's own verb, anchored",
-            "label": "Boost a file now"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
     }
   },
-  "capabilities": [],
+  "capabilities": [
+    {
+      "id": "contact-message",
+      "title": "Send a message to the owner",
+      "summary": "Validates and hands the contact form message to the site's contact handler.",
+      "operation": "text-transform",
+      "params": {
+        "pipeline": [
+          "strip-html"
+        ],
+        "sourceInput": "message"
+      },
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The message goes to the owner's inbox only.",
+      "inputs": [
+        {
+          "id": "email",
+          "kind": "text",
+          "label": "Your email",
+          "required": true
+        },
+        {
+          "id": "message",
+          "kind": "text",
+          "label": "Message",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "kind": "text",
+          "label": "Sent confirmation"
+        }
+      ],
+      "states": {
+        "idle": "Empty fields, send button quiet",
+        "working": "Sending…",
+        "success": "Thanks — the owner replies within two working days.",
+        "error": "Red line beside the field that failed",
+        "empty": "Nothing sent yet"
+      },
+      "validation": [
+        {
+          "id": "email-format",
+          "rule": "email contains @",
+          "message": "Enter a valid email address so the owner can reply."
+        }
+      ],
+      "limits": {
+        "maxInputBytes": 20000,
+        "notes": "One message per submission."
+      },
+      "telemetry": [
+        "cta-click"
+      ]
+    }
+  ],
   "toolSpecs": [
     {
       "id": "boost-file",
-      "title": "Boost a file",
-      "jtbd": "Decode the visitor's audio or video file in the browser, raise its gain by the chosen percentage with a limiter, let them preview it and export the louder file without any upload.",
+      "title": "Volume Booster",
+      "jtbd": "Decodes the audio (or a video's audio track) entirely in the visitor's browser, multiplies every sample by the chosen gain percentage through a soft limiter that keeps peaks below 0 dBFS, re-encodes to MP3 and offers the louder file for dow",
       "inputs": [
         {
-          "id": "file",
+          "id": "source",
           "kind": "file",
           "label": "Audio or video file",
-          "required": true
+          "required": true,
+          "typical": {
+            "kind": "song",
+            "profile": "a complete 3-5 min MP3 or WAV with vocals, 4-10 MB"
+          }
         },
         {
-          "id": "gain-percent",
+          "id": "gain",
           "kind": "number",
-          "label": "Boost level",
+          "label": "Boost level (%)",
           "required": true
         }
       ],
       "output": {
-        "label": "Louder file",
-        "description": "The boosted file downloads as {original name}-boosted.mp3 with the visitor's own filename kept"
+        "label": "Louder file ready to download",
+        "description": "An inline before/after preview with the original filename kept, and a Download button that saves {name}-boosted.mp3"
       },
       "acceptance": [
         {
-          "id": "free-boost",
+          "id": "boost-basic",
           "given": {
-            "gain-percent": "200"
+            "gain": "150"
           },
           "expect": [
             {
-              "kind": "non-empty"
+              "kind": "contains",
+              "value": "shipsite-test-music.wav"
             },
             {
               "kind": "contains",
-              "value": "-boosted.mp3"
-            }
-          ],
-          "files": {
-            "file": {
-              "name": "lecture.mp3",
-              "mimeType": "audio/mpeg",
-              "base64": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4Ljc2LjEwMAAAAAAAAAAAAAAA"
-            }
-          }
-        },
-        {
-          "id": "clip-warning",
-          "given": {
-            "gain-percent": "450"
-          },
-          "expect": [
+              "value": "150%"
+            },
             {
               "kind": "contains",
-              "value": "limiter"
+              "value": "Download"
             }
           ],
           "files": {
-            "file": {
-              "name": "lecture.mp3",
-              "mimeType": "audio/mpeg",
-              "base64": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4Ljc2LjEwMAAAAAAAAAAAAAAA"
-            }
-          }
-        },
-        {
-          "id": "reject-format",
-          "given": {
-            "gain-percent": "200"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "not supported"
-            }
-          ],
-          "files": {
-            "file": {
-              "name": "notes.txt",
-              "mimeType": "text/plain",
-              "base64": "c2FtcGxlIHRleHQ="
-            }
-          }
-        },
-        {
-          "id": "reject-gain",
-          "given": {
-            "gain-percent": "900"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "600"
-            }
-          ],
-          "files": {
-            "file": {
-              "name": "lecture.mp3",
-              "mimeType": "audio/mpeg",
-              "base64": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4Ljc2LjEwMAAAAAAAAAAAAAAA"
+            "source": {
+              "name": "shipsite-test-music.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
             }
           }
         }
       ],
       "execution": "client",
       "privacy": "in-browser",
-      "privacyNote": "Nothing is stored server-side."
-    },
-    {
-      "id": "normalize-file",
-      "title": "Normalize loudness",
-      "jtbd": "Measure the visitor's file's loudness in the browser and re-encode it evened out to a speech-friendly target, keeping the format.",
-      "inputs": [
-        {
-          "id": "file",
-          "kind": "file",
-          "label": "Audio or video file",
-          "required": true
-        }
-      ],
-      "output": {
-        "label": "Normalized file",
-        "description": "Downloads as {original name}-normalized.mp3; the measured before/after loudness is shown beside the player"
-      },
-      "acceptance": [
-        {
-          "id": "normalize-run",
-          "given": {},
-          "expect": [
-            {
-              "kind": "non-empty"
-            },
-            {
-              "kind": "contains",
-              "value": "-normalized.mp3"
-            }
-          ],
-          "files": {
-            "file": {
-              "name": "memo.mp3",
-              "mimeType": "audio/mpeg",
-              "base64": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4Ljc2LjEwMAAAAAAAAAAAAAAA"
-            }
-          }
-        },
-        {
-          "id": "reject-format",
-          "given": {},
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "not supported"
-            }
-          ],
-          "files": {
-            "file": {
-              "name": "notes.txt",
-              "mimeType": "text/plain",
-              "base64": "c2FtcGxlIHRleHQ="
-            }
-          }
-        }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "Nothing is stored server-side."
+      "privacyNote": "Web Audio decode and LAME re-encode run in the visitor's browser; the file never leaves the device and the network request count for uploads is zero (ev_031, ev_033)."
     }
   ],
   "runtimeRequirements": {
@@ -1288,6 +1144,7 @@
     "requiresBilling": true
   },
   "publicSalesAllowed": true,
+  "freeFirstLaunch": null,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1296,9 +1153,9 @@
   "assetPlan": [
     {
       "path": "/images/console-faders.png",
-      "subject": "Close-up of mixing console faders with numeric scale markings and red and green level lights",
+      "subject": "Close-up of mixing-console faders with scale markings",
       "purpose": "",
-      "alt": "Close-up photograph of mixing console faders with small red and green level lights",
+      "alt": "Close-up of audio mixing console faders with numeric scale markings",
       "source": "https://images.pexels.com/photos/6176716/pexels-photo-6176716.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
       "sourcePage": "https://www.pexels.com/photo/a-gray-and-white-audio-mixer-6176716/",
       "license": "pexels-license",
@@ -1311,54 +1168,15 @@
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null,
-      "treatment": "Set at column width inside the what-we-do section, one caption line, edges rounded 16px, no frame",
-      "caption": "A console's gain stage: fader, meter, and the safe zone this tool draws for every file."
-    },
-    {
-      "path": "/images/quiet-recording.png",
-      "subject": "A person speaking a voice memo into a phone in a bright modern atrium",
-      "purpose": "",
-      "alt": "A man in a navy blazer speaking a voice memo into his phone in a bright atrium",
-      "source": "https://images.pexels.com/photos/7108130/pexels-photo-7108130.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/man-in-blue-suit-jacket-holding-smartphone-7108130/",
-      "license": "pexels-license",
-      "attribution": "Tiger Lily via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/make-audio-louder/",
-      "sectionId": "how-to-make-audio-louder",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Column-width photograph after the steps, 16px radius, one caption line",
-      "caption": "Voice memos and lecture recordings are the quiet takes these steps are for."
-    },
-    {
-      "path": "/images/concert-phone.png",
-      "subject": "A hand holds a phone recording a dimly lit concert stage, audience around",
-      "purpose": "",
-      "alt": "A hand holds a smartphone filming a dimly lit concert stage among a crowd",
-      "source": "https://images.pexels.com/photos/15338775/pexels-photo-15338775.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/hands-with-smartphones-at-concert-15338775/",
-      "license": "pexels-license",
-      "attribution": "Grish Petrosyan via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/video-volume-booster/",
-      "sectionId": "video-vs-audio-boosting",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Column-width photograph in the video-vs-audio section, 16px radius, caption below",
-      "caption": "Loud rooms filmed on phones come home quiet — boosting the sound track back is this page's job."
+      "treatment": "Column-width figure with 14px corners on the reading column, one caption line and credit in quiet small type; never above the tool.",
+      "shape": "rounded rectangle",
+      "caption": "Console faders move levels the way this tool moves your file's gain — in marked steps."
     },
     {
       "path": "/images/headphones-laptop.png",
-      "subject": "Black over-ear headphones beside an open laptop on a wooden desk",
+      "subject": "Over-ear headphones resting beside an open laptop on a desk",
       "purpose": "",
-      "alt": "Black over-ear headphones resting beside an open laptop on a light wooden desk",
+      "alt": "Black over-ear headphones beside an open laptop on a light wooden desk",
       "source": "https://images.pexels.com/photos/9928616/pexels-photo-9928616.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
       "sourcePage": "https://www.pexels.com/photo/a-close-up-shot-of-a-laptop-and-a-wireless-headphone-beside-a-potted-snake-plant-9928616/",
       "license": "pexels-license",
@@ -1371,27 +1189,72 @@
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null,
-      "treatment": "Column-width photograph in the what-clipping-sounds-like section, 16px radius, one caption line",
-      "caption": "Headphones hear distortion long before speakers do — listen before you save."
+      "treatment": "Column-width figure inside the guide's reading flow, caption plus credit line.",
+      "shape": "rounded rectangle",
+      "caption": "The moment clipping shows itself: listening closely at your own desk."
+    },
+    {
+      "path": "/images/quiet-recording.png",
+      "subject": "A man recording a voice note on his phone in a bright office atrium",
+      "purpose": "",
+      "alt": "A man in a navy blazer speaking a voice note into his phone in a bright atrium",
+      "source": "https://images.pexels.com/photos/7108130/pexels-photo-7108130.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/man-in-blue-suit-jacket-holding-smartphone-7108130/",
+      "license": "pexels-license",
+      "attribution": "Tiger Lily via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/make-audio-louder/",
+      "sectionId": "how-to-make-audio-louder",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Column-width figure beside the steps, light daylight tones against the dark page, caption plus credit.",
+      "shape": "rounded rectangle",
+      "caption": "Most quiet files start here: a voice note recorded across the room."
+    },
+    {
+      "path": "/images/concert-phone.png",
+      "subject": "A hand holding a phone recording a dimly lit concert stage",
+      "purpose": "",
+      "alt": "A hand holds a smartphone recording a dimly lit concert stage",
+      "source": "https://images.pexels.com/photos/15338775/pexels-photo-15338775.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/hands-with-smartphones-at-concert-15338775/",
+      "license": "pexels-license",
+      "attribution": "Grish Petrosyan via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/video-volume-booster/",
+      "sectionId": "video-vs-audio-boosting",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Column-width figure near the video-vs-audio section, dark scene harmonising with the page ground, caption plus credit.",
+      "shape": "rounded rectangle",
+      "caption": "Concert videos come home quiet — the picture is fine, the sound is not."
     },
     {
       "path": "/images/about-studio.png",
-      "subject": "Bright green headphones beside a green laptop and a clay cup on a desk",
+      "subject": "Green corded headphones beside a laptop and a clay cup on a desk",
       "purpose": "",
-      "alt": "Green corded headphones beside a green laptop and a clay cup with a metal straw",
+      "alt": "Green corded headphones beside a laptop and a clay cup on a desk",
       "source": "https://images.pexels.com/photos/2011258/pexels-photo-2011258.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
       "sourcePage": "https://www.pexels.com/photo/green-corded-headphones-beside-blue-and-black-laptop-computer-2011258/",
       "license": "pexels-license",
       "attribution": "Samer Daboul via Pexels",
       "kind": "decorative",
       "role": "section-media",
-      "route": "/about/",
-      "sectionId": "who-runs",
+      "route": "/extension-or-online/",
+      "sectionId": "the-options-compared",
       "recordKey": null,
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null,
-      "treatment": "Column-width photograph beside the who-runs prose, 16px radius, no frame"
+      "treatment": "Column-width figure under the comparison table, muted tones matching the palette, caption plus credit.",
+      "shape": "rounded rectangle",
+      "caption": "Whichever option you pick, it lives on a desk like this one."
     },
     {
       "path": "/images/entities/price-row.svg",
@@ -1574,26 +1437,26 @@
       "fallbackQuery": null
     }
   ],
-  "recipeCss": ":root{\n  --background:#14110d; --surface:#1f1b15; --surface-alt:#2a251d;\n  --text:#f3ede2; --text-quiet:#c9c1b2;\n  --accent:#f2a33c; --on-accent:#1c1206;\n  --safe:#7dd8a2;             \n  --line:#6b6250;             \n  --radius-card:16px; --radius-control:10px; --radius-chip:4px;\n}\nhtml{background:var(--background);color:var(--text);\n  font-family:'Chivo',system-ui,sans-serif;font-size:17px;line-height:1.6;}\nh1,h2,h3,.display{font-family:'Saira Condensed','Arial Narrow',sans-serif;font-weight:600;line-height:1.05;letter-spacing:0;}\na{color:var(--accent);}\n::selection{background:var(--accent);color:var(--on-accent);}\n:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}\n \n.btn-primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:var(--radius-control);min-height:50px;padding:0 22px;font-weight:700;}\n.btn-primary:hover{background:#f7b35c;}\n.btn-primary:active{background:#d98c1f;}\n.btn-primary[aria-disabled=true],.btn-primary:disabled{background:var(--accent);opacity:.4;cursor:not-allowed;}\n \n.btn-quiet{background:var(--surface-alt);color:var(--text);border:1px solid var(--line);border-radius:var(--radius-control);min-height:44px;}\n.btn-quiet:hover{background:#38311f;border-color:var(--accent);}\n.btn-quiet:active{background:#1f1b15;}\na.quiet-link{text-decoration:underline;text-underline-offset:3px;min-height:24px;}\n \n.field{background:var(--surface-alt);border:1px solid var(--line);border-radius:var(--radius-control);min-height:44px;color:var(--text);padding:0 14px;}\n.field:hover{border-color:#8a7f68;}\nselect.field{appearance:none;padding-right:38px;}\ninput[type=range].fader{appearance:none;height:44px;background:transparent;}\ninput[type=range].fader::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--safe) 0 var(--limit,38%),var(--accent) var(--limit,38%) 100%);}\ninput[type=range].fader::-webkit-slider-thumb{appearance:none;width:22px;height:30px;margin-top:-11px;border-radius:6px;background:var(--text);border:2px solid var(--background);}\ninput[type=range].fader::-moz-range-thumb{width:22px;height:30px;border-radius:6px;background:var(--text);border:2px solid var(--background);}\n \n.dropzone{background:var(--surface-alt);border:2px dashed var(--line);border-radius:var(--radius-card);}\n.dropzone:hover,.dropzone.dragover{border-color:var(--accent);border-style:solid;background:#332b1f;}\n \n.meter i{background:#39322a;}\n.meter i.on{background:var(--safe);}\n.meter i.on.hot{background:var(--accent);}\n.meter .limit{background:var(--text);width:2px;}\n@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;}}",
+  "recipeCss": ":root{--background:#0d1417;--surface:#1a2327;--surface-alt:#223034;--text:#eef2f0;--text-quiet:#a9b6b2;--accent:#f5b942;--accent-hover:#f7c35e;--accent-active:#dda62e;--on-accent:#241703;--safe:#62c98d;--clip:#e05d4f;--line:#3a474c;--radius:14px;--radius-control:10px;--font-display:'Saira Semi Condensed',system-ui,sans-serif;--font-body:'Public Sans',system-ui,sans-serif}html{background:var(--background);color:var(--text);font-family:var(--font-body);font-size:16px;line-height:1.55}h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.12;letter-spacing:0;text-transform:none}a{color:var(--accent)}.ss-primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:var(--radius-control);min-height:48px;padding:0 28px;font-weight:600;cursor:pointer;transition:background .15s ease,transform .1s ease}.ss-primary:hover{background:var(--accent-hover)}.ss-primary:active{background:var(--accent-active);transform:scale(.97)}.ss-primary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.ss-primary[aria-disabled='true']{opacity:.45;cursor:not-allowed}.ss-secondary{background:transparent;color:var(--text);border:1.5px solid var(--line);border-radius:var(--radius-control);min-height:48px;padding:0 24px}.ss-secondary:hover{border-color:var(--accent);color:var(--accent)}.ss-drop{border:2px dashed var(--line);border-radius:var(--radius);background:var(--surface)}.ss-drop:hover,.ss-drop.is-over{border-color:var(--accent)}.ss-drop.is-over{border-style:solid;background:var(--surface-alt)}.ss-field,.ss-select{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius-control);min-height:44px;color:var(--text);padding:0 14px}.ss-fader{-webkit-appearance:none;appearance:none;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--safe) 0 42%,var(--accent) 42% 75%,var(--clip) 75% 100%)}.ss-fader::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--accent);border:3px solid var(--on-accent)}.ss-meter .tick{width:4px;border-radius:2px;background:var(--surface-alt)}.ss-meter .tick.on-safe{background:var(--safe)}.ss-meter .tick.on-warn{background:var(--accent)}.ss-meter .limit{width:2px;background:var(--text)}.ss-wave span{width:4px;border-radius:2px;background:var(--accent)}.ss-wave.is-playing span{animation:breathe 1.1s ease-in-out infinite alternate}@keyframes breathe{from{transform:scaleY(.55)}to{transform:scaleY(1)}}@media (prefers-reduced-motion:reduce){.ss-wave.is-playing span{animation:none;transform:none}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
     "executableCapabilityIds": [
-      "boost-file",
-      "normalize-file"
+      "contact-message",
+      "boost-file"
     ],
     "authE2E": true,
     "billingE2E": false,
     "backendMode": "WORKER_REQUIRED"
   },
   "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Chivo:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@400;700&display=swap"
+    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@400;700&display=swap"
   ],
   "ogImage": "/images/about-studio.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
     {
-      "title": "Tool",
+      "title": "Tools",
       "links": [
         {
           "label": "Volume Booster",
@@ -1606,14 +1469,6 @@
         {
           "label": "Loudness normalizer",
           "href": "/loudness-normalizer/"
-        },
-        {
-          "label": "Pricing",
-          "href": "/pricing/"
-        },
-        {
-          "label": "Account",
-          "href": "/account/"
         }
       ]
     },
@@ -1621,12 +1476,12 @@
       "title": "Guides",
       "links": [
         {
-          "label": "Why audio clips",
-          "href": "/why-audio-clips/"
-        },
-        {
           "label": "Make audio louder",
           "href": "/make-audio-louder/"
+        },
+        {
+          "label": "Why audio clips",
+          "href": "/why-audio-clips/"
         },
         {
           "label": "Extension or online",
@@ -1638,6 +1493,14 @@
       "title": "Site",
       "links": [
         {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "Account",
+          "href": "/account/"
+        },
+        {
           "label": "About",
           "href": "/about/"
         },
@@ -1645,6 +1508,15 @@
           "label": "Contact",
           "href": "/contact/"
         },
+        {
+          "label": "Refunds",
+          "href": "/refund/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
         {
           "label": "Privacy",
           "href": "/privacy/"
@@ -1656,23 +1528,10 @@
         {
           "label": "Cookies",
           "href": "/cookies/"
-        },
-        {
-          "label": "Refunds",
-          "href": "/refund/"
         }
       ]
     }
   ],
-  "footerNote": "Volume Booster is an independent site run by its owner, with no affiliation to FxSound, Letasoft, CodeHemu or any other named product. Nothing you boost is uploaded. Boosted playback can be loud — listen at a safe volume. Reach us at hello@volumebooster.shop.",
-  "analyticsTags": {
-    "ga4": "G-42QTD6F8KX",
-    "clarity": "zwu068l2bb",
-    "gtm": "GTM-56TGNTKD",
-    "plausible": {
-      "src": "https://plausible.shipsolo.io/js/script.js",
-      "domain": "volumebooster.shop"
-    }
-  },
-  "googleSiteVerification": "gCZoNMdyz_qBT11sl64ptq5RiVT2wReKGsJ1CcSbej8"
+  "footerNote": "Volume Booster is an independent site run by its owner and is not affiliated with FxSound, Letasoft or any browser extension store. Boosted files are estimates of loudness, not a mastering service. Questions: hello@volumebooster.shop.",
+  "contactEmail": "hello@volumebooster.shop"
 }

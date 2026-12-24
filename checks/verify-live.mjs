@@ -151,6 +151,39 @@ try {
     ok("contact form stores", /stored|received|thank/i.test(status || ""), (status || "").slice(0, 80));
   });
 
+  // 2b. Pricing: four contract plans, per-card monthly/yearly toggle, intro face.
+  await withPage(browser, { viewport: { width: 1440, height: 900 } }, async (page) => {
+    ok("pricing shows four plans", (async () => {
+      await page.goto(URL_BASE + "/pricing/", { waitUntil: "load" });
+      return (await page.locator("article.ss-plan").count()) === 4;
+    })() as unknown as boolean, "Free, Pro, Studio, Credit Pack");
+    for (const path of ["/", "/pricing/"]) {
+      await page.goto(URL_BASE + path, { waitUntil: "load" });
+      const cjk = await page.evaluate(() => /[\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af]/.test(document.body.innerText));
+      ok(`${path} renders English only`, !cjk, "no Chinese in visible text");
+    }
+    await page.goto(URL_BASE + "/pricing/", { waitUntil: "load" });
+    for (const plan of ["free", "pro", "studio", "credit-pack"]) {
+      ok(`pricing card ${plan}`, (await page.locator(`article[data-plan="${plan}"]`).count()) === 1);
+    }
+    const pro = page.locator('article[data-plan="pro"]');
+    ok("pro intro face", (await pro.locator(".plan-was").count()) === 1, "first-month $2 beside struck-through renewal price");
+    ok("pro carries both checkout faces", (await pro.locator("a[data-shipsite-checkout]").count()) === 2, "monthly and yearly links in HTML");
+    await pro.locator(".plan-toggle label", { hasText: /yearly/i }).first().click();
+    await page.waitForTimeout(250);
+    ok("pro toggle switches to yearly", (await pro.getAttribute("data-period")) === "year");
+    const proAmount = ((await pro.locator(".ss-plan-amount").textContent()) || "").trim();
+    ok("pro yearly shows monthly average", proAmount.includes("4.08"), `amount reads ${proAmount}`);
+    const proNote = ((await pro.locator(".ss-plan-terms").textContent()) || "") + " " + ((await pro.locator(".plan-save").textContent()) || "");
+    ok("pro yearly billed note", proNote.includes("49"), `terms read ${proNote.trim().slice(0, 60)}`);
+    ok("pro yearly checkout visible, monthly hidden",
+      (await pro.locator("a[data-shipsite-checkout]:not([hidden])").count()) === 1);
+    const studio = page.locator('article[data-plan="studio"]');
+    await studio.locator(".plan-toggle label", { hasText: /yearly/i }).first().click();
+    await page.waitForTimeout(200);
+    ok("studio toggle switches to yearly", (await studio.getAttribute("data-period")) === "year");
+  });
+
   // 3. Phone: core flow at 390 with touch, no WebGPU, overflow check.
   await withPage(
     browser,

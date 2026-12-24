@@ -9,8 +9,8 @@ export default function ContactPage({ content }: NativeRouteProps) {
   return (
     <>
       <SiteHeader />
-      <main id="main" className="shell">
-        <article>
+      <main id="main" className="shell read">
+        <article className="read">
         <div className="hero">
           <h1>{content.h1}</h1>
           <p className="lede">{md(content.heroText)}</p>

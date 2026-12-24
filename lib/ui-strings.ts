@@ -21,13 +21,23 @@ const primary = {
   planNameFree: "Free",
   planNamePro: "Pro",
   planNameProYearly: "Pro (yearly)",
-  planNameLifetime: "Lifetime",
+  planNameStudio: "Studio",
+  planNameStudioYearly: "Studio (yearly)",
+  planNameCreditPack: "Credit Pack",
+  billingMonthly: "Monthly",
+  billingYearly: "Yearly",
+  billingPeriodGroup: "Billing period",
+  planChipPopular: "Most popular",
+  planChipOnePayment: "One payment",
   reachUs: "Reach us",
   footerUpdated: "Last updated 6 December 2026.",
 
   // shared tool words
   dropTitle: "Choose an audio or video file",
   dropHint: "MP3, WAV, M4A, FLAC, MP4 or WebM",
+  videoDropTitle: "Choose a video file",
+  videoDropHint: "MP4, MOV, MKV, AVI or WebM",
+  videoNote: "The video keeps its picture — the sound track gets the boost.",
   dropButton: "Choose file",
   dropChange: "Choose a different file",
   notReady: "Choose a file first",
@@ -53,7 +63,6 @@ const primary = {
   downloadWav: "Download WAV",
   downloadMp4: "Download MP4",
   downloadNote: "Rendered here in your browser — nothing is uploaded.",
-  videoNote: "The video keeps its picture — the sound track gets the boost.",
   keepOriginal: "Keep the original format (MOV, MKV, AVI, WebM)",
   containerBenefit: "Free exports MP4 — Pro keeps MOV, MKV, AVI and WebM as they are.",
   playOriginal: "Play original",
@@ -77,15 +86,15 @@ const primary = {
   trySample: "Try a sample file",
   sampleCredit: "Sample: \"Maple Leaf Rag\" played by Scott Joplin (1916 piano roll) — public domain recording.",
 
-  // paywall cards (the pricing contract's entry offer: Pro's $1 first month)
-  offerButton: "Get Pro — $1 first month",
+  // paywall cards (the pricing contract's entry offer: Pro's $2 first month)
+  offerButton: "Get Pro — $2 first month",
   offerTerms: "Then $4.99/mo. Cancel anytime.",
   offerTitle: "Your louder file is saved — Pro goes further",
-  offerBulletSize: "Files up to 2 GB — the free plan stops at 100 MB",
+  offerBulletSize: "Files up to 2 GB — the free plan stops at 500 MB",
   offerBulletContainer: "Keep MOV, MKV, AVI and WebM exactly as they are",
   offerBulletBatch: "Up to 10 files per task and 20 saved presets",
   limitSizeTitle: "This file is over the free plan's size limit",
-  limitSizeWorkaround: "Trim it under 100 MB and boost it for free.",
+  limitSizeWorkaround: "Trim it under 500 MB and boost it for free.",
   boostLevel: "Boost level",
   readoutUnit: "% volume",
   preset50: "+50 %",
@@ -147,8 +156,16 @@ const primary = {
   formSend: "Send message",
   formSending: "Sending…",
   formSent: "Message stored — thank you. We read every message and reply where a reply is useful.",
-  formError: "The message could not be stored. Write to hello@volumebooster.app instead.",
+  formError: "The message could not be stored. Write to hello@volumebooster.shop instead.",
   formHint: "Tell us what you tried to boost and what went wrong, if something did.",
+
+  // sign-in result notice (shown on /account/ after the Google redirect)
+  signinNoticeOkTitle: "You are signed in",
+  signinNoticeOkBody: "Your Google account is active. Your plan and the limits it carries show below — and the tool now runs with them.",
+  signinNoticeErrTitle: "Sign-in did not complete",
+  signinNoticeErrBody: "The sign-in was interrupted or timed out, so you are still signed out. Nothing was changed — try again below.",
+  signinNoticeRetry: "Try signing in again",
+  signinNoticeDismiss: "Dismiss",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

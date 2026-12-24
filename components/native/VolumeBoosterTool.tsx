@@ -233,7 +233,7 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
         setPhase("error");
         return;
       }
-      const maxBytes = (limits.max_file_mb || 100) * 1024 * 1024;
+      const maxBytes = (limits.max_file_mb || 500) * 1024 * 1024;
       if (file.size > maxBytes) {
         outcomeRef.current = "error";
         track("task_error", { attempt_id: attemptIdRef.current, reason: "too_large" });

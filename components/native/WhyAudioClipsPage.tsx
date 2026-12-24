@@ -51,7 +51,7 @@ export default function WhyAudioClipsPage({ content }: NativeRouteProps) {
     <>
       <SiteHeader />
       <main id="main" className="shell">
-        <article>
+        <article className="read">
         <div className="hero">
           <h1>{content.h1}</h1>
           <p className="lede">{md(content.heroText)}</p>
@@ -60,7 +60,17 @@ export default function WhyAudioClipsPage({ content }: NativeRouteProps) {
           <section key={section.id} id={section.id} className="section" aria-labelledby={`${section.id}-title`}>
             <h2 id={`${section.id}-title`}>{section.title}</h2>
             {section.body ? <p className="prose-p">{md(section.body)}</p> : null}
-            {section.id === "before-and-after" ? <MeterFigure /> : null}
+            {section.id === "what-clipping-sounds-like" ? <MeterFigure /> : null}
+            {section.steps?.length ? (
+              <ol className="steps">
+                {section.steps.map((step, index) => (
+                  <li key={step.title ?? index}>
+                    <strong>{step.title}</strong>
+                    {step.body ? <span>{md(step.body)}</span> : null}
+                  </li>
+                ))}
+              </ol>
+            ) : null}
             {section.items?.length ? (
               <ul className="point-list">
                 {section.items.map((item, index) => (

@@ -7,7 +7,7 @@ export default function TermsPage({ content }: NativeRouteProps) {
   return (
     <>
       <SiteHeader />
-      <main id="main" className="shell">
+      <main id="main" className="shell read">
         <div className="hero">
           <h1>{content.h1}</h1>
           <p className="lede">{md(content.heroText)}</p>

@@ -14,14 +14,14 @@ export default function ExtensionOrOnlinePage({ content }: NativeRouteProps) {
   return (
     <>
       <SiteHeader />
-      <main id="main" className="shell">
-        <article>
+      <main id="main" className="shell guide">
+        <article className="guide">
           <div className="top">
             <div className="hero">
               <h1>{content.h1}</h1>
             </div>
             <p className="lede">{md(content.heroText)}</p>
-            <div id="tool" className="console" data-tool="volume-booster">
+            <div id="tool" className="tool-anchor" data-tool="volume-booster">
               <VolumeBoosterTool t={t} />
             </div>
           </div>
@@ -29,6 +29,7 @@ export default function ExtensionOrOnlinePage({ content }: NativeRouteProps) {
             <section key={section.id} id={section.id} className="section" aria-labelledby={`${section.id}-title`}>
               <h2 id={`${section.id}-title`}>{section.title}</h2>
               {section.body ? <p className="prose-p">{md(section.body)}</p> : null}
+              {section.table ? <ComparisonTable table={section.table} /> : null}
               {section.id === "what-an-extension-changes" ? <ExtensionVsFileFigure /> : null}
               {section.id === "device-slider" ? <SliderVsFileTable /> : null}
               {section.items?.length ? (
@@ -70,6 +71,49 @@ export default function ExtensionOrOnlinePage({ content }: NativeRouteProps) {
       </main>
       <SiteFooter />
     </>
+  );
+}
+
+/** The approved comparison table: rows keep the source each cell was read
+ * from as a link on the option's name, so the claim has its evidence. */
+function ComparisonTable({
+  table,
+}: {
+  table: NonNullable<NativeRouteProps["content"]["sections"][number]["table"]>;
+}) {
+  return (
+    <div className="ss-scroll">
+      <table className="boost-table">
+        <caption>{table.caption}</caption>
+        <thead>
+          <tr>
+            {table.columns.map((column) => (
+              <th key={column} scope="col">
+                {column}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {table.rows.map((row) => (
+            <tr key={row.cells[0]}>
+              <th scope="row">
+                {row.sourceUrl ? (
+                  <a href={row.sourceUrl} target="_blank" rel="noopener nofollow">
+                    {row.cells[0]}
+                  </a>
+                ) : (
+                  row.cells[0]
+                )}
+              </th>
+              {row.cells.slice(1).map((cell, index) => (
+                <td key={index}>{cell}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 

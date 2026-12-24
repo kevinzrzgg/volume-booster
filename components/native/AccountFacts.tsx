@@ -25,7 +25,9 @@ const PLAN_NAMES: Record<string, string> = {
   free: "Free",
   pro: "Pro monthly",
   "pro-annual": "Pro yearly",
-  lifetime: "Lifetime",
+  studio: "Studio monthly",
+  "studio-annual": "Studio yearly",
+  "credit-pack": "Credit Pack",
 };
 
 function fmtSize(mb: number): string {
@@ -63,7 +65,7 @@ export function AccountFacts({ t }: AccountFactsProps) {
   const rows: Array<[string, string]> = [
     [t.accountPlan, PLAN_NAMES[tier] ?? tier],
     [t.accountFilesPerTask, String(limits.files_per_task ?? 1)],
-    [t.accountMaxFile, limits.max_file_mb ? fmtSize(limits.max_file_mb) : "100 MB"],
+    [t.accountMaxFile, limits.max_file_mb ? fmtSize(limits.max_file_mb) : "500 MB"],
     [t.accountExports, fmtExports(limits)],
   ];
 

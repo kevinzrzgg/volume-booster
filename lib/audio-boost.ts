@@ -8,8 +8,8 @@
 export const CEILING_LINEAR = 0.966; // ≈ -0.3 dBFS
 /** The gain above which the limiter works hard (amber on the meter). */
 export const AMBER_GAIN_PCT = 300;
-/** Largest file the free tier accepts, in bytes (100 MB — the pricing contract's free max_file_mb). */
-export const MAX_FILE_BYTES = 100 * 1024 * 1024;
+/** Largest file the free tier accepts, in bytes (500 MB — the pricing contract's free max_file_mb). */
+export const MAX_FILE_BYTES = 500 * 1024 * 1024;
 /** Slider bounds, in percent. */
 export const MIN_GAIN_PCT = 100;
 export const MAX_GAIN_PCT = 600;

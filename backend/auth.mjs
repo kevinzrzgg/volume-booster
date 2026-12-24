@@ -8,6 +8,7 @@ import { json, redirect, cookieMap, clearCookie, sha256Hex, randomHex } from "./
 import { effectiveTier, tierLimits } from "./plans.mjs";
 
 const SESSION_COOKIE = "shipsite_session";
+const SESSION_HINT_COOKIE = "shipsite_session_hint";
 const OAUTH_STATE_COOKIE = "vb_oauth_state";
 const OAUTH_NEXT_COOKIE = "vb_oauth_next";
 const SESSION_TTL_MS = 30 * 24 * 60 * 60 * 1000;
@@ -15,6 +16,15 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function sessionCookie(token) {
   return `${SESSION_COOKIE}=${token}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=${Math.floor(SESSION_TTL_MS / 1000)}`;
+}
+
+// A readable, non-authoritative marker that a session was stored, so the
+// header's AccountArea asks /api/auth/me right after the sign-in redirect
+// instead of assuming signed-out (owner, 2026-12-24: after Google returned,
+// nothing showed the visitor was signed in). Carries no token itself; the
+// session is still proven by the HttpOnly cookie server-side.
+function sessionHintCookie() {
+  return `${SESSION_HINT_COOKIE}=1; Secure; SameSite=Lax; Path=/; Max-Age=${Math.floor(SESSION_TTL_MS / 1000)}`;
 }
 
 // The page to send the visitor back to: one path of this site, or null.
@@ -163,6 +173,7 @@ async function googleCallback(request, env, url) {
   const next = keptPath(decodeURIComponent(cookies[OAUTH_NEXT_COOKIE] ?? "")) ?? "/account/?signedin=1";
   return redirect(next, [
     sessionCookie(token),
+    sessionHintCookie(),
     clearCookie(OAUTH_STATE_COOKIE),
     clearCookie(OAUTH_NEXT_COOKIE),
   ]);
@@ -210,9 +221,9 @@ async function logout(request, env) {
       /* the cookie is cleared regardless */
     }
   }
-  const cleared = clearCookie(SESSION_COOKIE);
-  if (request.method === "GET") return redirect("/", [cleared]);
-  return json({ ok: true }, 200, [cleared]);
+  const cleared = [clearCookie(SESSION_COOKIE), clearCookie(SESSION_HINT_COOKIE)];
+  if (request.method === "GET") return redirect("/", cleared);
+  return json({ ok: true }, 200, cleared);
 }
 
 export async function handleAuthRoutes(request, env) {

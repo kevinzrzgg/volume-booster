@@ -19,7 +19,7 @@ export default function MakeAudioLouderPage({ content }: NativeRouteProps) {
   return (
     <>
       <SiteHeader />
-      <main id="main" className="shell">
+      <main id="main" className="shell guide">
         <article>
           <div className="top">
             <div className="hero">
@@ -85,9 +85,9 @@ export default function MakeAudioLouderPage({ content }: NativeRouteProps) {
                     </tbody>
                   </table>
                 ) : null}
-                {section.id === "how-to" && section.items?.length ? (
+                {section.steps?.length ? (
                   <ol className="steps">
-                    {section.items.map((step, index) => (
+                    {section.steps.map((step, index) => (
                       <li key={step.title ?? index}>
                         <strong>{step.title}</strong>
                         {step.body ? <span>{md(step.body)}</span> : null}

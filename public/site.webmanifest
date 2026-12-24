@@ -4,8 +4,8 @@
   "description": "Free online volume booster that runs in your browser: make audio and video files louder without clipping, with no upload, no install and no sign-up.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#14110d",
-  "theme_color": "#14110d",
+  "background_color": "#0d1417",
+  "theme_color": "#0d1417",
   "icons": [
     {
       "src": "/favicon.svg",

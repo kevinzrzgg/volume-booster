@@ -43,7 +43,9 @@ export function SiteHeader({
     id === "free" ? t.planNameFree
       : id === "pro" ? t.planNamePro
       : id === "pro-annual" ? t.planNameProYearly
-      : id === "lifetime" ? t.planNameLifetime
+      : id === "studio" ? t.planNameStudio
+      : id === "studio-annual" ? t.planNameStudioYearly
+      : id === "credit-pack" ? t.planNameCreditPack
       : id.charAt(0).toUpperCase() + id.slice(1);
 
   return (
@@ -135,7 +137,7 @@ export function SiteFooter({ config = siteConfig }: { config?: SiteConfig }) {
             <h2 className="foot-title">{t.reachUs}</h2>
             <ul>
               <li>
-                <a href={`mailto:${email}`}>{email}</a>
+                {email ? <a href={`mailto:${email}`}>{email}</a> : null}
               </li>
             </ul>
           </div>

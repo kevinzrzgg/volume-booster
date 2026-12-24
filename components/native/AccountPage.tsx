@@ -2,6 +2,7 @@ import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { md } from "@/components/site/md";
 import { AccountArea } from "@/components/AccountArea";
 import { AccountFacts } from "./AccountFacts";
+import { SignInNotice } from "./SignInNotice";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 
@@ -12,7 +13,9 @@ const PLAN_NAMES: Record<string, string> = {
   free: "Free",
   pro: "Pro monthly",
   "pro-annual": "Pro yearly",
-  lifetime: "Lifetime",
+  studio: "Studio monthly",
+  "studio-annual": "Studio yearly",
+  "credit-pack": "Credit Pack",
 };
 
 export default function AccountPage({ content, config }: NativeRouteProps) {
@@ -20,22 +23,24 @@ export default function AccountPage({ content, config }: NativeRouteProps) {
   return (
     <>
       <SiteHeader />
-      <main id="main" className="shell">
+      <main id="main" className="shell read">
         <div className="hero">
           <h1>{content.h1}</h1>
           <p className="lede">{md(content.heroText)}</p>
+          <SignInNotice t={t} />
         </div>
 
         <section className="section account-section" id="account-state" aria-labelledby="account-state-title">
           <h2 id="account-state-title">Your account</h2>
-          <AccountArea layout="list" className="account-area" planName={PLAN_NAMES} />
-          <p className="plan-note account-portal-note">
-            <a href="/api/pay/portal" data-shipsite-billing-portal>
-              Manage or cancel your plan
-            </a>{" "}
-            — sign in with Google, and the payment provider&rsquo;s billing portal opens where you can cancel; the plan then runs to the end of the period already paid for.
-          </p>
-          <AccountFacts t={t} />
+          <div className="account-grid">
+            <div className="account-side">
+              <AccountArea layout="list" className="account-area" planName={PLAN_NAMES} />
+              <p className="plan-note">
+                Cancel any time: <strong>Manage subscription</strong> in your account ends the plan, which then runs to the end of the period already paid for.
+              </p>
+            </div>
+            <AccountFacts t={t} />
+          </div>
         </section>
 
         {content.sections.map((section) => (
