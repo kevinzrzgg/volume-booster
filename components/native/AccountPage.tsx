@@ -12,7 +12,9 @@ const PLAN_NAMES: Record<string, string> = {
   free: "Free",
   pro: "Pro monthly",
   "pro-annual": "Pro yearly",
-  lifetime: "Lifetime",
+  studio: "Studio monthly",
+  "studio-annual": "Studio yearly",
+  credits: "Credit pack (30 days)",
 };
 
 export default function AccountPage({ content, config }: NativeRouteProps) {

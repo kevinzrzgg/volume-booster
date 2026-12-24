@@ -89,7 +89,7 @@
     },
     {
       "question": "What does the paid plan add?",
-      "answer": "The free tier covers one file at a time with no usage cap. The Pro plan handles up to 10 files per task and files up to 2 GB, keeps original video containers, and starts at $1 for your first month. The one-time Lifetime license takes 25 files per task and files up to 5 GB, with no subscription to manage."
+      "answer": "The free tier covers one file at a time with no usage cap. The Pro plan handles up to 10 files per task and files up to 2 GB, keeps original video containers, and starts at $2 for your first month. Studio takes 25 files per task and files up to 5 GB — as a monthly or yearly subscription, or as a one-time Credit pack that runs 30 days and never renews."
     },
     {
       "question": "Can I even out loudness instead of just making it louder?",
@@ -151,7 +151,7 @@
             "name": "What does the paid plan add?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The free tier covers one file at a time with no usage cap. The Pro plan handles up to 10 files per task and files up to 2 GB, keeps original video containers, and starts at $1 for your first month."
+              "text": "The free tier covers one file at a time with no usage cap. The Pro plan handles up to 10 files per task and files up to 2 GB, keeps original video containers, and starts at $2 for your first month."
             }
           }
         ]

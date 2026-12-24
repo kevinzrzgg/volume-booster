@@ -233,12 +233,25 @@ async function planAnswer(request, env) {
 async function statusAnswer(env) {
   const keys = keysFor(env);
   const mode = keys ? keys.mode : modeFor(env);
-  return json({
+  const products = await productsFor(env, mode);
+  // The funnel's inline negotiation reads this header off the status answer;
+  // without it every "Get Pro" click falls back to a native navigation that a
+  // redirect:"error" fetch turns into "Purchases are temporarily unavailable".
+  const body = JSON.stringify({
     keysBound: Boolean(keys),
     mode,
     project: String(env.SHIPSITE_PROJECT_ID ?? ""),
     store: storeId(env),
-    products: await productsFor(env, mode),
+    products,
+    checkoutReady: Boolean(keys) && products.length > 0,
+  });
+  return new Response(body, {
+    status: 200,
+    headers: {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store",
+      "x-shipsite-checkout": "inline-v1",
+    },
   });
 }
 
@@ -248,8 +261,17 @@ async function statusAnswer(env) {
 async function checkout(request, env, url) {
   if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405);
   const session = await getSession(request, env);
+  // lib/shipsite-funnel.js drives the checkout control: it fetches this route
+  // with redirect: "error" and reads { redirect } from the JSON body, so a 302
+  // (sign-in or success) throws on it and the page reports "Purchases are
+  // temporarily unavailable". An inline caller must get JSON with an absolute
+  // https redirect; everyone else keeps the plain 302s.
+  const wantsInline = request.headers.get("x-shipsite-checkout") === "inline-v1";
   if (!session) {
-    return redirect("/account/?next=" + encodeURIComponent(url.pathname + url.search));
+    const next = "/account/?next=" + encodeURIComponent(url.pathname + url.search);
+    await recordCheckoutError(env, request, "sign_in_required");
+    if (wantsInline) return json({ redirect: new URL(next, url.origin).href }, 200);
+    return redirect(next);
   }
   const keys = keysFor(env);
   if (!keys) return json({ error: "payment_not_connected" }, 503);
@@ -347,6 +369,7 @@ async function checkout(request, env, url) {
   if (isProbe(request)) props.probe = 1;
   if (keys.mode === "test") props.test = true;
   await writeEvent(env, "checkout_started", props);
+  if (wantsInline) return json({ redirect: checkoutUrl }, 200);
   return redirect(checkoutUrl);
 }
 

@@ -509,6 +509,13 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
           >
             <p className="drop-title">{fileName || t.dropTitle}</p>
             <p className="drop-hint">{decoded ? (fileKind === "video" ? t.videoNote : t.dropHint) : t.dropHint}</p>
+            <button type="button" className="file-button" onClick={() => fileInputRef.current?.click()}>
+              {decoded ? t.dropChange : t.dropButton}
+            </button>
+            {/* The native picker stays in the tree for tests and keyboard use
+                but out of sight: its Choose/No-file-chosen captions follow the
+                browser locale (the owner saw Chinese here), so nothing visible
+                may come from it. The filename is shown in drop-title above. */}
             <input
               ref={fileInputRef}
               id="source"
@@ -516,8 +523,9 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
               data-tool-input="source"
               type="file"
               accept="audio/*,video/*"
-              className="file-input"
-              aria-label={decoded ? t.dropChange : t.dropButton}
+              className="visually-hidden"
+              tabIndex={-1}
+              aria-hidden="true"
               onChange={(e) => {
                 const f = e.target.files?.[0];
                 if (f) void decode(f);

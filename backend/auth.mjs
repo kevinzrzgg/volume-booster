@@ -8,6 +8,11 @@ import { json, redirect, cookieMap, clearCookie, sha256Hex, randomHex } from "./
 import { effectiveTier, tierLimits } from "./plans.mjs";
 
 const SESSION_COOKIE = "shipsite_session";
+// The readable hint the header's AccountArea uses to decide whether to ask
+// /api/auth/me (owner-accounts.md, sign-in). Without it the header would stay
+// on "Sign in" after a successful Google callback, because the session cookie
+// itself is HttpOnly and no page-side code could see it.
+const HINT_COOKIE = "shipsite_session_hint";
 const OAUTH_STATE_COOKIE = "vb_oauth_state";
 const OAUTH_NEXT_COOKIE = "vb_oauth_next";
 const SESSION_TTL_MS = 30 * 24 * 60 * 60 * 1000;
@@ -15,6 +20,10 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function sessionCookie(token) {
   return `${SESSION_COOKIE}=${token}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=${Math.floor(SESSION_TTL_MS / 1000)}`;
+}
+
+function hintCookie() {
+  return `${HINT_COOKIE}=1; Secure; SameSite=Lax; Path=/; Max-Age=${Math.floor(SESSION_TTL_MS / 1000)}`;
 }
 
 // The page to send the visitor back to: one path of this site, or null.
@@ -163,6 +172,7 @@ async function googleCallback(request, env, url) {
   const next = keptPath(decodeURIComponent(cookies[OAUTH_NEXT_COOKIE] ?? "")) ?? "/account/?signedin=1";
   return redirect(next, [
     sessionCookie(token),
+    hintCookie(),
     clearCookie(OAUTH_STATE_COOKIE),
     clearCookie(OAUTH_NEXT_COOKIE),
   ]);
@@ -172,7 +182,9 @@ async function me(request, env) {
   if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405);
   const anonymous = { signedIn: false, plan: "free", limits: tierLimits("free") };
   const session = await getSession(request, env);
-  if (!session) return json(anonymous);
+  // 401 without a session is the contract AccountArea codes against: it is the
+  // signal to clear a stale shipsite_session_hint cookie.
+  if (!session) return json(anonymous, 401);
   let user = null;
   try {
     user = await env.DB.prepare("SELECT email, name, picture FROM shipsite_users WHERE google_sub = ?")
@@ -210,9 +222,9 @@ async function logout(request, env) {
       /* the cookie is cleared regardless */
     }
   }
-  const cleared = clearCookie(SESSION_COOKIE);
-  if (request.method === "GET") return redirect("/", [cleared]);
-  return json({ ok: true }, 200, [cleared]);
+  const cleared = [clearCookie(SESSION_COOKIE), clearCookie(HINT_COOKIE)];
+  if (request.method === "GET") return redirect("/", cleared);
+  return json({ ok: true }, 200, cleared);
 }
 
 export async function handleAuthRoutes(request, env) {

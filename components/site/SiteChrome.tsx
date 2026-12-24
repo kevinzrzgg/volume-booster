@@ -43,7 +43,9 @@ export function SiteHeader({
     id === "free" ? t.planNameFree
       : id === "pro" ? t.planNamePro
       : id === "pro-annual" ? t.planNameProYearly
-      : id === "lifetime" ? t.planNameLifetime
+      : id === "studio" ? t.planNameStudio
+      : id === "studio-annual" ? t.planNameStudioYearly
+      : id === "credits" ? t.planNameCredits
       : id.charAt(0).toUpperCase() + id.slice(1);
 
   return (

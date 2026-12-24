@@ -1,7 +1,7 @@
 "use client";
 
 // The paywall cards both tools share, wired to the pricing contract's entry
-// offer (Pro's $1 first month) and to the plan answer the Worker serves.
+// offer (Pro's $2 first month) and to the plan answer the Worker serves.
 // Limits and prices come from GET /api/pay/plan; the free limits are the
 // fallback while the Worker is unreachable (the tool stays free-first).
 
@@ -51,14 +51,14 @@ export function usePlanLimits(): PlanInfo {
   return info;
 }
 
-/** The contract's entry offer: Pro's $1 first month, straight to its checkout. */
+/** The contract's entry offer: Pro's $2 first month, straight to its checkout. */
 export function entryOffer(t: UiStrings): PaywallOffer {
   return {
-    id: "pro-first-month-1",
+    id: "pro-first-month-2",
     tierId: "pro",
     button: t.offerButton,
     terms: t.offerTerms,
-    href: "/api/pay/checkout?plan=pro&offer=pro-first-month-1",
+    href: "/api/pay/checkout?plan=pro&offer=pro-first-month-2",
   };
 }
 

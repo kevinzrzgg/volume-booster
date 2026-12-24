@@ -108,6 +108,8 @@ export function useAccount(): Account {
 
 export type AccountAreaLabels = {
   signIn: string;
+  /** Shown in place of "Sign in" while the session is being read — the state a visitor returning from Google sees. */
+  signingIn: string;
   comingSoon: string;
   signOut: string;
   manage: string;
@@ -119,7 +121,7 @@ export type AccountAreaLabels = {
 };
 
 const ENGLISH: AccountAreaLabels = {
-  signIn: "Sign in", comingSoon: "Sign-in coming soon", signOut: "Sign out", manage: "Manage subscription", upgrade: "Upgrade",
+  signIn: "Sign in", signingIn: "Signing in…", comingSoon: "Sign-in coming soon", signOut: "Sign out", manage: "Manage subscription", upgrade: "Upgrade",
   account: "Account", plan: (name) => `Plan: ${name}`,
 };
 
@@ -174,7 +176,11 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
   const words = { ...ENGLISH, ...labels };
   const [open, setOpen] = useState(false);
   const [here, setHere] = useState("/");
-  const menuId = useId();
+  // A readable session-hint cookie means the visitor has just come back from
+  // Google (or carries a live session): show "Signing in…" while /api/auth/me
+  // answers, so a successful sign-in is visible the moment the page lands.
+  const [expecting, setExpecting] = useState(false);
+  useEffect(() => { if (hasSessionHint()) setExpecting(true); }, []);  const menuId = useId();
   const root = useRef<HTMLDivElement | null>(null);
   useEffect(() => { setHere(`${window.location.pathname}${window.location.search}`); }, []);
   useEffect(() => {
@@ -193,7 +199,7 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
       <div ref={root} className={className} data-shipsite-account="signed-out" style={layout === "list" ? look.list : look.area}>
         {ready
           ? <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
-          : <button type="button" disabled data-shipsite-google-login="true" style={{ ...look.signIn, ...look.disabled }}>{account.status === "loading" ? words.signIn : words.comingSoon}</button>}
+          : <button type="button" disabled data-shipsite-google-login="true" style={{ ...look.signIn, ...look.disabled }}>{account.status === "loading" ? (expecting ? words.signingIn : words.signIn) : words.comingSoon}</button>}
       </div>
     );
   }

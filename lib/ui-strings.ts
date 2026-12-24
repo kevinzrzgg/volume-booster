@@ -21,7 +21,9 @@ const primary = {
   planNameFree: "Free",
   planNamePro: "Pro",
   planNameProYearly: "Pro (yearly)",
-  planNameLifetime: "Lifetime",
+  planNameStudio: "Studio",
+  planNameStudioYearly: "Studio (yearly)",
+  planNameCredits: "Credit pack",
   reachUs: "Reach us",
   footerUpdated: "Last updated 6 December 2026.",
 
@@ -77,8 +79,8 @@ const primary = {
   trySample: "Try a sample file",
   sampleCredit: "Sample: \"Maple Leaf Rag\" played by Scott Joplin (1916 piano roll) — public domain recording.",
 
-  // paywall cards (the pricing contract's entry offer: Pro's $1 first month)
-  offerButton: "Get Pro — $1 first month",
+  // paywall cards (the pricing contract's entry offer: Pro's $2 first month)
+  offerButton: "Get Pro — $2 first month",
   offerTerms: "Then $4.99/mo. Cancel anytime.",
   offerTitle: "Your louder file is saved — Pro goes further",
   offerBulletSize: "Files up to 2 GB — the free plan stops at 100 MB",
