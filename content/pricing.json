@@ -5,7 +5,7 @@
   "heroText": "The free tool covers one file at a time. These plans are for people who fix recordings regularly: batches of files, larger ones, and original video formats kept as they are.",
   "ctas": [
     {
-      "label": "Get Pro — $2 first month",
+      "label": "Get Pro",
       "href": "/api/pay/checkout?plan=pro&offer=pro-first-month-2&moment=pricing",
       "primary": true,
       "action": "checkout",
@@ -27,8 +27,8 @@
       "body": "Free stays free with no sign-up. Pro and Studio are subscriptions with monthly or yearly billing — switch on each card. The Credit Pack is a single payment. Every paid plan runs in the same browser tool you already tried: nothing uploads, nothing installs.",
       "items": [
         {
-          "title": "Pro — $2 for your first month, then $4.99/mo",
-          "body": "For regular users. Up to 10 files per task, files up to 2 GB, MP3 and MP4 export plus original containers for MOV/MKV/AVI/WebM video, and 20 saved presets. The $2 first month is for new customers; after that $4.99/mo, cancel anytime."
+          "title": "Pro — first month at the intro price, then $4.99/mo",
+          "body": "For regular users. Up to 10 files per task, files up to 2 GB, MP3 and MP4 export plus original containers for MOV/MKV/AVI/WebM video, and 20 saved presets. The first-month price is for new customers only; after that the standard monthly rate applies, cancel anytime."
         },
         {
           "title": "Studio — $9.99/mo, or $99 a year",
@@ -49,7 +49,7 @@
         "columns": ["Free", "Pro", "Studio", "Credit Pack"],
         "rows": [
           {
-            "cells": ["Price", "$0", "$4.99/mo ($2 first month) · $39/yr", "$9.99/mo · $99/yr", "$19.95 once"],
+            "cells": ["Price", "$0", "Intro price first month, then $4.99/mo · $39/yr", "$9.99/mo · $99/yr", "$19.95 once"],
             "status": "working",
             "recordKey": "price-row",
             "observedAt": "2026-12-24"
@@ -90,8 +90,8 @@
     },
     {
       "id": "intro-offer",
-      "title": "How the $2 first month works",
-      "body": "Checkout applies the first-month price automatically for new customers: you pay $2 today and $4.99/mo from the second month. The offer is once per customer — cancel before the month ends and you are not charged again. Yearly billing skips the intro price and instead bills $39 a year, about $3.25/mo — 35% less than paying monthly."
+      "title": "How the first-month price works",
+      "body": "Checkout applies the first-month price automatically for new customers: the intro price is what you pay today, and $4.99/mo starts from the second month. The offer is once per customer — cancel before the month ends and you are not charged again. Yearly billing skips the intro price and instead bills $39 a year, about $3.25/mo — 35% less than paying monthly."
     },
     {
       "id": "cancel",

@@ -41,7 +41,6 @@ const CARDS: readonly PricingCard[] = [
     features: [
       "10 files per task",
       "Files up to 2 GB",
-      "MP3, WAV audio and MP4 video export",
       "Original video containers kept — MOV, MKV, AVI, WebM",
       "20 saved presets",
     ],
@@ -51,7 +50,7 @@ const CARDS: readonly PricingCard[] = [
         was: "$4.99",
         period: "first month",
         terms: "Then $4.99/mo. Cancel anytime. New customers only.",
-        button: "Get Pro — $2 first month",
+        button: "Get Pro",
         href: "/api/pay/checkout?plan=pro&offer=pro-first-month-2&moment=pricing",
         plan: "pro",
         offer: "pro-first-month-2",
@@ -188,9 +187,6 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                   </div>
                 ) : null}
                 <p className="lede plans-lede">{md(content.heroText)}</p>
-                <p className="plan-note">
-                  Checkout opens on a hosted payment page after you sign in with Google; card details never reach this site.
-                </p>
                 <p className="plan-note">
                   <a href="/account/" data-shipsite-restore-purchase>
                     Already bought a plan? Sign in to restore it.
