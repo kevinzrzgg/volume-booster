@@ -88,6 +88,57 @@ async function couponIdFor(env, mode) {
   }
 }
 
+// The $2.99-off first-month coupon is created once per mode and reused. The
+// SDK has no list/get for coupons (only create/update/deactivate), so the id
+// is persisted in sell_config (coupon_test / coupon_live) and the creation
+// carries a deterministic idempotency key: a retry after a timeout or crash
+// returns the first coupon instead of minting a second one.
+async function ensureIntroCoupon(env, client, tier, mode, productId) {
+  if (!env.DB || !productId || !tier.intro) return null;
+  const amountOff = Math.round((tier.price_usd - tier.intro.price_usd) * 100) / 100;
+  const store = storeId(env);
+  if (!(amountOff > 0) || !store) return null;
+  const idempotencyKey =
+    "intro-coupon-" +
+    (await sha256Hex([store, mode, String(env.SHIPSITE_PROJECT_ID ?? ""), tier.tier_id, amountOff.toFixed(2)].join("|"))).slice(0, 40);
+  try {
+    const created = await client.coupons.create(
+      {
+        storeId: store,
+        name: (`${tier.tier_id} first month $` + tier.intro.price_usd.toFixed(2)).slice(0, 64),
+        discount: { type: "fixed_amount", amountOff: { USD: amountOff.toFixed(2) } },
+        duration: "once",
+        productIds: [productId],
+      },
+      { idempotencyKey }
+    );
+    const couponId = created?.coupon?.id ?? created?.couponId ?? created?.id ?? "";
+    if (!couponId) return null;
+    try {
+      await env.DB.prepare("INSERT OR REPLACE INTO sell_config (key, value, updated_at) VALUES (?, ?, ?)")
+        .bind("coupon_" + mode, String(couponId), Date.now())
+        .run();
+    } catch {
+      /* the coupon exists and the idempotency key recovers it on the next checkout */
+    }
+    return String(couponId);
+  } catch {
+    return null;
+  }
+}
+
+// A stored id the provider no longer accepts (deactivated, another store's)
+// is forgotten so the next attempt creates a fresh coupon under the same
+// deterministic idempotency key.
+async function forgetCoupon(env, mode) {
+  if (!env.DB) return;
+  try {
+    await env.DB.prepare("DELETE FROM sell_config WHERE key = ?").bind("coupon_" + mode).run();
+  } catch {
+    /* nothing to forget */
+  }
+}
+
 // The intro coupon is for first-time buyers only; enforced here, server-side.
 async function hasPaidBefore(env, sub) {
   if (!env.DB) return true;
@@ -194,8 +245,8 @@ async function recordCheckoutError(env, request, reason, err) {
   await writeEvent(env, "checkout_error", props);
 }
 
-// First-month coupon is optional. A missing id, a thrown rejection, or an
-// error envelope when couponId is set retries once at the plan price.
+// A provider answer that carries an error envelope or no session must never
+// be treated as an opened checkout.
 function checkoutFailed(result) {
   if (result == null) return true;
   if (typeof result !== "object") return true;
@@ -205,33 +256,49 @@ function checkoutFailed(result) {
   return !url || !id;
 }
 
+// One attempt, never a silent retry at the plan price: when the coupon the
+// buyer was shown does not apply, the checkout fails loudly instead of
+// charging more than the page advertises.
 async function openCheckout(client, sessionBody, couponId) {
-  if (!couponId) return client.checkout.anonymous.create(sessionBody);
-  const withCoupon = { ...sessionBody, couponId };
-  let couponError = null;
+  const body = couponId ? { ...sessionBody, couponId } : sessionBody;
+  let result;
   try {
-    const first = await client.checkout.anonymous.create(withCoupon);
-    if (!checkoutFailed(first)) return first;
-    couponError = first;
+    result = await client.checkout.anonymous.create(body);
   } catch (err) {
-    // Provider rejected the coupon (missing, expired, test-mode id on a live
-    // store, or not valid for this product). One retry at the plan price
-    // still opens hosted checkout.
-    couponError = err;
-  }
-  try {
-    const second = await client.checkout.anonymous.create(sessionBody);
-    if (checkoutFailed(second)) {
-      const err = new Error("checkout_failed");
-      err.couponError = couponError;
-      err.providerResult = second;
-      throw err;
-    }
-    return second;
-  } catch (err) {
-    if (!err.couponError) err.couponError = couponError;
+    if (couponId) err.couponError = err;
     throw err;
   }
+  if (checkoutFailed(result)) {
+    const err = new Error("checkout_failed");
+    err.providerResult = result;
+    if (couponId) err.couponError = result;
+    throw err;
+  }
+  return result;
+}
+
+// Hosted checkout for a first-month intro buyer. The coupon is mandatory: a
+// missing stored id, a failed creation or a provider rejection fails the
+// checkout (never falls back to the full plan price). The one recovery
+// attempt allowed is a stored coupon id the provider no longer accepts:
+// forget it, create a fresh coupon, retry — still only with a coupon.
+async function openIntroCheckout(env, client, sessionBody, tier, mode, productId) {
+  let couponId = await couponIdFor(env, mode);
+  let err = null;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    if (!couponId) {
+      couponId = await ensureIntroCoupon(env, client, tier, mode, productId);
+      if (!couponId) return { fail: true, err };
+    }
+    try {
+      return { couponId, result: await openCheckout(client, sessionBody, couponId) };
+    } catch (e) {
+      err = e;
+      await forgetCoupon(env, mode);
+      couponId = null;
+    }
+  }
+  return { fail: true, err };
 }
 
 // The checkout asked this browser to sign in first — the "sign-in request"
@@ -365,12 +432,11 @@ async function checkout(request, env, url) {
   const from = keptPath(url.searchParams.get("from") ?? "") ?? refererPath(request, url.origin) ?? "/";
   const orderId = "ord_" + randomHex(12);
 
+  // A first-month intro is applied only when the coupon is actually attached
+  // to this session: offerId (and so the stored order amount) follows the
+  // coupon, never the advertised price alone.
+  const firstMonthIntro = Boolean(tier.intro) && !(await hasPaidBefore(env, session.sub));
   let offerId = "";
-  let couponId = null;
-  if (tier.intro && !(await hasPaidBefore(env, session.sub))) {
-    couponId = await couponIdFor(env, keys.mode);
-    if (couponId) offerId = ENTRY_OFFER.id;
-  }
 
   const metadata = {
     shipsite_plan: planId,
@@ -396,17 +462,29 @@ async function checkout(request, env, url) {
   };
   let result;
   try {
-    result = await openCheckout(client, sessionBody, couponId);
+    if (firstMonthIntro) {
+      // The intro coupon is mandatory here: no id, a failed creation or a
+      // provider rejection must never open a checkout at the full plan price.
+      const intro = await openIntroCheckout(env, client, sessionBody, tier, keys.mode, product);
+      if (intro.fail) {
+        await recordCheckoutError(env, request, "coupon_unavailable", intro.err);
+        return checkoutFailedRedirect("coupon_unavailable");
+      }
+      result = intro.result;
+      offerId = ENTRY_OFFER.id;
+    } else {
+      result = await openCheckout(client, sessionBody, null);
+    }
   } catch (err) {
     const networkish = err?.name === "AbortError" || /network|timeout|abort|fetch/i.test(String(err?.message ?? ""));
     const detail = err?.providerResult ?? err?.couponError ?? err;
-    await recordCheckoutError(env, request, networkish ? "timeout_or_network" : couponId ? "coupon_rejected" : "other", detail);
+    await recordCheckoutError(env, request, networkish ? "timeout_or_network" : "other", detail);
     return checkoutFailedRedirect("checkout_failed");
   }
   const checkoutId = result?.sessionId ?? "";
   const checkoutUrl = result?.checkoutUrl ?? "";
   if (!checkoutId || !checkoutUrl) {
-    await recordCheckoutError(env, request, couponId ? "coupon_rejected" : "other", result);
+    await recordCheckoutError(env, request, "other", result);
     return checkoutFailedRedirect("checkout_failed");
   }
 

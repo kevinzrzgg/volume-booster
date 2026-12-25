@@ -8,6 +8,8 @@ const MESSAGES: Record<string, string> = {
   unknown_plan: "That plan is not available. Choose Free, Pro, Studio or Credit Pack and try again.",
   product_missing: "Purchases are temporarily unavailable. You can stay here and try again later.",
   checkout_failed: "Checkout could not open. Nothing was charged. Try Get Pro again in a moment.",
+  coupon_unavailable:
+    "The $2 first-month offer is temporarily unavailable; you would be charged $4.99/mo. Nothing was charged — please try again later.",
   storage_failed: "Checkout could not open. Nothing was charged. Try again in a moment.",
 };
 
