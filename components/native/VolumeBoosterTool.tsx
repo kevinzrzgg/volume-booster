@@ -623,6 +623,26 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
           <div className="actions-row">
             <button
               type="button"
+              className="btn btn-ghost"
+              data-playing={playing === "original" || undefined}
+              disabled={!canPlay}
+              aria-disabled={!canPlay || undefined}
+              onClick={() => (playing === "original" ? stopPlayback() : play("original"))}
+            >
+              {playing === "original" ? `${t.pause} — ${t.playOriginal}` : t.playOriginal}
+            </button>
+            <button
+              type="button"
+              className="btn btn-ghost"
+              data-playing={playing === "boosted" || undefined}
+              disabled={!canPlay}
+              aria-disabled={!canPlay || undefined}
+              onClick={() => (playing === "boosted" ? stopPlayback() : play("boosted"))}
+            >
+              {playing === "boosted" ? `${t.pause} — ${t.playBoosted}` : t.playBoosted}
+            </button>
+            <button
+              type="button"
               className="btn btn-primary"
               data-tool-primary="download"
               data-jtbd-action=""
@@ -647,11 +667,17 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
                     ? t.prepare
                     : t.notReady}
             </button>
-            {decoded && !videoOnly && (
-              <button type="button" className="btn btn-ghost" onClick={() => void download(fileKind === "video" ? "mp3" : "wav")}>
-                {fileKind === "video" ? t.downloadMp3 : t.downloadWav}
-              </button>
-            )}
+            <button
+              type="button"
+              className="btn btn-ghost"
+              disabled={!decoded || videoOnly}
+              aria-disabled={!decoded || videoOnly || undefined}
+              onClick={() => {
+                if (decoded && !videoOnly) void download(fileKind === "video" ? "mp3" : "wav");
+              }}
+            >
+              {fileKind === "video" ? t.downloadMp3 : t.downloadWav}
+            </button>
           </div>
           {decoded && fileKind === "video" ? (
             paid && limits.keep_original_video_container ? (
@@ -686,26 +712,6 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
             <p className="sample-credit" data-shipsite-example-credit="">
               {t.sampleCredit}
             </p>
-            <div className="ab-row">
-              <button
-                type="button"
-                className="btn btn-ghost"
-                data-playing={playing === "original" || undefined}
-                aria-disabled={!canPlay || undefined}
-                onClick={() => (canPlay ? (playing === "original" ? stopPlayback() : play("original")) : undefined)}
-              >
-                {playing === "original" ? `${t.pause} — ${t.playOriginal}` : t.playOriginal}
-              </button>
-              <button
-                type="button"
-                className="btn btn-ghost"
-                data-playing={playing === "boosted" || undefined}
-                aria-disabled={!canPlay || undefined}
-                onClick={() => (canPlay ? (playing === "boosted" ? stopPlayback() : play("boosted")) : undefined)}
-              >
-                {playing === "boosted" ? `${t.pause} — ${t.playBoosted}` : t.playBoosted}
-              </button>
-            </div>
             <p className="foot-line">{t.footLine}</p>
           </div>
         )}

@@ -111,7 +111,7 @@ const primary = {
   abOriginal: "Original",
   abBoosted: "Boosted",
   exportOriginal: "Export original format",
-  limitFilesTitle: "One file per task on the free plan",
+  limitFilesTitle: "1 source file per task on the free plan — save it as MP3 and WAV",
   limitFilesWorkaround: "Boost files one at a time free — Pro boosts 10 per task.",
   limitContainerTitle: "Original video format is a Pro export",
   limitContainerWorkaround: "MP4 is the free export — Pro keeps MOV, MKV, AVI and WebM as they are.",

@@ -6,8 +6,12 @@ const OPENING = "Opening checkout…";
 const UNAVAILABLE = "Purchases are temporarily unavailable. You can stay here and try again later.";
 const CJK = /[\u4e00-\u9fff]/;
 
-/** English only. The selling funnel keys its checkout notice off document
- *  language or the browser language; this site never follows either. */
+/**
+ * This site is English only. Two platform scripts still key visitor text off
+ * document language or the browser language (the checkout notice, the file
+ * check). Force English on the document, and replace any Chinese that lands
+ * in the checkout notice — never wipe other text, which would blank a page.
+ */
 export function EnglishLock() {
   useLayoutEffect(() => {
     const english = () => {
@@ -20,7 +24,13 @@ export function EnglishLock() {
     };
     english();
     const observer = new MutationObserver(english);
-    observer.observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+    observer.observe(document.documentElement, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+      attributes: true,
+      attributeFilter: ["lang"],
+    });
     return () => observer.disconnect();
   }, []);
   return null;

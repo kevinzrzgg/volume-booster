@@ -2,6 +2,7 @@ import { Faq } from "@/components/Layout";
 import { md } from "@/components/site/md";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { CheckoutNotice } from "./CheckoutNotice";
 
 import type { NativeRouteProps } from "./registry";
 import type { PricingCard } from "./PricingCards";
@@ -26,7 +27,7 @@ const CARDS: readonly PricingCard[] = [
     period: "forever",
     terms: "No sign-up. Nothing uploads — it runs in this browser.",
     features: [
-      "1 file per task",
+      "1 source file per task — save it as MP3 and WAV",
       "Files up to 500 MB",
       "MP3, WAV audio and MP4 video export",
       "Nothing leaves your device",
@@ -147,6 +148,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
     <>
       <SiteHeader />
       <main id="main" className="shell">
+        <CheckoutNotice />
         <div className="hero pricing-hero">
           <h1>{content.h1}</h1>
           {content.ctas.length ? (

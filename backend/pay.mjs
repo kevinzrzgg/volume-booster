@@ -334,6 +334,13 @@ async function statusAnswer(env) {
 // consent option and the site has no email provider, so nothing is ever sent:
 // expiry comes only from the provider's own checkout.expired event, never
 // inferred from an unpaid open session (contract line 224).
+// A signed-in visitor who clicked Get Pro (or any plan) must land on an English
+// page, never a raw JSON error. The pricing page reads ?checkout=error.
+function checkoutFailedRedirect(reason) {
+  const code = String(reason ?? "checkout_failed").replace(/[^a-z0-9_]/gi, "").slice(0, 40) || "checkout_failed";
+  return redirect("/pricing/?checkout=error&reason=" + encodeURIComponent(code));
+}
+
 async function checkout(request, env, url) {
   if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405);
   const session = await getSession(request, env);
@@ -344,15 +351,15 @@ async function checkout(request, env, url) {
     return redirect("/account/?next=" + encodeURIComponent(url.pathname + url.search));
   }
   const keys = keysFor(env);
-  if (!keys) return json({ error: "payment_not_connected" }, 503);
+  if (!keys) return checkoutFailedRedirect("payment_not_connected");
   const planId = url.searchParams.get("plan") ?? "";
   const tier = TIERS[planId];
   if (!tier || !tier.price_usd) {
     await recordCheckoutError(env, request, "invalid_plan");
-    return json({ error: "unknown_plan" }, 400);
+    return checkoutFailedRedirect("unknown_plan");
   }
   const product = await productIdFor(env, planId, keys.mode);
-  if (!product) return json({ error: "product_missing" }, 503);
+  if (!product) return checkoutFailedRedirect("product_missing");
 
   const tags = funnelTags(url.searchParams);
   const from = keptPath(url.searchParams.get("from") ?? "") ?? refererPath(request, url.origin) ?? "/";
@@ -394,13 +401,13 @@ async function checkout(request, env, url) {
     const networkish = err?.name === "AbortError" || /network|timeout|abort|fetch/i.test(String(err?.message ?? ""));
     const detail = err?.providerResult ?? err?.couponError ?? err;
     await recordCheckoutError(env, request, networkish ? "timeout_or_network" : couponId ? "coupon_rejected" : "other", detail);
-    return json({ error: "checkout_failed" }, 502);
+    return checkoutFailedRedirect("checkout_failed");
   }
   const checkoutId = result?.sessionId ?? "";
   const checkoutUrl = result?.checkoutUrl ?? "";
   if (!checkoutId || !checkoutUrl) {
     await recordCheckoutError(env, request, couponId ? "coupon_rejected" : "other", result);
-    return json({ error: "checkout_failed" }, 502);
+    return checkoutFailedRedirect("checkout_failed");
   }
 
   // The opaque order is persisted bound to the buyer before the redirect.
@@ -424,7 +431,7 @@ async function checkout(request, env, url) {
       .run();
   } catch {
     await recordCheckoutError(env, request, "other");
-    return json({ error: "storage_failed" }, 503);
+    return checkoutFailedRedirect("storage_failed");
   }
 
   const props = {

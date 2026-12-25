@@ -2,7 +2,7 @@
   "title": "Pricing – Volume Booster Pro & Studio Plans",
   "description": "Volume Booster Pro from $2 for your first month. Batch boosting, files up to 5 GB and original video formats — monthly, yearly or a one-time Credit Pack.",
   "h1": "Volume Booster Pro pricing",
-  "heroText": "The free tool covers one file at a time. These plans are for people who fix recordings regularly: batches of files, larger ones, and original video formats kept as they are.",
+  "heroText": "The free tool covers one source file per task, which you can save as both MP3 and WAV. These plans are for people who fix recordings regularly: batches of files, larger ones, and original video formats kept as they are.",
   "ctas": [
     {
       "label": "Get Pro",
@@ -122,7 +122,7 @@
     },
     {
       "question": "Is the free tier limited?",
-      "answer": "It does one file at a time, up to 500 MB each, exporting MP3 audio and MP4 video, with no sign-up. Paid plans raise the file ceiling and take batches of files at once."
+      "answer": "It takes one source file per task, up to 500 MB, and you can save that file as both MP3 and WAV (or MP4 for video), with no sign-up. Paid plans raise the file ceiling and take batches of files at once."
     },
     {
       "question": "Do I need an account to buy a plan?",
