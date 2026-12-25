@@ -159,11 +159,79 @@ async function writeEvent(env, name, props) {
   }
 }
 
-async function recordCheckoutError(env, request, reason) {
+function providerErrorText(err) {
+  if (err == null) return "";
+  if (typeof err === "string") return err.slice(0, 300);
+  const parts = [];
+  const message = String(err?.message ?? err?.error?.message ?? "").trim();
+  if (message && message !== "[object Object]") parts.push(message.slice(0, 240));
+  const nested = err?.errors ?? err?.error?.errors;
+  if (Array.isArray(nested)) {
+    for (const item of nested.slice(0, 3)) {
+      const bit = typeof item === "string" ? item : String(item?.message ?? item?.code ?? "").trim();
+      if (bit && !parts.join(" ").includes(bit)) parts.push(bit.slice(0, 120));
+    }
+  }
+  const code = err?.code ?? err?.error?.code ?? err?.status ?? err?.statusCode;
+  if (code != null && String(code) && !parts.join(" ").includes(String(code))) parts.push(String(code).slice(0, 64));
+  if (!parts.length) {
+    try {
+      const raw = JSON.stringify(err);
+      if (raw && raw !== "{}") parts.push(raw.slice(0, 240));
+    } catch {
+      /* non-serializable provider value */
+    }
+  }
+  return parts.join(": ").slice(0, 300);
+}
+
+async function recordCheckoutError(env, request, reason, err) {
   const props = { reason };
+  const detail = err ? providerErrorText(err) : "";
+  if (detail) props.provider_error = detail;
   if (isProbe(request)) props.probe = 1;
   if (keysFor(env)?.mode === "test") props.test = true;
   await writeEvent(env, "checkout_error", props);
+}
+
+// First-month coupon is optional. A missing id, a thrown rejection, or an
+// error envelope when couponId is set retries once at the plan price.
+function checkoutFailed(result) {
+  if (result == null) return true;
+  if (typeof result !== "object") return true;
+  if (result.error || result.errors) return true;
+  const url = result.checkoutUrl ?? result.url ?? "";
+  const id = result.sessionId ?? result.id ?? "";
+  return !url || !id;
+}
+
+async function openCheckout(client, sessionBody, couponId) {
+  if (!couponId) return client.checkout.anonymous.create(sessionBody);
+  const withCoupon = { ...sessionBody, couponId };
+  let couponError = null;
+  try {
+    const first = await client.checkout.anonymous.create(withCoupon);
+    if (!checkoutFailed(first)) return first;
+    couponError = first;
+  } catch (err) {
+    // Provider rejected the coupon (missing, expired, test-mode id on a live
+    // store, or not valid for this product). One retry at the plan price
+    // still opens hosted checkout.
+    couponError = err;
+  }
+  try {
+    const second = await client.checkout.anonymous.create(sessionBody);
+    if (checkoutFailed(second)) {
+      const err = new Error("checkout_failed");
+      err.couponError = couponError;
+      err.providerResult = second;
+      throw err;
+    }
+    return second;
+  } catch (err) {
+    if (!err.couponError) err.couponError = couponError;
+    throw err;
+  }
 }
 
 // The checkout asked this browser to sign in first — the "sign-in request"
@@ -310,27 +378,28 @@ async function checkout(request, env, url) {
   if (tags.moment) metadata.shipsite_moment = tags.moment;
 
   const client = clientFor(keys);
+  const sessionBody = {
+    productId: product,
+    currency: "USD",
+    buyerEmail: session.email,
+    orderMerchantExternalId: orderId,
+    metadata,
+    successUrl: url.origin + "/api/pay/return?order=" + encodeURIComponent(orderId),
+    cancelUrl: url.origin + "/api/pay/cancel?order=" + encodeURIComponent(orderId),
+  };
   let result;
   try {
-    result = await client.checkout.anonymous.create({
-      productId: product,
-      currency: "USD",
-      buyerEmail: session.email,
-      orderMerchantExternalId: orderId,
-      metadata,
-      successUrl: url.origin + "/api/pay/return?order=" + encodeURIComponent(orderId),
-      cancelUrl: url.origin + "/api/pay/cancel?order=" + encodeURIComponent(orderId),
-      ...(couponId ? { couponId } : {}),
-    });
+    result = await openCheckout(client, sessionBody, couponId);
   } catch (err) {
     const networkish = err?.name === "AbortError" || /network|timeout|abort|fetch/i.test(String(err?.message ?? ""));
-    await recordCheckoutError(env, request, networkish ? "timeout_or_network" : "other");
+    const detail = err?.providerResult ?? err?.couponError ?? err;
+    await recordCheckoutError(env, request, networkish ? "timeout_or_network" : couponId ? "coupon_rejected" : "other", detail);
     return json({ error: "checkout_failed" }, 502);
   }
   const checkoutId = result?.sessionId ?? "";
   const checkoutUrl = result?.checkoutUrl ?? "";
   if (!checkoutId || !checkoutUrl) {
-    await recordCheckoutError(env, request, "other");
+    await recordCheckoutError(env, request, couponId ? "coupon_rejected" : "other", result);
     return json({ error: "checkout_failed" }, 502);
   }
 

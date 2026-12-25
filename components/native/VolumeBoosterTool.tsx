@@ -509,6 +509,13 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
           >
             <p className="drop-title">{fileName || t.dropTitle}</p>
             <p className="drop-hint">{decoded ? (fileKind === "video" ? t.videoNote : t.dropHint) : t.dropHint}</p>
+            <button
+              type="button"
+              className="choose-file"
+              onClick={() => fileInputRef.current?.click()}
+            >
+              {decoded ? t.dropChange : t.dropButton}
+            </button>
             <input
               ref={fileInputRef}
               id="source"
@@ -517,7 +524,8 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
               type="file"
               accept="audio/*,video/*"
               className="file-input"
-              aria-label={decoded ? t.dropChange : t.dropButton}
+              tabIndex={-1}
+              aria-hidden="true"
               onChange={(e) => {
                 const f = e.target.files?.[0];
                 if (f) void decode(f);

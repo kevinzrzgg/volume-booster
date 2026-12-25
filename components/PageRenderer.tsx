@@ -12,6 +12,7 @@ import { shareCard } from "../lib/share-card";
 // stays pinned and only reads the map.
 import { nativeRoutes } from "./native/registry";
 import { PageViewTracker } from "./PageViewTracker";
+import { EnglishLock } from "./EnglishLock";
 
 function isPlaceholderHost(host: string): boolean {
   return /\.example(?:\.com)?$/i.test(host) || host.endsWith(".example");
@@ -249,7 +250,9 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   // hreflang cluster for this page: empty on single-language sites and on
   // pages no locale translated, so those emit no alternate markup at all.
   const alternates = hreflangAlternates(route.path);
-  const pageLanguage = locale?.code ?? (config.language || "en");
+  // English only, never the browser's language: a zh OS must not flip the
+  // document (or any notice that keys off documentElement.lang) into Chinese.
+  const pageLanguage = "en";
   const ogLocale = locale ? ogLocaleFor(locale.code, locale.ogLocale) : ogLocaleFor(config.language || "en");
   const ogLocaleAlternates = [...new Set(alternates
     .filter((alt) => alt.hrefLang !== "x-default")
@@ -381,6 +384,12 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
             (generateMetadata, same fallback chain as pageTitle/pageDescription);
             emitting them here too doubled every one of them (2026-10-10). */}
         <meta name="shipsite-version" content={deployedVersionId} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){var d=document.documentElement;if(d)d.lang='en';var O='Opening checkout…';var U='Purchases are temporarily unavailable. You can stay here and try again later.';var C=/[\\u4e00-\\u9fff]/;function e(){if(d&&d.lang!=='en')d.lang='en';var n=document.querySelectorAll('[data-shipsite-checkout-notice]');for(var i=0;i<n.length;i++){var t=n[i].textContent||'';if(!C.test(t))continue;n[i].textContent=t.length>40?U:O;}}e();if(typeof MutationObserver==='function'&&d){new MutationObserver(e).observe(d,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['lang']});}})();",
+          }}
+        />
         <link rel="canonical" href={canonical} />
         {alternates.map((alt) => <link key={alt.hrefLang} rel="alternate" hrefLang={alt.hrefLang} href={alt.href} />)}
         <meta name="robots" content={preview ? "noindex, nofollow" : route.index ? "index, follow" : "noindex, follow"} />
@@ -420,6 +429,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
             notice, sign-in, checkout, analytics and ads are the site's own
             code (owner 2026-11-20); QA measures each outcome. */}
         <a href="#main" className="skip-link">Skip to main content</a>
+        <EnglishLock />
         <PageViewTracker />
         <AnalyticsTags />
         {NativeInterior ? <NativeInterior route={route} content={content} config={pageConfig(renderConfig)} /> : null}
