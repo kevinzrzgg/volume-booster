@@ -614,8 +614,12 @@ main.shell.guide > article > .section {
 }
 
 .choose-file {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
   margin-top: 10px;
+  min-height: 44px;
   padding: 8px 16px;
   border: 1px solid var(--line-strong);
   border-radius: 4px;
@@ -623,6 +627,7 @@ main.shell.guide > article > .section {
   color: var(--text);
   font: inherit;
   font-size: 13px;
+  line-height: 1.2;
   letter-spacing: 0.02em;
   cursor: pointer;
 }
