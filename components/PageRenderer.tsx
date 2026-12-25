@@ -384,12 +384,6 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
             (generateMetadata, same fallback chain as pageTitle/pageDescription);
             emitting them here too doubled every one of them (2026-10-10). */}
         <meta name="shipsite-version" content={deployedVersionId} />
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "(function(){var d=document.documentElement;if(d)d.lang='en';var O='Opening checkout…';var U='Purchases are temporarily unavailable. You can stay here and try again later.';var C=/[\\u4e00-\\u9fff]/;function e(){if(d&&d.lang!=='en')d.lang='en';var n=document.querySelectorAll('[data-shipsite-checkout-notice]');for(var i=0;i<n.length;i++){var t=n[i].textContent||'';if(!C.test(t))continue;n[i].textContent=t.length>40?U:O;}}e();if(typeof MutationObserver==='function'&&d){new MutationObserver(e).observe(d,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['lang']});}})();",
-          }}
-        />
         <link rel="canonical" href={canonical} />
         {alternates.map((alt) => <link key={alt.hrefLang} rel="alternate" hrefLang={alt.hrefLang} href={alt.href} />)}
         <meta name="robots" content={preview ? "noindex, nofollow" : route.index ? "index, follow" : "noindex, follow"} />
