@@ -411,6 +411,17 @@
       "copyContractRef": "copy:f15ca9ea4238492252a3167a3ded97b2175ccb2e2858657d7e944997fca57bd2",
       "verdict": "not_applicable",
       "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/increase-mp3-volume/",
+      "contentKey": "increase-mp3-volume",
+      "role": "tool_variant",
+      "title": "Increase MP3 Volume Online – Free, No Upload",
+      "description": "Make a quiet MP3 louder in your browser and download it. A peak limiter guards against clipping, nothing is uploaded, and no install is needed.",
+      "index": true,
+      "navLabel": "Increase MP3 Volume",
+      "lastModified": "2026-12-25",
+      "canonical": "/increase-mp3-volume/"
     }
   ],
   "nav": [
@@ -421,6 +432,10 @@
     {
       "label": "Video volume booster",
       "href": "/video-volume-booster/"
+    },
+    {
+      "label": "Increase MP3 Volume",
+      "href": "/increase-mp3-volume/"
     },
     {
       "label": "Pricing",
@@ -1468,6 +1483,10 @@
         {
           "label": "Loudness normalizer",
           "href": "/loudness-normalizer/"
+        },
+        {
+          "label": "Increase MP3 Volume",
+          "href": "/increase-mp3-volume/"
         }
       ]
     },

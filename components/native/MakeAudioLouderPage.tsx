@@ -206,6 +206,11 @@ export default function MakeAudioLouderPage({ content }: NativeRouteProps) {
               <Link href="/video-volume-booster/">video volume booster</Link> raises an MP4 or WebM&apos;s sound track
               in your browser the same way.
             </p>
+            <p className="prose-p">
+              The file is already an MP3 and must stay one? The{" "}
+              <Link href="/increase-mp3-volume/">increase MP3 volume</Link> page applies the same
+              limiter-guarded boost to the MP3 itself and saves it back out as an MP3.
+            </p>
           </section>
           {content.faq?.length ? (
             <section className="section" aria-labelledby="faq-title">

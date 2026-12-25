@@ -3,6 +3,7 @@
 import { Fragment } from "react";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { md } from "@/components/site/md";
+import Link from "next/link";
 import LoudnessNormalizerTool from "./LoudnessNormalizerTool";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
@@ -96,6 +97,11 @@ export default function LoudnessNormalizerPage({ content }: NativeRouteProps) {
             </section>
           ) : null}
           <section className="section closing" aria-label="Back to the tool">
+            <p className="prose-p">
+              Only need one MP3 louder? The{" "}
+              <Link href="/increase-mp3-volume/">increase MP3 volume</Link> tool gives a single
+              file the same limiter-protected boost, MP3 in and MP3 out.
+            </p>
             <p className="closing-action">
               <a className="btn-primary" href="#tool">
                 {primaryCta?.label ?? "Normalize my files"}

@@ -43,7 +43,7 @@
     {
       "id": "video-vs-audio-boosting",
       "title": "Video vs audio boosting",
-      "body": "The engine is the same one that powers [making audio louder](/make-audio-louder/); the difference is the container. A video booster has to keep picture and sound in sync while the audio track changes, and hand back a file that plays everywhere. If you only need the sound, extracting it first and boosting the audio alone is lighter and faster. If your real problem is several clips at uneven levels rather than one quiet video, the [loudness normalizer](/loudness-normalizer/) evens them out instead."
+      "body": "The engine is the same one that powers [making audio louder](/make-audio-louder/); the difference is the container. A video booster has to keep picture and sound in sync while the audio track changes, and hand back a file that plays everywhere. If you only need the sound, extracting it first and boosting the audio alone is lighter and faster. If your real problem is several clips at uneven levels rather than one quiet video, the [loudness normalizer](/loudness-normalizer/) evens them out instead. If the quiet file is an MP3 with no video involved, the [increase MP3 volume](/increase-mp3-volume/) page runs the same boost on the audio file itself, MP3 in and MP3 out."
     }
   ],
   "faq": [

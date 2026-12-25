@@ -1,0 +1,62 @@
+{
+  "title": "Increase MP3 Volume Online – Free, No Upload",
+  "description": "Make a quiet MP3 louder in your browser and download it. A peak limiter guards against clipping, nothing is uploaded, and no install is needed.",
+  "h1": "Increase MP3 Volume Online",
+  "heroText": "Boost an MP3 in your browser and download it — the file never leaves this device. Pick the quiet file, raise the gain, listen to the result in the page, and save a louder MP3. The tool above is set up for MP3 files already; everything else on this page sits below it.",
+  "ctas": [
+    {
+      "label": "Why audio clips",
+      "href": "/why-audio-clips/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "increase-an-mp3-without-uploading-it",
+      "title": "Increase an MP3 without uploading it",
+      "body": "This page is the MP3 preset of the site's browser engine, and it works the way the whole site works: the file is read and boosted on your own device. Nothing is sent to a server, so there is no upload to wait for and no copy of your recording sitting anywhere but your machine. There is nothing to install either — the browser you are reading this in is the whole program. And because it runs in the browser, there is no license or activation to lose when you change computers; open this page on any device and it simply works."
+    },
+    {
+      "id": "try-it-on-one-quiet-recording",
+      "title": "Try it on one quiet recording",
+      "body": "You do not have to start with your own file. This player holds a real quiet sample recording, clearly labelled as a sample, and it is editable in place: press play, raise the gain on it, and hear the boosted result before you commit anything. It runs on the same engine with the same limiter as your file will. When the difference sounds right, bring your own MP3 to the tool at the top of this page."
+    },
+    {
+      "id": "how-much-louder-before-it-distorts",
+      "title": "How much louder before it distorts",
+      "body": "Two things decide it: the gain you add and the ceiling the file can hold. Gain makes the whole recording louder. The ceiling is the highest level a digital sample can carry — push gain so far that the loud parts run into it and their tops get flattened off, which you hear as clipping distortion: a buzz or crackle on the loudest words and notes. The tool's peak limiter holds those peaks back at the ceiling, so the boosted MP3 stays clean instead of crackling, even at a strong boost. The limiter is a guard, not a substitute for your ears: listen to the loudest seconds in the preview, and if anything starts to buzz, back the gain off a step and listen again."
+    },
+    {
+      "id": "download-the-louder-mp3",
+      "title": "Download the louder MP3",
+      "body": "When the preview sounds right, save the result. The boosted audio encodes as an MP3 through the browser's own encoder, and you hear the finished result in the page before you download it. The file carries no watermark and nothing marks it as having passed through this tool — it is an ordinary MP3 that plays anywhere. Working with WAV, M4A or another audio format instead? The [audio volume booster](/make-audio-louder/) handles those the same way."
+    },
+    {
+      "id": "when-the-file-is-a-video-instead",
+      "title": "When the file is a video instead",
+      "body": "A quiet soundtrack inside a video needs the video itself boosted, not just its audio stripped out — the [video volume booster](/video-volume-booster/) raises the track and leaves the picture untouched. And if what you actually want is even levels across several recordings rather than one louder file, the [loudness normalizer](/loudness-normalizer/) is built for that job."
+    },
+    {
+      "id": "questions",
+      "title": "Questions",
+      "body": "The short answers are below. When you're ready, the next step is the tool at the top of this page: bring your quiet MP3 and increase its volume."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is my MP3 uploaded anywhere?",
+      "answer": "No. The boost runs entirely in your browser, so the file never leaves your device and there is no server copy of it."
+    },
+    {
+      "question": "Is the downloaded file really an MP3?",
+      "answer": "Yes. The result encodes as a standard MP3 that plays in any music player, phone or editor."
+    },
+    {
+      "question": "The boosted file still sounds distorted — what now?",
+      "answer": "Lower the gain and listen again; the limiter can only hold back what the gain pushes up. The [clipping guide](/why-audio-clips/) explains what you are hearing and how to stop it."
+    },
+    {
+      "question": "Do I need an account to use it?",
+      "answer": "No. The tool starts with no sign-in, no account and no email — pick a file and work."
+    }
+  ]
+}

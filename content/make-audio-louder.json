@@ -47,7 +47,7 @@
     {
       "id": "when-boosting-is-the-wrong-tool",
       "title": "When boosting is the wrong tool",
-      "body": "Boosting makes a whole file louder. If your problem is files at wildly different levels, such as episodes recorded on different days, boosting each one by hand will not even them out. That is a job for the [loudness normalizer](/loudness-normalizer/), which brings every file to the same level automatically. And if the reason the file is quiet is that it distorted when it was recorded, no boost will fix the damage; see [why audio clips](/why-audio-clips/)."
+      "body": "Boosting makes a whole file louder. If your problem is files at wildly different levels, such as episodes recorded on different days, boosting each one by hand will not even them out. That is a job for the [loudness normalizer](/loudness-normalizer/), which brings every file to the same level automatically. And if the reason the file is quiet is that it distorted when it was recorded, no boost will fix the damage; see [why audio clips](/why-audio-clips/). If the quiet file is already an MP3 and has to come back as one, the [increase MP3 volume](/increase-mp3-volume/) page does exactly that: one MP3 file, a decibel boost, an MP3 back out."
     }
   ],
   "faq": [

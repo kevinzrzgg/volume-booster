@@ -2,6 +2,7 @@
 
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { md } from "@/components/site/md";
+import Link from "next/link";
 import VolumeBoosterTool from "./VolumeBoosterTool";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
@@ -116,6 +117,11 @@ export default function VideoVolumeBoosterPage({ content }: NativeRouteProps) {
             </section>
           ) : null}
           <section className="section closing" aria-label="Back to the tool">
+            <p className="prose-p">
+              The loud file is an MP3 rather than a video? The{" "}
+              <Link href="/increase-mp3-volume/">increase MP3 volume</Link> tool runs the same
+              limiter-guarded boost on the audio file itself, in and out.
+            </p>
             <p className="closing-action">
               <a className="btn-primary" href="#tool">
                 {primaryCta?.label ?? "Boost a video now"}
