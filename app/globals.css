@@ -618,8 +618,8 @@ main.shell.guide > article > .section {
   padding: 8px 16px;
   border: 1px solid var(--line-strong);
   border-radius: 4px;
-  background: var(--panel-2);
-  color: var(--ink);
+  background: var(--surface-2);
+  color: var(--text);
   font: inherit;
   font-size: 13px;
   letter-spacing: 0.02em;
