@@ -76,7 +76,9 @@
   --accent-press: #cfa02b;
   --radius-card: 14px;
   --radius-btn: 10px;
-  --measure: 720px;
+  /* Reading measure: at the 17px body font 720px ran ~92 characters a line
+     (the eye loses the next line's start); 680px keeps prose within ~45-90. */
+  --measure: 680px;
   --step-display: clamp(52px, 7vw, 96px);
   --step-h2: 40px;
   --step-h3: 20px;
