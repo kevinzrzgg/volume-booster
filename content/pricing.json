@@ -13,7 +13,7 @@
       "offer": "pro-first-month-2"
     },
     {
-      "label": "Buy Credit Pack — $19.95",
+      "label": "Buy Credit Pack",
       "href": "/api/pay/checkout?plan=credit-pack&moment=pricing",
       "primary": false,
       "action": "checkout",
@@ -91,7 +91,7 @@
     {
       "id": "intro-offer",
       "title": "How the first-month price works",
-      "body": "Checkout applies the first-month price automatically for new customers: the intro price is what you pay today, and $4.99/mo starts from the second month. The offer is once per customer — cancel before the month ends and you are not charged again. Yearly billing skips the intro price and instead bills $39 a year, about $3.25/mo — 35% less than paying monthly."
+      "body": "Checkout applies the first-month price automatically for new customers: the intro price is what you pay today, and the monthly rate shown on the Pro card starts from the second month. The offer is once per customer — cancel before the month ends and you are not charged again. Yearly billing skips the intro price and instead bills $39 a year, about $3.25/mo — 35% less than paying monthly."
     },
     {
       "id": "cancel",
