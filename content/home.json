@@ -2,7 +2,7 @@
   "title": "Volume Booster – Boost Audio & Video Volume Online Free",
   "description": "Free online volume booster. Make quiet audio and video files louder in your browser — nothing is uploaded, no sign-up, download as MP3 or MP4.",
   "h1": "Volume Booster",
-  "heroText": "Drop in a quiet audio or video file, set the gain until it sounds right, and download it louder — free, with no sign-up and nothing sent to a server. Your file is boosted on your own device, so even a private lecture recording never leaves it.",
+  "heroText": "Drop in a quiet audio or video file, set the gain until it sounds right, and download it louder — free, with no sign-up and nothing sent to a server.",
   "ctas": [
     {
       "label": "Boost a file now",
@@ -18,15 +18,15 @@
       "steps": [
         {
           "title": "Open the file",
-          "body": "Drag in the quiet recording: an MP3, a video with a faint soundtrack, a voice memo. This volume booster runs in any modern desktop browser on Windows or macOS, so there is nothing to install on your PC."
+          "body": "Drag in the quiet recording: an MP3, a video with a faint soundtrack, a voice memo. Runs in any modern browser on Windows or macOS — nothing to install."
         },
         {
           "title": "Adjust the gain",
-          "body": "Raise the gain and listen to the preview in the page. Stop at the level that sounds full; you hear the result before you commit to it."
+          "body": "Raise the gain and listen to the preview in the page; you hear the result before you commit to it."
         },
         {
           "title": "Download the louder file",
-          "body": "Save the result in its original format. Files stay on your machine from start to finish, and you can repeat the job as often as you like at no cost."
+          "body": "Save the result in its original format, and repeat the job as often as you like at no cost."
         },
         {
           "title": "When one file is not enough",
@@ -37,27 +37,13 @@
     {
       "id": "privacy",
       "title": "Nothing is uploaded",
-      "body": "The boosting runs locally in your browser. Your file is read and processed on your own device, so nothing is transmitted to a server during the job.",
-      "items": [
-        {
-          "title": "No account for the tool",
-          "body": "Use the free tool without signing in. An account is only needed if you buy a plan or want to keep settings across visits."
-        },
-        {
-          "title": "No waiting on a queue",
-          "body": "There is no upload, so there is no queue and no cloud conversion wait. The job starts the moment you set the gain. Unlike [MP3Louder](https://mp3louder.com/), which has you upload your MP3 and download the boosted result from its servers, this tool does the processing in your own browser."
-        }
-      ]
+      "body": "The boosting runs locally in your browser: the file is read and processed on your own device, nothing is transmitted to a server during the job, and the free tool needs no sign-in — an account only comes in when you buy a plan."
     },
     {
       "id": "formats",
       "title": "Formats and quality",
       "body": "The free tool saves audio as MP3 and video as MP4, and paid plans can also keep the original video container for MOV, MKV, AVI and WebM files.",
       "items": [
-        {
-          "title": "Watch for distortion",
-          "body": "Pushing gain too far causes audio clipping distortion — the crackling you hear when a signal is driven past its ceiling. Listen to the preview and back the gain down if you hear it; [why audio clips](/why-audio-clips/) explains the cause in detail."
-        },
         {
           "title": "Louder is not always the answer",
           "body": "If the goal is an even, consistent level rather than more volume, the [loudness normalizer](/loudness-normalizer/) brings a file to a target level instead of boosting everything."
@@ -73,15 +59,15 @@
   "faq": [
     {
       "question": "Will boosting make my audio sound distorted?",
-      "answer": "Only if the gain is set too high. Raising volume past the file's ceiling causes audio clipping distortion, which sounds like crackling or harshness. Listen to the preview before downloading, and if you hear it, lower the gain a step. A small, clean boost usually sounds better than the maximum the meter allows."
+      "answer": "Only if the gain is set too high. Raising volume past the file's ceiling causes audio clipping distortion, which sounds like crackling or harshness. Listen to the preview before downloading, and if you hear it, lower the gain a step — a small, clean boost usually sounds better than the maximum the meter allows. [Why audio clips](/why-audio-clips/) explains the cause in detail."
     },
     {
       "question": "Can I make a video louder, not just audio?",
-      "answer": "Yes. The tool boosts the soundtrack inside a video file, so the picture and length stay untouched while the audio comes out louder. A quiet phone clip or lecture recording can be saved back as MP4 with the sound raised. The [video volume booster](/video-volume-booster/) page walks through that case in detail."
+      "answer": "Yes. The tool boosts the soundtrack inside a video file, so the picture and length stay untouched while the audio comes out louder. The [video volume booster](/video-volume-booster/) page walks through that case in detail."
     },
     {
       "question": "Do I need to install anything to increase MP3 volume on my PC?",
-      "answer": "No. This volume booster for PC runs entirely in your browser — Chrome, Edge, Firefox or Safari — so you open a page instead of installing software. Desktop programs such as [Letasoft Sound Booster](https://www.letasoft.com/sound-booster-buynow/) (license and terms as of 22 Dec 2026) work too, but they require a paid license and an installer; a one-off file fix does not need either."
+      "answer": "No. This volume booster for PC runs entirely in your browser — Chrome, Edge, Firefox or Safari — so you open a page instead of installing software."
     },
     {
       "question": "Why not just use a browser extension or buy louder speakers?",
@@ -90,10 +76,6 @@
     {
       "question": "What does the paid plan add?",
       "answer": "The free tier covers one source file per task, which you can save as both MP3 and WAV, with no usage cap. The Pro plan handles up to 10 files per task and files up to 2 GB, keeps original video containers, and starts at $2 for your first month. The one-time $19.95 Credit Pack takes 25 files per task and files up to 5 GB, with no subscription to manage."
-    },
-    {
-      "question": "Can I even out loudness instead of just making it louder?",
-      "answer": "Yes. If parts of a recording are already loud and others too soft, a straight boost lifts everything equally and does not fix the balance. [Make audio louder](/make-audio-louder/) covers the boost route, and the loudness normalizer on this site targets a specific level so quiet and loud sections land closer together."
     }
   ],
   "schema": {
@@ -119,7 +101,7 @@
             "name": "Will boosting make my audio sound distorted?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Only if the gain is set too high. Raising volume past the file's ceiling causes audio clipping distortion, which sounds like crackling or harshness. Listen to the preview before downloading, and if you hear it, lower the gain a step."
+              "text": "Only if the gain is set too high. Raising volume past the file's ceiling causes audio clipping distortion, which sounds like crackling or harshness. Listen to the preview before downloading, and if you hear it, lower the gain a step. Why audio clips on this site explains the cause in detail."
             }
           },
           {
@@ -127,7 +109,7 @@
             "name": "Can I make a video louder, not just audio?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The tool boosts the soundtrack inside a video file, so the picture and length stay untouched while the audio comes out louder. A quiet clip can be saved back as MP4 with the sound raised."
+              "text": "Yes. The tool boosts the soundtrack inside a video file, so the picture and length stay untouched while the audio comes out louder."
             }
           },
           {
@@ -135,7 +117,7 @@
             "name": "Do I need to install anything to increase MP3 volume on my PC?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. This volume booster runs entirely in your browser, so you open a page instead of installing software. Desktop programs require a paid license and an installer; a one-off file fix does not need either."
+              "text": "No. This volume booster runs entirely in your browser, so you open a page instead of installing software."
             }
           },
           {

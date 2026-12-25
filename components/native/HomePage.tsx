@@ -44,14 +44,8 @@ export default function HomePage({ content }: NativeRouteProps) {
                 ))}
               </ol>
             ) : null}
-            {section.id === "how-it-works" ? <BoostStageTable /> : null}
             {section.id === "privacy" ? <LocalOrCloudTable /> : null}
-            {section.id === "formats" ? (
-              <>
-                <FormatsTable />
-                <PeaksFigure />
-              </>
-            ) : null}
+            {section.id === "formats" ? <FormatsTable /> : null}
             {section.items?.length ? (
               <ul className="point-list">
                 {section.items.map((item, index) => (
@@ -101,35 +95,6 @@ export default function HomePage({ content }: NativeRouteProps) {
       </main>
       <SiteFooter />
     </>
-  );
-}
-
-/** Stage table of the same four local steps, so the how-to stretch has a landing. */
-function BoostStageTable() {
-  const rows = [
-    ["Decode", "Browser reads the file locally"],
-    ["Peak", "True peak is measured"],
-    ["Gain", "Your preset raises the whole file"],
-    ["Limit", "Ceiling holds peaks under 0 dB"],
-  ];
-  return (
-    <table className="boost-table">
-      <caption>What each stage of the boost does</caption>
-      <thead>
-        <tr>
-          <th scope="col">Stage</th>
-          <th scope="col">What happens</th>
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map(([stage, what]) => (
-          <tr key={stage}>
-            <th scope="row">{stage}</th>
-            <td>{what}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
   );
 }
 
@@ -218,27 +183,3 @@ function BoostPathFigure() {
   );
 }
 
-/** One figure of the section's own subject: a before/after peak diagram drawn
- * in code, the way the limiter works — the boosted peak lands just under the
- * ceiling. Numbers are the tool's documented example, not a live result. */
-function PeaksFigure() {
-  return (
-    <figure className="peaks-figure" aria-label="Diagram of a peak before and after boosting with the limiter engaged">
-      <svg viewBox="0 0 560 128" role="img" focusable="false" aria-label="Peak diagram: the boosted waveform touches the 0 dBFS ceiling without clipping over it">
-        <text x="0" y="20" className="pf-label">Peak before boost</text>
-        <rect x="0" y="28" width="230" height="18" rx="4" className="pf-track" />
-        <rect x="0" y="28" width="118" height="18" rx="4" className="pf-bar" />
-        <text x="126" y="42" className="pf-num">−14.2 dB</text>
-        <text x="0" y="80" className="pf-label">After +9.5 dB, limiter on</text>
-        <rect x="0" y="88" width="230" height="18" rx="4" className="pf-track" />
-        <rect x="0" y="88" width="214" height="18" rx="4" className="pf-bar pf-hot" />
-        <text x="222" y="102" className="pf-num pf-num-accent">−0.6 dB</text>
-        <line x1="242" y1="16" x2="242" y2="112" className="pf-safe" />
-        <text x="250" y="112" className="pf-safe-label">0 dB ceiling</text>
-      </svg>
-      <figcaption>
-        The limiter holds the boosted peak just under full scale, so loud never turns into distorted.
-      </figcaption>
-    </figure>
-  );
-}
