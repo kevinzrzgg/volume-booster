@@ -957,6 +957,22 @@ input[type=range]:focus-visible {
   margin-block-start: var(--space-related);
 }
 
+/* Desktop tool loop (P4): the file panel and the boost controls sit side by
+   side, so inputs, the actions row and the result share one screen instead of
+   one tall column; the column gap takes over from the stacked top margin. */
+@media (min-width: 901px) {
+  .console-grid {
+    display: grid;
+    grid-template-columns: minmax(300px, 5fr) 7fr;
+    gap: 0 32px;
+    align-items: start;
+  }
+
+  .console-grid > * + * {
+    margin-block-start: 0;
+  }
+}
+
 .actions-row {
   display: flex;
   flex-wrap: wrap;

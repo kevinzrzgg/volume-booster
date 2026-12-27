@@ -227,7 +227,7 @@ export default function MakeAudioLouderPage({ content }: NativeRouteProps) {
               download the louder result without leaving it.
             </p>
             <p className="closing-action">
-              <a className="btn-primary" href="#tool">
+              <a className="btn-primary" href="/#tool">
                 Choose a file first
               </a>
             </p>
