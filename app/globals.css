@@ -1509,6 +1509,10 @@ main a.btn-primary {
   max-width: var(--measure);
 }
 
+.ss-faq {
+  --ss-measure: var(--measure);
+}
+
 /* One centred reading column on every page; the hero title stays on the
    container's left edge above the tool. */
 .prose-p,
@@ -1678,14 +1682,14 @@ main a.btn-primary {
 .plans-lede {
   margin: var(--space-related) 0 0;
   color: var(--text-quiet);
-  max-width: 62ch;
+  max-width: var(--measure);
 }
 
 .plan-note {
   margin: var(--space-related) 0 0;
   color: var(--text-quiet);
   font-size: var(--step-small);
-  max-width: 62ch;
+  max-width: var(--measure);
 }
 
 .compare-table {
@@ -1728,6 +1732,7 @@ main a.btn-primary {
 }
 
 .table-note {
+  max-width: var(--measure);
   margin: 10px 0 0;
   color: var(--text-quiet);
   font-size: var(--step-small);
@@ -1738,6 +1743,8 @@ main a.btn-primary {
 }
 
 .closing-action {
+  max-width: var(--measure);
+  margin-inline: auto;
   margin: 0;
 }
 
@@ -1894,7 +1901,7 @@ main a.btn-primary {
 
 .plans-lede,
 .plan-note {
-  max-width: 70ch;
+  max-width: var(--measure);
 }
 
 /* --- tool additions: video result, keep-format row, not-ready primary --- */

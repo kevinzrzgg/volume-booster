@@ -479,7 +479,7 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
   return (
     <div
       className="console"
-      data-capability="volume-booster"
+      data-capability="boost-file"
       data-operation="file-transform"
       data-state={phase === "idle" ? "idle" : error ? "runtime_error" : decoded ? "success" : "busy"}
     >
@@ -575,7 +575,7 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
               <select
                 id="target-boost"
                 name="target-boost"
-                data-tool-input="target-boost"
+                data-tool-input="gain"
                 value={gain}
                 onChange={(e) => setGainPct(Number(e.target.value))}
                 ref={selectRef}
