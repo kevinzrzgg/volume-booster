@@ -49,7 +49,7 @@ async function runTool(page, { file, label }) {
   const t0 = Date.now();
   await page.goto(URL_BASE + "/", { waitUntil: "load" });
   await page.setInputFiles('[data-tool-input="source"]', file);
-  await page.selectOption('[data-tool-input="target-boost"]', "200");
+  await page.selectOption('[data-tool-input="gain"]', "200");
   const primary = page.locator(".capability-actions button.primary, [data-jtbd-action]");
   await primary.first().waitFor({ state: "visible", timeout: 10000 });
   await primary.first().click();
@@ -122,7 +122,7 @@ try {
   await withPage(browser, { viewport: { width: 1440, height: 900 } }, async (page) => {
     await page.goto(URL_BASE + "/", { waitUntil: "load" });
     const inView = await page.evaluate(() => {
-      const els = ['[data-tool-input="source"]', ".capability-actions button.primary", '[data-tool-input="target-boost"]'];
+      const els = ['[data-tool-input="source"]', ".capability-actions button.primary", '[data-tool-input="gain"]'];
       return els.every((s) => {
         const el = document.querySelector(s);
         return el && el.getBoundingClientRect().bottom <= window.innerHeight;
@@ -194,7 +194,7 @@ try {
       if (sw > 390) results.overflow.push(`390 home ${sw}`);
       // Short input on the phone run to stay inside verify_live's budget.
       await page.setInputFiles('[data-tool-input="source"]', REAL_FILE);
-      await page.selectOption('[data-tool-input="target-boost"]', "200");
+      await page.selectOption('[data-tool-input="gain"]', "200");
       await page.locator(".capability-actions button.primary").first().click();
       await page.waitForSelector('[data-tool-output][data-state="success"]', { timeout: 8 * 60 * 1000 });
       ok("phone 390 core flow", true, "decoded at 390");
@@ -213,7 +213,7 @@ try {
     await withPage(wk, { viewport: { width: 1440, height: 900 } }, async (page) => {
       await page.goto(URL_BASE + "/", { waitUntil: "load" });
       await page.setInputFiles('[data-tool-input="source"]', REAL_FILE);
-      await page.selectOption('[data-tool-input="target-boost"]', "200");
+      await page.selectOption('[data-tool-input="gain"]', "200");
       await page.locator(".capability-actions button.primary").first().click();
       await page.waitForSelector('[data-tool-output][data-state="success"]', { timeout: 8 * 60 * 1000 });
       ok("webkit decode", true, "real file decoded in WebKit");
