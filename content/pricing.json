@@ -1,239 +1,126 @@
 {
-  "title": "Pricing – Volume Booster Pro & Studio Plans",
-  "description": "Volume Booster Pro from $2 for your first month. Batch boosting, files up to 5 GB and original video formats — monthly, yearly or a one-time Credit Pack.",
-  "h1": "Volume Booster Pro pricing",
-  "heroText": "A lecture recording the back row could not hear, a voice memo that barely registers, a phone video whose audio the microphone swallowed — the free Volume Booster brings each one back up in seconds, and these plans are for people who fix recordings regularly: batches of files, larger ones, and original video formats kept as they are.",
+  "title": "Pricing – Free Tool, Pro Plans | Volume Booster",
+  "description": "Start free in your browser, go Pro when you need bigger files and batch work. Pro is $6 a month or $60 a year, and new customers get their first month for $1.",
+  "h1": "Plans and pricing",
+  "heroText": "The volume booster is free to try in your browser. Pro is for people who work with bigger files and several at a time: the same tool, with the limits lifted.",
   "ctas": [
     {
-      "label": "Get Pro",
-      "href": "/api/pay/checkout?plan=pro&offer=pro-first-month-2&moment=pricing",
+      "label": "Use the tool free",
+      "href": "/",
+      "primary": false
+    },
+    {
+      "label": "Get Pro monthly",
+      "href": "/pricing/",
       "primary": true,
       "action": "checkout",
       "product": "pro",
-      "offer": "pro-first-month-2"
+      "provider": "stripe"
     },
     {
-      "label": "Buy Credit Pack",
-      "href": "/api/pay/checkout?plan=credit-pack&moment=pricing",
+      "label": "Get Pro yearly",
+      "href": "/pricing/",
       "primary": false,
       "action": "checkout",
-      "product": "credit-pack"
+      "product": "pro-yearly",
+      "provider": "stripe"
     }
   ],
   "sections": [
     {
       "id": "plans",
-      "title": "The four plans",
-      "body": "Free stays free with no sign-up. Pro and Studio are subscriptions with monthly or yearly billing — switch on each card. The Credit Pack is a single payment. Every paid plan runs in the same browser tool you already tried: nothing uploads, nothing installs.",
+      "title": "Choose a plan",
+      "body": "",
       "items": [
         {
-          "title": "Pro — first month at the intro price, then $4.99/mo",
-          "body": "For regular users. Up to 10 files per task, files up to 2 GB, MP3 and MP4 export plus original containers for MOV/MKV/AVI/WebM video, and 20 saved presets. The first-month price is for new customers only; after that the standard monthly rate applies, cancel anytime."
+          "title": "Free",
+          "body": "Use the tool in your browser at no cost, at the free limits you see beside the tool."
         },
         {
-          "title": "Studio — $9.99/mo, or $99 a year",
-          "body": "Everything in Pro with more room for work: up to 25 files per task, files up to 5 GB, 100 saved presets, and priority email support. Yearly billing works out to about $8.25/mo — 17% less than paying monthly."
+          "title": "Pro",
+          "body": "$6 a month. Your first month is $1 for new customers, then $6 a month. 10 files per task, files up to 5000 MB."
         },
         {
-          "title": "Credit Pack — $19.95 once",
-          "body": "One payment, 100 boosts that never expire, no subscription to manage. While the credits last, the pack works at Studio's per-task ability: 25 files per task, files up to 5 GB, original containers kept."
+          "title": "Pro",
+          "body": "$60 a year, which works out to $5 a month, a 17% saving against monthly billing. 10 files per task, files up to 5000 MB."
         }
       ]
     },
     {
-      "id": "comparison",
-      "title": "What separates the plans",
-      "body": "One file or many, small or large, subscription or one payment — these are the differences.",
+      "id": "compare",
+      "title": "Monthly or yearly",
+      "body": "",
       "table": {
-        "caption": "Plan limits at a glance",
-        "columns": ["Free", "Pro", "Studio", "Credit Pack"],
+        "caption": "What differs between the paid plans",
+        "columns": [
+          "Pro monthly",
+          "Pro yearly"
+        ],
         "rows": [
           {
-            "cells": ["Price", "$0", "Intro price first month, then $4.99/mo · $39/yr", "$9.99/mo · $99/yr", "$19.95 once"],
+            "cells": [
+              "Price",
+              "$6 a month"
+            ],
             "status": "working",
             "recordKey": "price-row",
-            "observedAt": "2026-12-24"
+            "observedAt": "2026-12-29"
           },
           {
-            "cells": ["Files per task", "1", "10", "25", "25"],
-            "status": "working",
-            "recordKey": "files-row",
-            "observedAt": "2026-12-24"
-          },
-          {
-            "cells": ["Max file size", "500 MB", "2 GB", "5 GB", "5 GB"],
-            "status": "working",
-            "recordKey": "size-row",
-            "observedAt": "2026-12-24"
-          },
-          {
-            "cells": ["Video export", "MP4 only", "Original container (MOV/MKV/AVI/WebM) + MP4", "Original container + MP4", "Original container + MP4"],
-            "status": "working",
-            "recordKey": "export-row",
-            "observedAt": "2026-12-24"
-          },
-          {
-            "cells": ["Saved presets", "—", "20", "100", "—"],
-            "status": "working",
-            "recordKey": "presets-row",
-            "observedAt": "2026-12-24"
-          },
-          {
-            "cells": ["Billing", "Free forever", "Monthly or yearly, cancel anytime", "Monthly or yearly, cancel anytime", "One payment, no renewal"],
+            "cells": [
+              "Billing",
+              "Every month"
+            ],
             "status": "working",
             "recordKey": "billing-row",
-            "observedAt": "2026-12-24"
+            "observedAt": "2026-12-29"
+          },
+          {
+            "cells": [
+              "First month for new customers",
+              "$1"
+            ],
+            "status": "working",
+            "recordKey": "intro-row",
+            "observedAt": "2026-12-29"
           }
         ],
-        "lastCheckedAt": "2026-12-24"
+        "lastCheckedAt": "2026-12-29"
       }
     },
     {
-      "id": "intro-offer",
-      "title": "How the first-month price works",
-      "body": "Checkout applies the first-month price automatically for new customers: the intro price is what you pay today, and the monthly rate shown on the Pro card starts from the second month. The offer is once per customer — cancel before the month ends and you are not charged again. Yearly billing skips the intro price and instead bills $39 a year, about $3.25/mo — 35% less than paying monthly."
-    },
-    {
-      "id": "cancel",
-      "title": "Cancelling and refunds",
-      "body": "Cancel from your account page whenever you like; the plan runs to the end of the period you paid for and then stops. The Credit Pack has nothing to cancel — its boosts simply wait until you use them. Refunds follow the [refund policy](/refund/): contact us within the stated window and we make it right."
+      "id": "trust",
+      "title": "Trust",
+      "body": "Checkout runs through Stripe with verified payment methods."
     }
   ],
   "faq": [
     {
-      "question": "How does the $2 first month work?",
-      "answer": "The discount is applied at checkout before you pay, so the first month of Pro shows $2. When it ends the subscription continues at $4.99/mo unless you cancel first; the renewal price is shown at checkout before any card is charged."
+      "question": "What happens after the $1 first month?",
+      "answer": "The intro price covers your first month as a new customer. From month two the plan charges its regular $6 a month until you cancel."
     },
     {
-      "question": "What does Pro cost after the first month?",
-      "answer": "$4.99 a month, billed on the date you subscribed. If you pick yearly instead, it is $39 billed once a year — the same Pro limits for about $3.25/mo."
+      "question": "Can I cancel?",
+      "answer": "Yes, any time. Cancelling stops future charges and keeps your access until the end of the period you have paid for. The exact steps are in the terms of service."
     },
     {
-      "question": "Can I get the Studio limits without a subscription?",
-      "answer": "Yes — the Credit Pack. It is one payment of $19.95 for 100 boosts, and each boost runs at the Studio per-task ability: 25 files per task, files up to 5 GB, original video containers kept."
+      "question": "Do you give refunds?",
+      "answer": "Refunds are handled case by case and described in the terms of service. If a paid feature did not work for you, contact us through the contact page and we will sort it out."
     },
     {
-      "question": "Do Credit Pack boosts expire?",
-      "answer": "No. The 100 boosts stay on your account until you spend them, and there is no renewal to remember."
-    },
-    {
-      "question": "How do I cancel a subscription?",
-      "answer": "From your account page, in two clicks — no email or support request needed. The plan keeps its full limits until the period you already paid for ends, and does not renew after that."
-    },
-    {
-      "question": "Is the free tier limited?",
-      "answer": "It takes one source file per task, up to 500 MB, and you can save that file as both MP3 and WAV (or MP4 for video), with no sign-up. Paid plans raise the file ceiling and take batches of files at once."
-    },
-    {
-      "question": "Do I need an account to buy a plan?",
-      "answer": "Yes — sign in with Google first, then checkout opens on the payment provider's hosted page. Card details never reach this site, and your plan follows your account to any browser."
-    },
-    {
-      "question": "Can I get a refund?",
-      "answer": "Yes. The [refund policy](/refund/) page sets out eligibility and timing; contact us from the contact page with your purchase details and we will make it right within the stated window."
+      "question": "Is the free tool really free?",
+      "answer": "Yes. The volume booster runs in your browser at no cost within the free limits shown beside the tool, with no account needed to try it."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        "name": "Volume Booster Pro",
-        "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Any (browser-based)",
-        "offers": [
-          {
-            "@type": "Offer",
-            "name": "Pro monthly",
-            "description": "10 files per task, files up to 2 GB, original video containers. $2 for the first month for new customers, then $4.99/mo.",
-            "price": "4.99",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Pro yearly",
-            "description": "The same Pro limits, billed $39 once a year (about $3.25/mo).",
-            "price": "39.00",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Studio monthly",
-            "description": "25 files per task, files up to 5 GB, 100 saved presets, priority email support. $9.99/mo.",
-            "price": "9.99",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Studio yearly",
-            "description": "The same Studio limits, billed $99 once a year (about $8.25/mo).",
-            "price": "99.00",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Credit Pack",
-            "description": "One payment of $19.95 for 100 boosts that never expire, at the Studio per-task ability.",
-            "price": "19.95",
-            "priceCurrency": "USD"
-          }
-        ],
-        "url": "https://volumebooster.shop/pricing/"
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://volumebooster.shop/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Pricing",
-            "item": "https://volumebooster.shop/pricing/"
-          }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "How does the $2 first month work?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The discount is applied at checkout before you pay, so the first month of Pro shows $2, then the subscription continues at $4.99/mo unless cancelled."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I get the Studio limits without a subscription?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes — the $19.95 Credit Pack: one payment for 100 boosts that never expire, at the Studio per-task ability of 25 files per task and 5 GB files."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do I cancel a subscription?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "From your account page; the plan keeps its full limits until the period you paid for ends and does not renew after that."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do I need an account to buy a plan?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes, sign in with Google; checkout runs through a hosted payment provider and card details never reach this site."
-            }
-          }
-        ]
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Plans and pricing",
+    "description": "Pricing for Volume Booster: free use in the browser, Pro at $6 a month or $60 a year.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Volume Booster",
+      "url": "https://volumebooster.shop/"
+    }
   }
 }

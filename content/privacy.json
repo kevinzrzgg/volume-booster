@@ -1,48 +1,34 @@
 {
-  "title": "Privacy Policy – Volume Booster",
-  "description": "Volume Booster stores nothing you process: files stay in your browser. This policy covers account email, hosted checkout data and your rights.",
-  "h1": "Privacy Policy",
-  "heroText": "This site is built so there is very little to protect: your files are processed in your browser and never uploaded. Here is everything that is stored, and by whom.",
+  "title": "Privacy Policy | Volume Booster",
+  "description": "What Volume Booster collects, what stays on your device, and how to reach us about your data.",
+  "h1": "Privacy policy",
+  "heroText": "This site is run by its owner as an independent service. We collect as little as possible: the tool works in your browser, and we do not sell or share personal data.",
   "ctas": [],
   "sections": [
     {
-      "id": "data",
-      "title": "What is stored",
-      "body": "Files and settings you give the tool exist only in your browser for the job and are not kept afterwards. If you sign in with Google, we store the account email to keep your plan, purchases and receipts together. Payment details go to the hosted checkout provider and are never stored by this site."
+      "id": "what-we-process",
+      "title": "What we process",
+      "body": "Using the tool does not require an account. Uploaded files are processed to produce your louder file and are not used for any other purpose. If you create an account or buy a plan, we process the details needed to provide it: your email address and billing status. Payments are handled by Stripe, so we do not store your card details."
     },
     {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "id": "cookies-and-logs",
+      "title": "Cookies and logs",
+      "body": "We use essential cookies to keep the site working and may measure anonymous usage to improve it. Server logs are kept only for security and troubleshooting."
     },
     {
-      "id": "retention",
-      "title": "How long it is kept",
-      "body": "Nothing from the tool persists after you close or refresh the page. The account email is kept while the account is open and deleted on request. The payment provider holds purchase records under its own terms."
-    },
-    {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "Only the cookies that sign-in and checkout need are used. There are no advertising or tracking cookies. To withdraw, clear this site's cookies in your browser — details are on the [cookie notice](/cookies/)."
-    },
-    {
-      "id": "rights",
-      "title": "Your rights",
-      "body": "You can ask to see, correct or delete your account data, or close the account, through the [contact page](/contact/). The [terms](/terms/) cover the service side; the [refund policy](/refund/) covers purchases."
+      "id": "your-choices",
+      "title": "Your choices and contact",
+      "body": "You can ask what we hold about you, ask for correction or deletion, or opt out of non-essential email at any time. Write to us through the message form on the contact page and include the email address the account or purchase uses so we can find it."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Privacy Policy",
-    "author": {
-      "@type": "Organization",
-      "name": "Volume Booster"
-    },
+    "@type": "WebPage",
+    "name": "Privacy policy",
     "publisher": {
       "@type": "Organization",
-      "name": "Volume Booster"
-    },
-    "url": "https://volumebooster.shop/privacy/"
+      "name": "Volume Booster",
+      "url": "https://volumebooster.shop/"
+    }
   }
 }

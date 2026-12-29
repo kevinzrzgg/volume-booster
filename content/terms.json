@@ -1,43 +1,39 @@
 {
-  "title": "Terms of Service – Volume Booster",
-  "description": "Terms for using Volume Booster: acceptable use, the warranty boundary, liability, termination, and the site's independence from the brands it names.",
-  "h1": "Terms of Service",
-  "heroText": "The short version: use the tool on files you have the right to modify, judge results by listening before you rely on them, and paid plans follow the rules below.",
+  "title": "Terms of Service | Volume Booster",
+  "description": "The terms for using Volume Booster: acceptable use, subscriptions, cancelling and refunds.",
+  "h1": "Terms of service",
+  "heroText": "Volume Booster is an independent site run by its owner, not affiliated with any audio software brand named on it. By using the site you agree to these terms.",
   "ctas": [],
   "sections": [
     {
       "id": "acceptable-use",
       "title": "Acceptable use",
-      "body": "Use the site on audio and video you own or have permission to modify. Do not use it to process material you have no right to change, or to break any law that applies to you."
+      "body": "Use the tool only with files you own or have the rights to. Do not upload material you are not licensed to modify, and do not use the site to break any law or another service's rules."
     },
     {
-      "id": "warranty",
-      "title": "No guarantee of results",
-      "body": "The tool is provided as is. We make no promise about how any particular file will sound after boosting, and you confirm the result with the preview before downloading. The site is independent and not affiliated with, endorsed by, or sponsored by any brand it names, including competitors used for comparison."
+      "id": "service",
+      "title": "The service",
+      "body": "The tool is provided as is, without warranty of any kind. We aim to keep it available and accurate, but we do not guarantee that every result will fit every professional use, so listen to your preview before you publish or distribute a boosted file."
+    },
+    {
+      "id": "subscriptions",
+      "title": "Subscriptions, cancelling and refunds",
+      "body": "Pro is a recurring subscription: $6 a month or $60 a year, charged in advance through Stripe, with $1 for a new customer's first month on monthly billing. You can cancel any time and keep access until the end of the paid period. If a paid feature did not work for you, contact us through the contact page and we will refund where it is fair."
     },
     {
       "id": "liability",
-      "title": "Liability",
-      "body": "To the extent the law allows, the site is not liable for lost data or indirect damages arising from use of the tool. Keep your own copy of any file before you modify it."
-    },
-    {
-      "id": "termination",
-      "title": "Termination",
-      "body": "You can stop using the site at any time and cancel a plan from your account. We may suspend an account that breaks these terms; paid periods already purchased run their course or are refunded per the [refund policy](/refund/). Questions go through the [contact page](/contact/); purchases and data handling are also covered in the [privacy policy](/privacy/)."
+      "title": "Liability and independence",
+      "body": "To the extent the law allows, we are not liable for indirect damages or lost data; keep your own backups of original files. We are an independent site and are not affiliated with, sponsored or endorsed by any brand mentioned in our guides."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Terms of Service",
-    "author": {
-      "@type": "Organization",
-      "name": "Volume Booster"
-    },
+    "@type": "WebPage",
+    "name": "Terms of service",
     "publisher": {
       "@type": "Organization",
-      "name": "Volume Booster"
-    },
-    "url": "https://volumebooster.shop/terms/"
+      "name": "Volume Booster",
+      "url": "https://volumebooster.shop/"
+    }
   }
 }

@@ -1,11 +1,11 @@
 {
   "name": "Volume Booster",
   "short_name": "Volume Booster",
-  "description": "Free online volume booster that runs in your browser: make audio and video files louder without clipping, with no upload, no install and no sign-up.",
+  "description": "Shipsite generated site for volume booster",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#0d1417",
-  "theme_color": "#0d1417",
+  "background_color": "#0e1114",
+  "theme_color": "#0e1114",
   "icons": [
     {
       "src": "/favicon.svg",
