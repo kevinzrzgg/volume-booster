@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { Section } from "@/components/Layout";
+import { Faq, Section } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { md } from "@/components/site/md";
 import VolumeBoosterTool from "./VolumeBoosterTool";
@@ -84,14 +84,7 @@ export default function HomePage({ content }: NativeRouteProps) {
         {content.faq?.length ? (
           <section id="faq" className="section" aria-labelledby="faq-title">
             <h2 id="faq-title">{t.faqTitle}</h2>
-            <div className="faq">
-              {content.faq.map((item, i) => (
-                <details key={i} open={i === 0 || undefined}>
-                  <summary>{item.question}</summary>
-                  <p>{md(item.answer)}</p>
-                </details>
-              ))}
-            </div>
+            <Faq items={content.faq} />
           </section>
         ) : null}
         {closing ? (

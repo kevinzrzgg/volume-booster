@@ -47,16 +47,6 @@
             "status": "working",
             "recordKey": "billing-row",
             "observedAt": "2026-12-29"
-          },
-          {
-            "cells": [
-              "First month for new customers",
-              "$1",
-              "—"
-            ],
-            "status": "working",
-            "recordKey": "intro-row",
-            "observedAt": "2026-12-29"
           }
         ],
         "lastCheckedAt": "2026-12-29"
@@ -70,8 +60,8 @@
   ],
   "faq": [
     {
-      "question": "What happens after the $1 first month?",
-      "answer": "The intro price covers your first month as a new customer. From month two the plan charges its regular $6 a month until you cancel."
+      "question": "What happens after the intro first month?",
+      "answer": "The intro price covers your first month as a new customer. From month two the plan charges its regular monthly price until you cancel."
     },
     {
       "question": "Can I cancel?",

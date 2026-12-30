@@ -576,26 +576,41 @@ select, input, textarea {
   color-scheme: dark;
 }
 
-/* Upload area */
+/* The upload area is a zone inside the console card, not a second card: it is
+   defined by a fill one tone step above the card (no outline), and the hover,
+   drag-over and pressed states are tone steps of that fill. */
 .dropzone {
   position: relative;
-  border: 2px dashed var(--edge);
   border-radius: 10px;
-  background: var(--background);
+  background: var(--surface-alt);
   cursor: pointer;
   padding: 28px 32px;
-  transition: border-color .15s ease-out, background-color .15s ease-out;
+  transition: background-color .15s ease-out;
 }
 
-.dropzone:hover,
+.dropzone:hover {
+  background: #1c262d;
+}
+
 .dropzone.drag-over {
-  border-color: var(--accent);
-  background: #122025;
+  background: #24313a;
 }
 
 .dropzone:active {
-  background: #0a1519;
+  background: #10161a;
   transform: scale(.98);
+}
+
+/* FAQ rows separate with space, not hairlines: the kit rules between the list
+   and its items go, and the rows keep their gap (class selectors win over the
+   kit zero-specificity :where rules). */
+main .ss-faq {
+  border-block-start: 0;
+  gap: var(--ss-related, 1rem);
+}
+
+.ss-faq-item {
+  border-block-end: 0;
 }
 
 /* Native file control stays in the DOM so .click() still opens the picker,
