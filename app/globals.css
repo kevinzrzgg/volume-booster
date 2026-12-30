@@ -156,25 +156,15 @@ select, input, textarea {
 
 .section > h2 {
   max-width: var(--measure);
-  margin-inline: auto;
 }
 
 .section + .section {
   border-top: none;
 }
 
-/* Reading pages and the sections below a tool sit on one shared centred
-   column, so no page reads as a narrow strip against a wide shell. */
-main.shell.read > .hero,
-main.shell.read > .section,
-main.shell.read > article > .hero,
-main.shell.read > article > .section,
-main.shell.read > article > .split,
-main.shell.guide > .section,
-main.shell.guide > article > .section {
-  max-width: 920px;
-  margin-inline: auto;
-}
+/* Every section stretches to the feature track on every page; the reading
+   measure inside them comes from --measure, so header, tool, prose, cards and
+   footer all start on the kit's one left edge. */
 
 /* Skip link */
 .skip-link {
@@ -198,6 +188,19 @@ main.shell.guide > article > .section {
 .site-head {
   position: relative;
   background: var(--surface);
+}
+
+/* The chrome sits on the kit's lines grid, so its content shares the page's
+   one left edge (the feature line) at every width. */
+.site-lines {
+  display: grid;
+  grid-template-columns: var(--ss-lines);
+}
+
+.site-lines > .site-head-in,
+.site-lines > .site-foot-in {
+  grid-column: feature;
+  min-inline-size: 0;
 }
 
 .site-head-in {
@@ -1513,8 +1516,9 @@ main a.btn-primary {
   --ss-measure: var(--measure);
 }
 
-/* One centred reading column on every page; the hero title stays on the
-   container's left edge above the tool. */
+/* Reading elements sit on the shared left edge, capped at the measure, so
+   every block under the tool starts on the line the header and footer share.
+   The home closing band keeps its own centred moment. */
 .prose-p,
 .lede,
 .point-list,
@@ -1523,7 +1527,16 @@ main a.btn-primary {
 .faq summary,
 .faq p,
 .steps {
+  margin-inline: 0;
+}
+
+.closing h2,
+.closing p {
   margin-inline: auto;
+}
+
+.closing .cta-row {
+  justify-content: center;
 }
 
 .section h2,

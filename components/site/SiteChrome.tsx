@@ -50,7 +50,8 @@ export function SiteHeader({
 
   return (
     <header className="site-head">
-      <div className="shell site-head-in">
+      <div className="shell site-lines">
+        <div className="site-head-in">
         <Link href="/" className="brand" aria-label={`${config.brandName} home`}>
           {config.brandLogo ? (
             <img src={config.brandLogo} alt="" className="brand-logo" />
@@ -89,6 +90,7 @@ export function SiteHeader({
             </svg>
           </button>
         </div>
+        </div>
       </div>
       {menuOpen ? (
         <div className="site-menu" id="site-menu">
@@ -119,7 +121,8 @@ export function SiteFooter({ config = siteConfig }: { config?: SiteConfig }) {
   const email = config.contactEmail ?? "";
   return (
     <footer className="site-foot">
-      <div className="shell site-foot-in">
+      <div className="shell site-lines">
+        <div className="site-foot-in">
         <div className="foot-groups">
           {(config.footerGroups ?? []).map((group) => (
             <nav key={group.title} className="foot-group" aria-label={group.title}>
@@ -143,6 +146,7 @@ export function SiteFooter({ config = siteConfig }: { config?: SiteConfig }) {
           </div>
         </div>
         <p className="foot-note">{config.footerNote}</p>
+      </div>
       </div>
     </footer>
   );

@@ -8,8 +8,7 @@
 export const CEILING_LINEAR = 0.966; // ≈ -0.3 dBFS
 /** The gain above which the limiter works hard (amber on the meter). */
 export const AMBER_GAIN_PCT = 300;
-/** Largest file the free tier accepts, in bytes (500 MB — the pricing contract's free max_file_mb). */
-export const MAX_FILE_BYTES = 500 * 1024 * 1024;
+/** Absolute decode guard above the plan limits (the contract's free max_file_mb is 200 MB; Pro allows files up to 5000 MB). The tool enforces the per-plan limit itself via limits.max_file_mb. */
 /** Slider bounds, in percent. */
 export const MIN_GAIN_PCT = 100;
 export const MAX_GAIN_PCT = 600;
