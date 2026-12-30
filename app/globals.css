@@ -577,11 +577,11 @@ select, input, textarea {
 }
 
 /* The upload area is a zone inside the console card, not a second card: it is
-   defined by a fill one tone step above the card (no outline), and the hover,
-   drag-over and pressed states are tone steps of that fill. */
+   defined by a fill one tone step below the card (no outline, no rounded edge
+   of its own — a second rounded box inside the card reads as a nested card),
+   and the hover, drag-over and pressed states are tone steps of that fill. */
 .dropzone {
   position: relative;
-  border-radius: 10px;
   background: var(--surface-alt);
   cursor: pointer;
   padding: 28px 32px;
