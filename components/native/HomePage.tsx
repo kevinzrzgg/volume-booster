@@ -1,20 +1,33 @@
 import Link from "next/link";
+
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { md } from "@/components/site/md";
 import VolumeBoosterTool from "./VolumeBoosterTool";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
+import type { PageTable } from "../../lib/content";
 
-/** The home page: the boost console on the first screen, then the sections
- * the copy gives, in their order, and the page ends back at the tool. */
+// The home page (comp: the console is the first screen under one headline
+// line; the short answer sits under the tool; then the content sections in
+// the array's order, the FAQ, and the closing action anchored back to the
+// tool). Sections render by mapping content.sections — never by id.
+
+const MONTHS = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
+];
+
+function formatDate(iso: string): string {
+  const [y, m, d] = iso.split("-").map(Number);
+  if (!y || !m || !d) return iso;
+  return `${d} ${MONTHS[m - 1]} ${y}`;
+}
+
 export default function HomePage({ content }: NativeRouteProps) {
   const t = uiStringsFor("en");
-  // The copy's own faq section (id "faq") is where content.faq renders; the page
-  // ends inside it with the one action back at the tool.
-  const faqSection = content.sections.find((section) => section.id === "faq");
-  const closing = faqSection ?? content.sections[content.sections.length - 1];
-  const body = content.sections.filter((section) => section !== closing);
   const cta = content.ctas?.[0];
+  const closing = content.sections[content.sections.length - 1];
+  const body = content.sections.slice(0, -1);
   return (
     <>
       <SiteHeader />
@@ -23,72 +36,63 @@ export default function HomePage({ content }: NativeRouteProps) {
           <div className="hero">
             <h1>{content.h1}</h1>
           </div>
-          <div id="tool" className="tool-anchor" data-tool="volume-booster">
+          <div id="boost-tool" className="tool-anchor" data-tool="volume-booster">
             <VolumeBoosterTool t={t} />
           </div>
           <p className="lede">{md(content.heroText)}</p>
         </div>
-
         {body.map((section) => (
-          <section key={section.id} id={section.id} className="section" aria-labelledby={`${section.id}-title`}>
+          <section
+            key={section.id}
+            id={section.id}
+            className="section"
+            aria-labelledby={`${section.id}-title`}
+          >
             <h2 id={`${section.id}-title`}>{section.title}</h2>
             {section.body ? <p className="prose-p">{md(section.body)}</p> : null}
             {section.id === "how-it-works" ? <BoostPathFigure /> : null}
             {section.steps?.length ? (
               <ol className="steps">
-                {section.steps.map((step, index) => (
-                  <li key={step.title ?? index}>
-                    <strong>{step.title}</strong>
-                    {step.body ? <span>{md(step.body)}</span> : null}
+                {section.steps.map((step, i) => (
+                  <li key={i}>
+                    <span className="step-num" aria-hidden="true">
+                      {i + 1}
+                    </span>
+                    <span>
+                      <strong>{step.title}</strong> — {md(step.body)}
+                    </span>
                   </li>
                 ))}
               </ol>
             ) : null}
-            {section.id === "privacy" ? <LocalOrCloudTable /> : null}
-            {section.id === "formats" ? <FormatsTable /> : null}
-            {section.items?.length ? (
-              <ul className="point-list">
-                {section.items.map((item, index) => (
-                  <li key={item.title ?? index}>
-                    {item.title ? <strong>{item.title}</strong> : null}
-                    {item.title && item.body ? " " : null}
-                    {item.body ? <span>{md(item.body)}</span> : null}
-                  </li>
-                ))}
-              </ul>
-            ) : null}
+            {section.table ? <ContentTable table={section.table} /> : null}
           </section>
         ))}
-
-        {content.faq?.length && faqSection ? (
-          <section id={faqSection.id} className="section" aria-labelledby={`${faqSection.id}-title`}>
-            <h2 id={`${faqSection.id}-title`}>{faqSection.title}</h2>
+        {content.faq?.length ? (
+          <section id="faq" className="section" aria-labelledby="faq-title">
+            <h2 id="faq-title">{t.faqTitle}</h2>
             <div className="faq">
-              {content.faq.map((entry) => (
-                <details key={entry.question}>
-                  <summary>{entry.question}</summary>
-                  <p>{md(entry.answer)}</p>
+              {content.faq.map((item, i) => (
+                <details key={i} open={i === 0 || undefined}>
+                  <summary>{item.question}</summary>
+                  <p>{md(item.answer)}</p>
                 </details>
               ))}
             </div>
-            {cta ? (
-              <p className="closing-action">
-                <Link className="btn-primary" href="#tool">
-                  {cta.label}
-                </Link>
-              </p>
-            ) : null}
           </section>
-        ) : closing ? (
-          <section id={closing.id} className="section closing" aria-labelledby={`${closing.id}-title`}>
+        ) : null}
+        {closing ? (
+          <section
+            id={closing.id}
+            className="section closing"
+            aria-labelledby={`${closing.id}-title`}
+          >
             <h2 id={`${closing.id}-title`}>{closing.title}</h2>
             {closing.body ? <p className="prose-p">{md(closing.body)}</p> : null}
             {cta ? (
-              <p className="closing-action">
-                <Link className="btn-primary" href="#tool">
-                  {cta.label}
-                </Link>
-              </p>
+              <Link className="btn btn-primary" href="#boost-tool">
+                {cta.label}
+              </Link>
             ) : null}
           </section>
         ) : null}
@@ -98,88 +102,68 @@ export default function HomePage({ content }: NativeRouteProps) {
   );
 }
 
-/** Where the job happens: this tool vs an upload service, drawn as a table. */
-function LocalOrCloudTable() {
-  const rows = [
-    ["Processing happens on", "Your device, inside the browser", "A remote server"],
-    ["Sent during the job", "Nothing — the file never leaves the machine", "The whole file, uploaded first"],
-    ["The job starts", "The moment you set the gain", "After the upload and a queue wait"],
-  ];
-  return (
-    <table className="boost-table">
-      <caption>Local boosting against an upload service</caption>
-      <thead>
-        <tr>
-          <th scope="col"></th>
-          <th scope="col">This tool</th>
-          <th scope="col">Upload tools</th>
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map(([what, local, cloud]) => (
-          <tr key={what}>
-            <th scope="row">{what}</th>
-            <td>{local}</td>
-            <td>{cloud}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  );
-}
-
-/** What each input saves as, per plan — same facts as the copy above it. */
-function FormatsTable() {
-  const rows = [
-    ["Audio files", "MP3", "MP3"],
-    ["Video files", "MP4", "MP4, or the original container (MOV, MKV, AVI, WebM)"],
-  ];
-  return (
-    <table className="boost-table">
-      <caption>What your file saves as</caption>
-      <thead>
-        <tr>
-          <th scope="col">You bring</th>
-          <th scope="col">Free tool saves</th>
-          <th scope="col">Paid plans save</th>
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map(([input, free, paid]) => (
-          <tr key={input}>
-            <th scope="row">{input}</th>
-            <td>{free}</td>
-            <td>{paid}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  );
-}
-
-/** Four local stages of a boost, drawn in code so the how-to is not a wall of text. */
+// The pipeline figure: four plain nodes, the order a boost actually runs in.
 function BoostPathFigure() {
-  const stages = ["Decode", "Peak", "Gain", "Limit"];
+  const nodes = ["Add the file", "Read the peak", "Apply the gain", "Save MP3 or WAV"];
   return (
-    <figure className="boost-path" aria-label="Four stages of a local boost: decode, peak, gain, limiter">
-      <svg viewBox="0 0 520 72" role="img" focusable="false" aria-hidden="true">
-        {stages.map((label, i) => {
-          const x = i * 132;
-          return (
-            <g key={label}>
-              {i < stages.length - 1 ? (
-                <line x1={x + 96} y1="28" x2={x + 128} y2="28" className="bp-arrow" />
-              ) : null}
-              <rect x={x} y="8" width="96" height="40" rx="8" className="bp-box" />
-              <text x={x + 48} y="34" textAnchor="middle" className="bp-label">
-                {label}
-              </text>
-            </g>
-          );
-        })}
-      </svg>
-      <figcaption>Decode, measure the peak, apply gain, then hold the ceiling — all in the browser.</figcaption>
+    <figure className="boost-path">
+      <ol>
+        {nodes.map((node, i) => (
+          <li key={node}>
+            <span className="bp-num" aria-hidden="true">
+              {i + 1}
+            </span>
+            <span>{node}</span>
+          </li>
+        ))}
+      </ol>
+      <figcaption>From a quiet original to a louder master — every step runs on this page.</figcaption>
     </figure>
   );
 }
 
+// The formats-and-limits table renders the content table verbatim, with the
+// checked date stated once beside it as a <time>.
+function ContentTable({ table }: { table: PageTable }) {
+  const rows = (table.rows ?? []) as Array<{ cells?: string[] } | string[]>;
+  const cells = (row: { cells?: string[] } | string[]): string[] =>
+    Array.isArray(row) ? (row as string[]) : (row.cells ?? []);
+  return (
+    <figure className="table-wrap ss-scroll">
+      <table className="boost-table">
+        {table.caption ? <caption>{table.caption}</caption> : null}
+        {table.columns?.length ? (
+          <thead>
+            <tr>
+              {table.columns.map((column, i) => (
+                <th key={i} scope="col">
+                  {column}
+                </th>
+              ))}
+            </tr>
+          </thead>
+        ) : null}
+        <tbody>
+          {rows.map((row, i) => {
+            const cs = cells(row);
+            return (
+              <tr key={i}>
+                <th scope="row">{cs[0]}</th>
+                {cs.slice(1).map((cell, j) => (
+                  <td key={j}>{cell}</td>
+                ))}
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      {table.lastCheckedAt ? (
+        <figcaption className="table-note">
+          {t.tableNote} <time dateTime={table.lastCheckedAt}>{formatDate(table.lastCheckedAt)}</time>.
+        </figcaption>
+      ) : null}
+    </figure>
+  );
+}
+
+const t = uiStringsFor("en");

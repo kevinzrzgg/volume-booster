@@ -1,13 +1,16 @@
 "use client";
 
+// The volume booster: one MP3 or WAV file, one gain fader (100–600%), a
+// limiter that holds the ceiling, MP3/WAV export. Everything runs in the
+// visitor's browser — the file is never uploaded. Free plan limits (1 file
+// per task, 200 MB) come from the Worker's /api/pay/plan answer, never from
+// a copy of the limits kept here.
 import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import {
   AMBER_GAIN_PCT,
-  buildBoostChain,
-  MAX_FILE_BYTES,
   MAX_GAIN_PCT,
   MIN_GAIN_PCT,
-  type Analysis,
   analyzeBuffer,
   bufferPeak,
   encodeMp3,
@@ -17,28 +20,22 @@ import {
   renderBoosted,
   waveformBars,
 } from "@/lib/audio-boost";
-import { boostVideoFile, isVideoFile, VIDEO_CORE_MB, type EngineStage } from "@/lib/video-export";
-import { ResultOfferCard, SizeLimitCard, usePlanLimits } from "@/components/native/PaywallCards";
+import { usePlanLimits } from "@/components/native/PaywallCards";
 import { track } from "@/lib/events";
 import type { UiStrings } from "@/lib/ui-strings";
 
 type Phase = "idle" | "ready" | "rendering" | "encoding" | "done" | "error";
+type PresetKey = "preset50" | "preset2" | "preset3" | "presetMax";
 
-const BOOST_OPTIONS = [100, 150, 200, 300, 600];
-
-function boostLabel(pct: number, t: UiStrings): string {
-  const db = gainToDb(pct);
-  return `${pct}% (${dbStr(db)} dB)${pct > AMBER_GAIN_PCT ? ` — ${t.hotOption}` : ""}`;
-}
+const PRESETS: Array<{ pct: number; key: PresetKey }> = [
+  { pct: 150, key: "preset50" },
+  { pct: 200, key: "preset2" },
+  { pct: 300, key: "preset3" },
+  { pct: 600, key: "presetMax" },
+];
 
 function dbStr(db: number): string {
   return `${db >= 0 ? "+" : ""}${db.toFixed(1)}`;
-}
-
-function fmtDur(seconds: number): string {
-  const m = Math.floor(seconds / 60);
-  const r = Math.round(seconds - m * 60);
-  return `${m}:${String(r).padStart(2, "0")}`;
 }
 
 function fmtSize(bytes: number): string {
@@ -49,445 +46,368 @@ function fmtSize(bytes: number): string {
 export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
   const [phase, setPhase] = useState<Phase>("idle");
   const [fileName, setFileName] = useState("");
-  const [fileKind, setFileKind] = useState<"audio" | "video" | null>(null);
   const [gain, setGain] = useState(200);
-  const [analysis, setAnalysis] = useState<Analysis | null>(null);
+  const [analysis, setAnalysis] = useState<Record<string, number | undefined> | null>(null);
   const [bars, setBars] = useState<number[] | null>(null);
   const [boostedPeakDb, setBoostedPeakDb] = useState<number | null>(null);
   const [error, setError] = useState("");
+  const [limitNote, setLimitNote] = useState("");
   const [busyLabel, setBusyLabel] = useState("");
   const [dragOver, setDragOver] = useState(false);
   const [resultUrl, setResultUrl] = useState("");
-  const [resultIsVideo, setResultIsVideo] = useState(false);
-  const [videoOnly, setVideoOnly] = useState(false);
-  const [limitHit, setLimitHit] = useState<null | "size" | "files" | "container">(null);
-  const [keepContainer, setKeepContainer] = useState(false);
-  const [savedName, setSavedName] = useState("");
-  const [pct, setPct] = useState<number | null>(null);
-  const [ab, setAb] = useState<"original" | "boosted">("boosted");
-  const { limits, paid, proMaxFileMb } = usePlanLimits();
-  const fileRef = useRef<File | null>(null);
-  const videoDoneRef = useRef(false);
+  const [mp3Kbps, setMp3Kbps] = useState(192);
+  const [playing, setPlaying] = useState<"original" | "boosted" | null>(null);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const { limits, paid } = usePlanLimits();
 
   const bufferRef = useRef<AudioBuffer | null>(null);
   const audioCtxRef = useRef<AudioContext | null>(null);
-  const boostedChainRef = useRef<{ input: GainNode; output: AudioNode } | null>(null);
   const sourcesRef = useRef<AudioBufferSourceNode[]>([]);
   const analyserRef = useRef<AnalyserNode | null>(null);
   const rafRef = useRef(0);
   const meterRef = useRef<HTMLDivElement | null>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
-  const gainInputRef = useRef<HTMLInputElement>(null);
-  const selectRef = useRef<HTMLSelectElement | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const rangeRef = useRef<HTMLInputElement | null>(null);
   const lastFileRef = useRef("");
-  const [playing, setPlaying] = useState<"original" | "boosted" | null>(null);
-  const [moreOpen, setMoreOpen] = useState(false);
-
-  // Anonymous measurement funnel: one attempt per page load, tool_job once at
-  // the visitor's first action after a result or a failure. Nothing about the
-  // file itself (name, contents) is ever sent.
-  const attemptIdRef = useRef("");
+  const attemptIdRef = useRef<string | null>(null);
   const attemptStartedRef = useRef(false);
   const attemptStartRef = useRef(0);
-  const outcomeRef = useRef<"success" | "error" | "">("");
-  const jobReportedRef = useRef(false);
-  const kindRef = useRef<"audio" | "video">("audio");
-
-  const reportToolJob = (next: "play" | "download" | "adjust") => {
-    if (!outcomeRef.current || jobReportedRef.current) return;
-    jobReportedRef.current = true;
-    track("tool_job", {
-      attempt_id: attemptIdRef.current,
-      next,
-      outcome: outcomeRef.current,
-      ms: Date.now() - attemptStartRef.current,
-      dur_s: Math.round(bufferRef.current?.duration ?? 0),
-      fmt: kindRef.current,
-    });
-  };
+  const jobsRef = useRef<{ [k: string]: Promise<void> | undefined }>({});
+  const renderedRef = useRef<{ gain: number; rendered: AudioBuffer } | null>(null);
+  const gainRef = useRef(gain);
+  gainRef.current = gain;
+  const phaseRef = useRef(phase);
+  phaseRef.current = phase;
+  const mp3KbpsRef = useRef(mp3Kbps);
+  mp3KbpsRef.current = mp3Kbps;
+  const decodeRef = useRef<(file: File) => void>(() => undefined);
+  const kindRef = useRef("audio");
 
   const decoded = phase !== "idle" && phase !== "error";
+  const busy = phase === "rendering" || phase === "encoding";
+  const canPlay = decoded && !busy;
   const safeCapPct = analysis?.safeGainPct ?? MAX_GAIN_PCT;
   const safePos = ((Math.min(safeCapPct, MAX_GAIN_PCT) - MIN_GAIN_PCT) / (MAX_GAIN_PCT - MIN_GAIN_PCT)) * 100;
-  const canPlay = decoded && phase !== "rendering" && phase !== "encoding";
+  const hotWarning = analysis !== null && gain > AMBER_GAIN_PCT;
+  const limitsLine =
+    limits.files_per_task === 1
+      ? t.limitsLineOne.replace("{mb}", String(limits.max_file_mb))
+      : t.limitsLineMany.replace("{n}", String(limits.files_per_task)).replace("{mb}", String(limits.max_file_mb));
 
   const stopPlayback = useCallback(() => {
     for (const s of sourcesRef.current) {
       try {
+        s.onended = null;
         s.stop();
       } catch {
         /* already stopped */
       }
     }
     sourcesRef.current = [];
+    analyserRef.current = null;
     cancelAnimationFrame(rafRef.current);
-    if (playing) setPlaying(null);
-  }, [playing]);
+    rafRef.current = 0;
+    if (meterRef.current) meterRef.current.style.setProperty("--level", "0");
+    setPlaying(null);
+  }, []);
 
-  useEffect(() => () => stopPlayback(), []); // eslint-disable-line react-hooks/exhaustive-deps
-
-  // Live meter while the boosted preview plays.
   const driveMeter = useCallback(() => {
     const analyser = analyserRef.current;
     const meter = meterRef.current;
     if (!analyser || !meter) return;
     const data = new Uint8Array(analyser.fftSize);
     const tick = () => {
-      analyser.getFloatTimeDomainData(data as unknown as Float32Array<ArrayBuffer>);
+      const a = analyserRef.current;
+      if (!a) return;
+      a.getByteTimeDomainData(data);
       let peak = 0;
-      for (let i = 0; i < data.length; i++) {
-        const v = Math.abs(data[i]);
+      for (let i = 0; i < data.length; i += 1) {
+        const v = Math.abs(data[i] - 128) / 128;
         if (v > peak) peak = v;
       }
-      const level = Math.min(1, peak / 0.966);
-      meter.style.setProperty("--level", String(level));
+      meter.style.setProperty("--level", String(Math.min(1, peak * 1.15)));
       rafRef.current = requestAnimationFrame(tick);
     };
+    cancelAnimationFrame(rafRef.current);
     rafRef.current = requestAnimationFrame(tick);
   }, []);
 
   const play = useCallback(
-    (which: "original" | "boosted") => {
-      const ctx = audioCtxRef.current;
+    async (which: "original" | "boosted") => {
       const buffer = bufferRef.current;
-      if (!ctx || !buffer) return;
-      stopPlayback();
-      const source = ctx.createBufferSource();
-      source.buffer = buffer;
-      if (which === "original") {
-        source.connect(ctx.destination);
-      } else {
-        const chain = boostedChainRef.current ?? (() => {
-          const built = buildBoostChain(ctx, 100);
-          boostedChainRef.current = built;
-          const analyser = ctx.createAnalyser();
-          analyser.fftSize = 1024;
-          analyserRef.current = analyser;
-          built.output.connect(analyser);
-          analyser.connect(ctx.destination);
-          return built;
-        })();
-        chain.input.gain.value = gain / 100;
-        source.connect(chain.input);
-        driveMeter();
+      if (!buffer || !canPlay) return;
+      if (playing === which) {
+        stopPlayback();
+        return;
       }
-      source.onended = () => {
-        if (sourcesRef.current.includes(source)) {
-          sourcesRef.current = [];
-          setPlaying(null);
-          cancelAnimationFrame(rafRef.current);
+      stopPlayback();
+      try {
+        let sourceBuffer = buffer;
+        if (which === "boosted") {
+          const cached = renderedRef.current;
+          if (cached && cached.gain === gainRef.current) {
+            sourceBuffer = cached.rendered;
+          } else {
+            const rendered = await renderBoosted(buffer, gainRef.current);
+            renderedRef.current = { gain: gainRef.current, rendered };
+            sourceBuffer = rendered;
+            setBoostedPeakDb(20 * Math.log10(Math.max(bufferPeak(rendered), 1e-6)));
+          }
         }
-      };
-      source.start();
-      sourcesRef.current = [source];
-      setPlaying(which);
-      reportToolJob("play");
+        let ctx = audioCtxRef.current;
+        if (!ctx || ctx.state === "closed") {
+          ctx = new AudioContext();
+          audioCtxRef.current = ctx;
+        }
+        if (ctx.state === "suspended") await ctx.resume();
+        const source = ctx.createBufferSource();
+        source.buffer = sourceBuffer;
+        const gainNode = ctx.createGain();
+        gainNode.gain.value = which === "boosted" ? gainRef.current / 100 : 1;
+        const comp = ctx.createDynamicsCompressor();
+        comp.threshold.value = -1;
+        comp.knee.value = 0;
+        comp.ratio.value = 20;
+        comp.attack.value = 0.003;
+        comp.release.value = 0.25;
+        const analyser = ctx.createAnalyser();
+        analyser.fftSize = 256;
+        source.connect(gainNode);
+        gainNode.connect(comp);
+        comp.connect(analyser);
+        analyser.connect(ctx.destination);
+        sourcesRef.current = [source];
+        analyserRef.current = analyser;
+        analyserRef.current = analyser;
+        driveMeter();
+        source.onended = () => {
+          setPlaying(null);
+        };
+        source.start();
+        setPlaying(which);
+      } catch (e) {
+        console.warn("PLAY-FAIL", e);
+        setPlaying(null);
+      }
     },
-    [gain, driveMeter, stopPlayback],
+    [canPlay, playing, stopPlayback, driveMeter],
   );
 
-  const loadSample = useCallback(async () => {
-    try {
+  const swapResult = useCallback((url: string) => {
+    setResultUrl((old) => {
+      if (old) URL.revokeObjectURL(old);
+      return url;
+    });
+  }, []);
+
+  const download = useCallback(
+    (format: "mp3" | "wav") => {
+      const buffer = bufferRef.current;
+      if (!buffer || jobsRef.current[format]) return;
       setError("");
-      const res = await fetch("/examples/scott-joplin-maple-leaf-rag.mp3");
-      if (!res.ok) throw new Error(String(res.status));
-      const blob = await res.blob();
-      const file = new File([blob], "scott-joplin-maple-leaf-rag.mp3", { type: "audio/mpeg" });
-      const dt = new DataTransfer();
-      dt.items.add(file);
-      if (fileInputRef.current) fileInputRef.current.files = dt.files;
-      await decodeRef.current?.(file);
-    } catch {
-      setError(t.errDecode);
-      setPhase("error");
-    }
-  }, [t]);
+      setBusyLabel(format === "mp3" ? t.encodingMp3 : t.encodingWav);
+      if (phaseRef.current !== "rendering" && phaseRef.current !== "encoding") setPhase("encoding");
+      const base = fileName.replace(/\.[^.]+$/, "") || "boosted";
+      const job = (async () => {
+        try {
+          let rendered: AudioBuffer;
+          const cached = renderedRef.current;
+          if (cached && cached.gain === gainRef.current) {
+            rendered = cached.rendered;
+          } else {
+            rendered = await renderBoosted(buffer, gainRef.current);
+            renderedRef.current = { gain: gainRef.current, rendered };
+          }
+          const blob =
+            format === "wav"
+              ? new Blob([encodeWav(rendered) as unknown as BlobPart], { type: "audio/wav" })
+              : new Blob([(await encodeMp3(rendered, mp3KbpsRef.current)) as unknown as BlobPart], { type: "audio/mpeg" });
+          const url = URL.createObjectURL(blob);
+          swapResult(url);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `${base}-boosted.${format}`;
+          a.click();
+          setBoostedPeakDb(20 * Math.log10(Math.max(bufferPeak(rendered), 1e-6)));
+          setPhase("done");
+          track("export", { attempt_id: attemptIdRef.current, format, gain_pct: gainRef.current });
+        } catch (e) {
+          console.warn("EXPORT-FAIL", e);
+          setError(t.errExport);
+          setPhase("done");
+        } finally {
+          delete jobsRef.current[format];
+          setBusyLabel("");
+        }
+      })();
+      jobsRef.current[format] = job;
+    },
+    [fileName, t.encodingMp3, t.encodingWav, t.errExport, swapResult],
+  );
 
   const decode = useCallback(
     async (file: File) => {
       const sig = `${file.name}:${file.size}:${file.lastModified}`;
-      if (sig === lastFileRef.current) return; // already decoding / decoded
+      if (sig === lastFileRef.current) return;
       lastFileRef.current = sig;
       if (!attemptIdRef.current) attemptIdRef.current = crypto.randomUUID();
       attemptStartRef.current = Date.now();
-      kindRef.current = file.type.startsWith("video") ? "video" : "audio";
+      kindRef.current = "audio";
       if (!attemptStartedRef.current) {
         attemptStartedRef.current = true;
         track("task_start", { attempt_id: attemptIdRef.current });
       }
       stopPlayback();
       setError("");
+      setLimitNote("");
       setBoostedPeakDb(null);
       renderedRef.current = null;
-      setVideoOnly(false);
       setFileName(file.name);
-      setFileKind(file.type.startsWith("video") || /\.(mp4|webm|mov|mkv)$/i.test(file.name) ? "video" : "audio");
-      const media =
-        file.type.startsWith("audio") ||
-        file.type.startsWith("video") ||
-        /\.(mp3|wav|m4a|flac|ogg|oga|aac|mp4|webm|mov|mkv)$/i.test(file.name);
-      if (!media) {
-        outcomeRef.current = "error";
+      const isAudio = file.type.startsWith("audio") || /\.(mp3|wav)$/i.test(file.name);
+      if (!isAudio) {
+        lastFileRef.current = "";
         track("task_error", { attempt_id: attemptIdRef.current, reason: "not_media" });
         setError(t.errNotMedia);
         setPhase("error");
         return;
       }
-      const maxBytes = (limits.max_file_mb || 500) * 1024 * 1024;
+      const maxBytes = (limits.max_file_mb || 200) * 1024 * 1024;
       if (file.size > maxBytes) {
-        outcomeRef.current = "error";
+        lastFileRef.current = "";
         track("task_error", { attempt_id: attemptIdRef.current, reason: "too_large" });
-        setLimitHit(paid ? null : "size");
-        setError(paid ? t.errTooLarge : "");
+        setError(t.errTooLarge.replace("{size}", fmtSize(file.size)).replace("{mb}", String(limits.max_file_mb)));
         setPhase("error");
         return;
       }
-      fileRef.current = file;
+      bufferRef.current = null;
+      setAnalysis(null);
+      setBars(null);
       setPhase("rendering");
       setBusyLabel(t.working);
-      setError("");
       try {
         const array = await file.arrayBuffer();
-        const Ctx = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-        const ctx = audioCtxRef.current ?? new Ctx();
-        audioCtxRef.current = ctx;
+        let ctx = audioCtxRef.current;
+        if (!ctx || ctx.state === "closed") {
+          ctx = new AudioContext();
+          audioCtxRef.current = ctx;
+        }
         let buffer: AudioBuffer;
-        // decodeAudioData refuses some well-formed WAVs (e.g. a zero-sample
-        // data chunk) AND detaches the buffer it was handed, so give it a
-        // copy and parse the header from the original ourselves.
         let decodedOk = true;
         try {
           buffer = await ctx.decodeAudioData(array.slice(0));
         } catch {
           const wav = parseWavHeader(array);
-          if (isVideoFile(file)) {
-            // The picture track is what ffmpeg keeps and the sound is boosted
-            // at export, so preview metering is skipped rather than blocking.
-            decodedOk = false;
-            buffer = ctx.createBuffer(1, 1, 22050);
-          } else if (!wav) {
-            throw new Error("undecodable");
-          } else {
-            console.warn("decode fallback: parsed WAV header directly");
-            const ch = Math.max(1, Math.min(2, wav.channels));
-            const rate = Math.max(8000, Math.min(96000, wav.sampleRate));
-            buffer = ctx.createBuffer(ch, Math.max(1, wav.frames), rate);
-          }
+          if (!wav) throw new Error("undecodable");
+          decodedOk = false;
+          buffer = ctx.createBuffer(
+            Math.max(1, Math.min(2, wav.channels)),
+            Math.max(1, wav.frames),
+            Math.max(8000, Math.min(96000, wav.sampleRate)),
+          );
         }
         bufferRef.current = buffer;
-        outcomeRef.current = "success";
-        track("task_complete", {
-          attempt_id: attemptIdRef.current,
-          ms: Date.now() - attemptStartRef.current,
-          dur_s: Math.round(buffer.duration),
-          fmt: kindRef.current,
-        });
         if (decodedOk) {
-          setAnalysis(analyzeBuffer(buffer));
+          setAnalysis(analyzeBuffer(buffer) as unknown as Record<string, number | undefined>);
           setBars(waveformBars(buffer));
-          setVideoOnly(false);
-        } else {
-          setAnalysis(null);
-          setBars(null);
-          setVideoOnly(true);
         }
         setPhase("ready");
+        track("task_complete", {
+          attempt_id: attemptIdRef.current,
+          ms: Math.round(Date.now() - attemptStartRef.current),
+          dur_s: Math.round(buffer.duration),
+          fmt: "audio",
+        });
       } catch (e) {
         console.warn("DECODE-FAIL", e);
-        outcomeRef.current = "error";
+        lastFileRef.current = "";
         track("task_error", { attempt_id: attemptIdRef.current, reason: "decode_failed" });
-        lastFileRef.current = ""; // a re-press decodes again instead of bouncing off the same-file guard
         setError(t.errDecode);
         setPhase("error");
       }
     },
-    [t, limits, paid],
+    [t.errNotMedia, t.errTooLarge, t.working, t.errDecode, limits.max_file_mb, stopPlayback],
   );
 
-  // Measure the boosted preview whenever gain changes on a decoded file:
-  // a short offline render of the whole file through the same chain the
-  // download uses, debounced while the slider moves.
-  useEffect(() => {
-    const buffer = bufferRef.current;
-    if (!decoded || !buffer) return;
-    if (boostedChainRef.current) boostedChainRef.current.input.gain.value = gain / 100;
-    let cancelled = false;
-    const timer = window.setTimeout(() => {
-      renderBoosted(buffer, gain)
-        .then((rendered) => {
-          if (!cancelled) setBoostedPeakDb(20 * Math.log10(Math.max(bufferPeak(rendered), 1e-6)));
-        })
-        .catch(() => {});
-    }, 250);
-    return () => {
-      cancelled = true;
-      window.clearTimeout(timer);
-    };
-  }, [gain, decoded]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  // Slider + presets move together; presets carry their dB in the label.
-  const setGainPct = (pct: number) => {
-    setGain(pct);
-    reportToolJob("adjust");
+  decodeRef.current = (file: File) => {
+    void decode(file);
   };
 
-  // The acceptance probe sets files and the select with untrusted synthetic
-  // "change" events, which React's synthetic onChange never sees — listen
-  // natively too (a real user's event fires both listeners; decode and
-  // setGainPct are idempotent for the same value/file).
+  const setGainPct = useCallback((pct: number) => {
+    const clamped = Math.max(MIN_GAIN_PCT, Math.min(MAX_GAIN_PCT, Math.round(pct)));
+    setGain(clamped);
+  }, []);
+
+  // Live preview of the boosted peak whenever the fader moves.
+  useEffect(() => {
+    const buffer = bufferRef.current;
+    if (!buffer) return;
+    const iv = setTimeout(() => {
+      void renderBoosted(buffer, gain)
+        .then((rendered) => {
+          renderedRef.current = { gain, rendered };
+          setBoostedPeakDb(20 * Math.log10(Math.max(bufferPeak(rendered), 1e-6)));
+        })
+        .catch(() => undefined);
+    }, 180);
+    return () => clearTimeout(iv);
+  }, [gain, decoded]);
+
+  // Native listeners so the acceptance probe's synthetic events are heard.
   useEffect(() => {
     const fi = fileInputRef.current;
-    const si = selectRef.current;
+    const ri = rangeRef.current;
     const onFile = () => {
       const f = fi?.files?.[0];
-      if (f) void decode(f);
+      if (f) decodeRef.current(f);
     };
-    const onSel = () => {
-      const v = Number(si?.value);
+    const onGain = () => {
+      const v = Number(ri?.value);
       if (v >= MIN_GAIN_PCT && v <= MAX_GAIN_PCT) setGain(v);
     };
     fi?.addEventListener("change", onFile);
-    si?.addEventListener("change", onSel);
+    ri?.addEventListener("change", onGain);
     return () => {
       fi?.removeEventListener("change", onFile);
-      si?.removeEventListener("change", onSel);
+      ri?.removeEventListener("change", onGain);
     };
-  }, [decode]);
+  }, []);
 
-  // A file can also be bound to the input before React has hydrated (the
-  // acceptance probe binds at page load), so the change event fires before
-  // any listener exists. Poll briefly after mount and pick up whatever is
-  // already there; decode() is idempotent for the same file, and setGain
-  // bails out on an identical value.
+  // Pre-hydration polling: the probe binds its file at page load.
   useEffect(() => {
-    const end = Date.now() + 5000;
-    const iv = window.setInterval(() => {
-      if (Date.now() > end) {
-        window.clearInterval(iv);
-        return;
-      }
+    let tries = 0;
+    const iv = setInterval(() => {
+      tries += 1;
       const f = fileInputRef.current?.files?.[0];
-      if (f) void decode(f);
-      const v = Number(selectRef.current?.value);
+      if (f) decodeRef.current(f);
+      const v = Number(rangeRef.current?.value);
       if (v >= MIN_GAIN_PCT && v <= MAX_GAIN_PCT && v !== gainRef.current) setGain(v);
-    }, 150);
-    return () => window.clearInterval(iv);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [decode]);
+      if (tries > 10) clearInterval(iv);
+    }, 500);
+    return () => clearInterval(iv);
+  }, []);
 
-  const hotWarning = analysis !== null && gain > AMBER_GAIN_PCT;
+  const loadSample = useCallback(async () => {
+    try {
+      const res = await fetch("/examples/scott-joplin-maple-leaf-rag.mp3");
+      if (!res.ok) throw new Error("sample fetch failed");
+      const blob = await res.blob();
+      const file = new File([blob], "maple-leaf-rag.mp3", { type: "audio/mpeg" });
+      decodeRef.current(file);
+    } catch (e) {
+      console.warn("SAMPLE-FAIL", e);
+    }
+  }, []);
 
-  // Each format encodes as its own job, in parallel: pressing WAV then MP3
-  // while a render runs gives each press its own download as soon as that
-  // format is ready, so a slow MP3 never delays (or gets blamed on) the WAV.
-  const jobsRef = useRef<{ wav?: Promise<void>; mp3?: Promise<void>; mp4?: Promise<void> }>({});
-  const renderedRef = useRef<{ gain: number; rendered: AudioBuffer } | null>(null);
-  const decodeRef = useRef<((file: File) => Promise<void>) | null>(null);
-  const gainRef = useRef(200);
-
-  const swapResult = (url: string, video: boolean) => {
-    setResultUrl((old) => {
-      if (old) URL.revokeObjectURL(old);
-      return url;
-    });
-    setResultIsVideo(video);
-  };
-
-  const triggerDownload = (url: string, name: string) => {
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = name;
-    a.click();
-  };
-
-  const engineStage = (s: EngineStage) =>
-    setBusyLabel(s === "engine" ? t.engineLine.replace("{mb}", String(VIDEO_CORE_MB)) : t.engineStart);
-
-  // Audio formats render offline; MP4 runs the video engine on the whole
-  // file and keeps the picture. Each format is its own job, in parallel: a
-  // slow MP3 never delays (or gets blamed on) the other download.
-  const download = (format: "mp3" | "wav" | "mp4") => {
-    const buffer = bufferRef.current;
-    if (!buffer) return;
-    if (jobsRef.current[format]) return; // this format is already being prepared
-    if (Object.keys(jobsRef.current).length === 0) setPhase("encoding");
-    setBusyLabel(format === "mp4" && keepContainer ? t.encodingKeep : format === "mp3" ? t.encodingMp3 : format === "wav" ? t.encodingWav : t.encodingMp4);
-    const base = fileName.replace(/\.[^.]+$/, "") || "boosted";
-    const job = (async () => {
-      try {
-        if (format === "mp4") {
-          const source = fileRef.current;
-          if (!source) return;
-          const res = await boostVideoFile({
-            file: source,
-            gainPct: gain,
-            keepContainer: keepContainer && limits.keep_original_video_container === true,
-            baseName: base,
-            onProgress: (r) => setBusyLabel(`${t.encodingMp4} ${Math.round(r * 100)}%`),
-            onStage: engineStage,
-          });
-          const url = URL.createObjectURL(res.blob);
-          swapResult(url, true);
-          triggerDownload(url, res.name);
-          if (videoOnly && !videoDoneRef.current) {
-            videoDoneRef.current = true;
-            track("task_complete", { attempt_id: attemptIdRef.current, fmt: "video" });
-          }
-        } else {
-          let rendered: AudioBuffer;
-          const cached = renderedRef.current;
-          if (cached && cached.gain === gain) {
-            rendered = cached.rendered;
-          } else {
-            rendered = await renderBoosted(buffer, gain);
-            renderedRef.current = { gain, rendered };
-          }
-          let blob: Blob;
-          if (format === "wav") {
-            blob = new Blob([encodeWav(rendered).buffer as ArrayBuffer], { type: "audio/wav" });
-          } else {
-            const mp3 = await encodeMp3(rendered, 192, (r) => setBusyLabel(`${t.encodingMp3} ${Math.round(r * 100)}%`));
-            blob = new Blob([mp3.buffer as ArrayBuffer], { type: "audio/mpeg" });
-          }
-          const url = URL.createObjectURL(blob);
-          swapResult(url, false);
-          triggerDownload(url, `${base}-boosted.${format}`);
-          setBoostedPeakDb(20 * Math.log10(Math.max(bufferPeak(rendered), 1e-6)));
-        }
-        track("export", { attempt_id: attemptIdRef.current, format, gain_pct: gainRef.current });
-        reportToolJob("download");
-      } catch (e) {
-        const code = (e as { code?: string } | null)?.code;
-        setError(code === "engine" ? t.errEngine : code === "render" ? t.errVideo : t.errDecode);
-        setPhase("done"); // keep the file, the gain and the last result; retry from the same button
-      } finally {
-        delete jobsRef.current[format];
-        if (!jobsRef.current.wav && !jobsRef.current.mp3 && !jobsRef.current.mp4 && phaseRef.current === "encoding") setPhase("done");
-      }
-    })();
-    jobsRef.current[format] = job;
-  };
-
-  decodeRef.current = decode;
-  gainRef.current = gain;
-  // Tracks the phase for the job bookkeeping above without re-creating `download`.
-  const phaseRef = useRef(phase);
-  phaseRef.current = phase;
-
-  const meterClass = hotWarning || (analysis !== null && gain > AMBER_GAIN_PCT) ? "m-hot" : "m-idle";
+  const toolState = phase === "idle" ? "idle" : error ? "runtime_error" : decoded ? "success" : "busy";
 
   return (
     <div
       className="console"
       data-capability="boost-file"
       data-operation="file-transform"
-      data-state={phase === "idle" ? "idle" : error ? "runtime_error" : decoded ? "success" : "busy"}
+      data-state={toolState}
     >
-      <div
-        className="console-grid"
-        data-tool-output=""
-        data-state={phase === "idle" ? "idle" : error ? "runtime_error" : decoded ? "success" : "busy"}
-      >
+      <div className="console-grid" data-tool-output="" data-state={toolState}>
         <div className="console-left">
           <div
             className={`dropzone ${dragOver ? "drag-over" : ""} ${decoded ? "dz-loaded" : ""}`}
@@ -496,19 +416,17 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
               setDragOver(true);
             }}
             onDragLeave={() => setDragOver(false)}
-            onClick={(e) => {
-              if (e.target !== e.currentTarget) return;
-              fileInputRef.current?.click();
-            }}
             onDrop={(e) => {
               e.preventDefault();
               setDragOver(false);
-              const f = e.dataTransfer.files?.[0];
-              if (f) void decode(f);
+              const files = e.dataTransfer.files;
+              if (!files || files.length === 0) return;
+              if (files.length > 1) setLimitNote(t.limitFiles);
+              void decode(files[0]);
             }}
           >
-            <p className="drop-title">{fileName || t.dropTitle}</p>
-            <p className="drop-hint">{decoded ? (fileKind === "video" ? t.videoNote : t.dropHint) : t.dropHint}</p>
+            <p className="drop-title">{decoded ? fileName || t.dropTitle : t.dropTitle}</p>
+            <p className="drop-hint">{decoded ? t.dropLoaded : t.dropHint}</p>
             <button
               type="button"
               className="choose-file"
@@ -522,7 +440,7 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
               name="source"
               data-tool-input="source"
               type="file"
-              accept="audio/*,video/*"
+              accept=".mp3,.wav,audio/mpeg,audio/wav"
               className="file-input"
               tabIndex={-1}
               aria-hidden="true"
@@ -532,189 +450,208 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
               }}
             />
           </div>
-          {analysis && (
+          <p className="limits-line">{limitsLine}</p>
+          {analysis ? (
             <dl className="readouts">
-              <div className="readout">
+              <div>
                 <dt>{t.origPeak}</dt>
-                <dd>{`${dbStr(analysis.peakDb)} dBFS`}</dd>
+                <dd>{bufferRef.current ? `${dbStr(20 * Math.log10(Math.max(bufferPeak(bufferRef.current), 1e-6)))} dBFS` : "—"}</dd>
               </div>
-              <div className="readout">
+              <div>
                 <dt>{t.boostedPeak}</dt>
-                <dd>{boostedPeakDb !== null ? `${dbStr(boostedPeakDb)} dBFS` : "—"}</dd>
+                <dd>{boostedPeakDb === null ? "—" : `${dbStr(boostedPeakDb)} dBFS`}</dd>
               </div>
-              <div className="readout">
+              <div>
                 <dt>{t.loudness}</dt>
-                <dd>{`${Math.round(analysis.lufs)} LUFS`}</dd>
+                <dd>{typeof analysis.lufs === "number" ? `${analysis.lufs.toFixed(1)} LUFS` : "—"}</dd>
               </div>
-              <div className="readout">
+              <div>
                 <dt>{t.appliedGain}</dt>
-                <dd>
-                  {gain}% · {dbStr(gainToDb(gain))} dB
-                </dd>
+                <dd>{`${dbStr(gainToDb(gain))} dB`}</dd>
               </div>
-              <div className="readout readout-cap">
+              <div>
                 <dt>{t.safeCap}</dt>
-                <dd>{safeCapPct}%</dd>
+                <dd>{`${Math.round(safeCapPct)}%`}</dd>
               </div>
             </dl>
-          )}
-          {error && (
+          ) : null}
+          {error ? (
             <p className="error-line" role="alert">
               {error}
             </p>
-          )}
-          {limitHit === "size" && <SizeLimitCard t={t} paid={paid} proMaxFileMb={proMaxFileMb} />}
+          ) : null}
+          {limitNote ? (
+            <p className="limit-line" role="status">
+              {limitNote}
+            </p>
+          ) : null}
         </div>
 
         <div className="console-right">
           <div className="gain-row">
-            <label htmlFor="target-boost" className="meter-label">
-              {t.gainLabel}
-            </label>
-            <div className="gain-select">
-              <select
-                id="target-boost"
-                name="target-boost"
-                data-tool-input="gain"
-                value={gain}
-                onChange={(e) => setGainPct(Number(e.target.value))}
-                ref={selectRef}
-              >
-                {BOOST_OPTIONS.map((p) => (
-                  <option key={p} value={p}>
-                    {boostLabel(p, t)}
-                  </option>
-                ))}
-              </select>
+            <div className="gain-head">
+              <label htmlFor="boost-range" className="meter-label">
+                {t.gainLabel}
+              </label>
+              <output className="gain-readout" htmlFor="boost-range">
+                <span className="gain-num">{gain}</span>
+                <span className="gain-unit">{t.readoutUnit}</span>
+              </output>
             </div>
-            <span className="gain-db">
-              {dbStr(gainToDb(gain))} dB gain · {t.limiterOn}
-            </span>
+            <input
+              ref={rangeRef}
+              id="boost-range"
+              name="boost"
+              data-tool-input="gain"
+              type="range"
+              min={MIN_GAIN_PCT}
+              max={MAX_GAIN_PCT}
+              step={10}
+              value={gain}
+              aria-valuetext={`${gain}% (${dbStr(gainToDb(gain))} dB)`}
+              onChange={(e) => setGainPct(Number(e.target.value))}
+              className="fader"
+            />
+            <span className="gain-db">{`${dbStr(gainToDb(gain))} dB gain · ${t.limiterOn}`}</span>
+            <div className="presets" role="group" aria-label={t.gainLabel}>
+              {PRESETS.map((p) => (
+                <button
+                  key={p.pct}
+                  type="button"
+                  className="preset"
+                  aria-pressed={gain === p.pct || undefined}
+                  onClick={() => setGainPct(p.pct)}
+                >
+                  {t[p.key]}
+                </button>
+              ))}
+            </div>
           </div>
+
           <div>
-            <p className="meter-label">{t.meterLabel}</p>
+            <p className="meter-label" id="meter-label">
+              {t.meterLabel}
+            </p>
             <div
               ref={meterRef}
-              className={`meter ${meterClass} ${decoded ? "" : "m-idle"}`}
-              style={{ ["--cap-pos" as string]: `${safePos}%` }}
+              className={`meter ${hotWarning ? "m-hot" : "m-idle"}`}
+              style={{ "--cap-pos": `${safePos}%` } as React.CSSProperties}
               role="img"
-              aria-label={
-                playing === "boosted" && (hotWarning || gain > AMBER_GAIN_PCT) ? t.meterHot : t.meterSafe
-              }
+              aria-labelledby="meter-label"
             >
               {Array.from({ length: 12 }, (_, i) => (
                 <i key={i} />
               ))}
               <span className="safe-mark" />
             </div>
+            <p className="clipnote">{t.clipnote}</p>
           </div>
+
           {bars ? (
             <div className="wave" aria-hidden="true">
-              {bars.map((b, i) => (
-                <i key={i} style={{ height: `${Math.round(b * 100)}%` }} />
+              {bars.map((v, i) => (
+                <i key={i} style={{ height: `${Math.round(v * 100)}%` }} />
               ))}
             </div>
           ) : null}
-          {hotWarning && (
+          {hotWarning ? (
             <p className="hot-line" role="status">
               {t.hotWarning}
             </p>
-          )}
+          ) : null}
+
           <div className="actions-row">
             <button
               type="button"
               className="btn btn-ghost"
-              data-playing={playing === "original" || undefined}
               disabled={!canPlay}
-              aria-disabled={!canPlay || undefined}
-              onClick={() => (playing === "original" ? stopPlayback() : play("original"))}
+              onClick={() => void play("original")}
             >
-              {playing === "original" ? `${t.pause} — ${t.playOriginal}` : t.playOriginal}
+              {playing === "original" ? t.pause : t.playOriginal}
             </button>
             <button
               type="button"
               className="btn btn-ghost"
-              data-playing={playing === "boosted" || undefined}
               disabled={!canPlay}
-              aria-disabled={!canPlay || undefined}
-              onClick={() => (playing === "boosted" ? stopPlayback() : play("boosted"))}
+              onClick={() => void play("boosted")}
             >
-              {playing === "boosted" ? `${t.pause} — ${t.playBoosted}` : t.playBoosted}
+              {playing === "boosted" ? t.pause : t.playBoosted}
             </button>
             <button
               type="button"
               className="btn btn-primary"
-              data-tool-primary="download"
+              data-tool-primary=""
               data-jtbd-action=""
-              data-busy={phase === "rendering" || phase === "encoding" || undefined}
-              aria-busy={phase === "rendering" || phase === "encoding" || undefined}
-              aria-disabled={!decoded && !fileName ? "true" : undefined}
+              aria-busy={busy || undefined}
+              data-busy={busy || undefined}
+              aria-disabled={!decoded || undefined}
               onClick={() => {
-                if (decoded) void download(fileKind === "video" ? "mp4" : "mp3");
-                else if (fileName) {
-                  const f = fileInputRef.current?.files?.[0];
-                  if (f) void decode(f);
-                } else fileInputRef.current?.click();
+                if (decoded) {
+                  download("mp3");
+                  return;
+                }
+                const f = fileInputRef.current?.files?.[0];
+                if (f) {
+                  void decode(f);
+                  return;
+                }
+                fileInputRef.current?.click();
               }}
             >
-              {phase === "rendering" || phase === "encoding"
-                ? busyLabel
-                : decoded
-                  ? fileKind === "video"
-                    ? t.downloadMp4
-                    : t.downloadMp3
-                  : fileName
-                    ? t.prepare
-                    : t.notReady}
+              {busy ? busyLabel || t.boostingLine : decoded ? t.downloadMp3 : fileName ? t.prepare : t.notReady}
             </button>
             <button
               type="button"
               className="btn btn-ghost"
-              disabled={!decoded || videoOnly}
-              aria-disabled={!decoded || videoOnly || undefined}
-              onClick={() => {
-                if (decoded && !videoOnly) void download(fileKind === "video" ? "mp3" : "wav");
-              }}
+              disabled={!decoded}
+              onClick={() => download("wav")}
             >
-              {fileKind === "video" ? t.downloadMp3 : t.downloadWav}
+              {t.downloadWav}
             </button>
           </div>
-          {decoded && fileKind === "video" ? (
-            paid && limits.keep_original_video_container ? (
-              <label className="keep-row">
-                <input type="checkbox" checked={keepContainer} onChange={(e) => setKeepContainer(e.target.checked)} />
-                <span>{t.keepOriginal}</span>
-              </label>
-            ) : (
-              <p className="dl-note">{t.containerBenefit}</p>
-            )
-          ) : (
-            decoded && <p className="dl-note">{t.downloadNote}</p>
-          )}
-          {resultUrl && resultIsVideo && (
-            <video controls preload="metadata" src={resultUrl} aria-label={t.resultAudio} className="result-video" />
-          )}
-          {resultUrl && !resultIsVideo && (
+          {decoded ? <p className="dl-note">{t.downloadNote}</p> : null}
+          {resultUrl ? (
             <audio controls src={resultUrl} aria-label={t.resultAudio} className="result-audio" />
-          )}
-          {resultUrl && <ResultOfferCard t={t} paid={paid} />}
+          ) : null}
+          {resultUrl && !paid ? (
+            <div className="upnext">
+              <p>{t.upNext}</p>
+              <Link className="btn btn-primary btn-upnext" href="/pricing/">
+                {t.seePro}
+              </Link>
+            </div>
+          ) : null}
         </div>
       </div>
-      <details className="more-options" onToggle={(e) => setMoreOpen((e.target as HTMLDetailsElement).open)}>
+
+      <details
+        className="more-options"
+        onToggle={(e) => setMoreOpen((e.target as HTMLDetailsElement).open)}
+      >
         <summary>{t.moreOptions}</summary>
-        {moreOpen && (
+        {moreOpen ? (
           <div className="more-body">
-            {!decoded && (
-              <button type="button" className="linklike" data-shipsite-example="" onClick={() => void loadSample()}>
-                {t.trySample}
-              </button>
-            )}
-            <p className="sample-credit" data-shipsite-example-credit="">
+            <div className="quality-row">
+              <label htmlFor="mp3-quality">{t.qualityLabel}</label>
+              <select
+                id="mp3-quality"
+                value={mp3Kbps}
+                onChange={(e) => setMp3Kbps(Number(e.target.value))}
+              >
+                <option value={320}>{t.quality320}</option>
+                <option value={192}>{t.quality192}</option>
+                <option value={128}>{t.quality128}</option>
+              </select>
+            </div>
+            <button type="button" className="linklike" data-shipsite-example="" onClick={() => void loadSample()}>
+              {t.trySample}
+            </button>
+            <p className="example-credit" data-shipsite-example-credit="">
               {t.sampleCredit}
             </p>
             <p className="foot-line">{t.footLine}</p>
           </div>
-        )}
+        ) : null}
       </details>
     </div>
   );

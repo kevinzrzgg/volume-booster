@@ -22,7 +22,7 @@
         },
         {
           "title": "Choose the gain",
-          "body": "Set the boost in decibels. Start around 3–6 dB for a file that is slightly too quiet; larger numbers need a careful ear."
+          "body": "Set the boost as a percentage. Start around 150–200% for a file that is slightly too quiet; larger boosts need a careful ear."
         },
         {
           "title": "Preview before download",
@@ -94,7 +94,7 @@
   "faq": [
     {
       "question": "Is this volume booster free to use?",
-      "answer": "Yes. The tool runs in your browser with no account, no install and no limit on how many files you bring. Your files stay on your device the whole time."
+      "answer": "Yes. The tool runs in your browser with no account and no install. You can boost one file per task, files up to 200 MB, and your files stay on your device the whole time."
     },
     {
       "question": "Are my files uploaded anywhere?",

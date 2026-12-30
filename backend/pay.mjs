@@ -18,6 +18,15 @@ const SHORT_TAG = /^[a-z0-9][a-z0-9_.-]{0,39}$/;
 const SFR = /^[0-9a-f]{16}$/;
 const PAID_STATUSES = new Set(["completed", "complete", "paid", "succeeded", "settled", "fulfilled", "active"]);
 
+// The pricing contract's checkout hold (pricing.md monetization/1.3,
+// checkout_hold: payment_review): every checkout entry stays closed until
+// payment_readiness is live again. While false, /api/pay/checkout answers
+// with the closed state (the pricing page's readable notice), the funnel
+// never fires, and nothing can start a checkout. Flip this together with
+// SALES_OPEN in backend/plans.mjs and the Waffo price alignment when the
+// platform restores selling.
+const SALES_OPEN = false;
+
 function modeFor(env) {
   return env.SHIPSITE_ENVIRONMENT === "production" ? "live" : "test";
 }
@@ -387,6 +396,8 @@ async function statusAnswer(env) {
   return json({
     keysBound: Boolean(keys),
     mode,
+    salesOpen: SALES_OPEN,
+    hold: SALES_OPEN ? null : "payment_review",
     project: String(env.SHIPSITE_PROJECT_ID ?? ""),
     store: storeId(env),
     products: await productsFor(env, mode),
@@ -409,6 +420,9 @@ function checkoutFailedRedirect(reason) {
 }
 
 async function checkout(request, env, url) {
+  // The contract's checkout hold: closed for everyone until payment_readiness
+  // is live again, before any sign-in step so no dead buy flow starts.
+  if (!SALES_OPEN) return checkoutFailedRedirect("checkout_paused");
   if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405);
   const session = await getSession(request, env);
   if (!session) {

@@ -18,7 +18,7 @@
     {
       "id": "subscriptions",
       "title": "Subscriptions, cancelling and refunds",
-      "body": "Pro is a recurring subscription: $6 a month or $60 a year, charged in advance through Stripe, with $1 for a new customer's first month on monthly billing. You can cancel any time and keep access until the end of the paid period. If a paid feature did not work for you, contact us through the contact page and we will refund where it is fair."
+      "body": "Pro is a recurring subscription: $6 a month or $60 a year, charged in advance through our payment provider's hosted checkout, with $1 for a new customer's first month on monthly billing. You can cancel any time and keep access until the end of the paid period. If a paid feature did not work for you, contact us through the contact page and we will refund where it is fair."
     },
     {
       "id": "liability",

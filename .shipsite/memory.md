@@ -11,9 +11,10 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Never do
-_(none yet)_
+- 2026-12-29 · Never hard-code the domain (volumebooster.shop) in any source file — the domain guard refuses the write (lib/ui-strings.ts failed twice on formError containing the email). The site's mailbox email is carried as data: con — why: Domain rules: the site's public address comes from NEXT_PUBLIC_SITE_URL, "never from a hard-coded domain"; the platform guard enforces it on every write touching the domain string. (from run_052eb363-1b5)
 
 ## Product decisions
+- 2026-12-29 · Sales are closed this release: pricing contract monetization/1.3 has checkout_hold=payment_review and site-config has publicSalesAllowed=false + reviewPricing=true, so SALES_OPEN=false in backend/pay.mjs (and plans.mjs)  — why: QA blocked 3+ rounds on commerce:named-plan-cta and price-shown-not-charged; the plan explicitly holds checkout entries closed until payment_readiness is live, and prd.md defers provider-side price alignment to after that. (from run_052eb363-1b5)
 - 2026-12-24 · Maker chose reprice: The Monetization Contract must be regenerated to the ladder the owner already decided (orq_r1l4md1bde, marked Met) and which pricing.md's own narrative already — why: The pricing contract layer is the stale one, not the page or the build: .shipsite/plan/pricing.md is internally split — its narrative sections (lines 4, 10, 16, 17, 35, 43) already sell the owner's decided four-plan ladder including Credit (from run_9b19f9ed-c6a)
 - 2026-12-06 · 本站全免费无账号无定价页：不做标签页增强（网页沙箱做不到）、不做 EQ/剪辑；北极星是每周调响文件下载数，收入为不打断任务的非侵入广告。 — why: PRD 与竞品拆解结论：品类免费优先，SoundBooster 只播不导出是必须击败的缺口。 (from run_76250f35-705-design)
 

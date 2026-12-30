@@ -8,7 +8,7 @@
     {
       "id": "what-we-process",
       "title": "What we process",
-      "body": "Using the tool does not require an account. Uploaded files are processed to produce your louder file and are not used for any other purpose. If you create an account or buy a plan, we process the details needed to provide it: your email address and billing status. Payments are handled by Stripe, so we do not store your card details."
+      "body": "The files you boost are processed entirely in your browser on your own device — they are never uploaded or stored, and using the tool does not require an account. If you create an account or buy a plan, we process the details needed to provide it: your email address and billing status. Payments are handled by our payment provider's hosted checkout, so we do not store your card details."
     },
     {
       "id": "cookies-and-logs",

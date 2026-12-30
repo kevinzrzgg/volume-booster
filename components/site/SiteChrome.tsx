@@ -142,10 +142,7 @@ export function SiteFooter({ config = siteConfig }: { config?: SiteConfig }) {
             </ul>
           </div>
         </div>
-        <p className="foot-note">
-          {config.footerNote}{" "}
-          <time dateTime="2026-12-06">{t.footerUpdated}</time>
-        </p>
+        <p className="foot-note">{config.footerNote}</p>
       </div>
     </footer>
   );
