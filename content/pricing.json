@@ -5,16 +5,9 @@
   "heroText": "The volume booster is free to try in your browser. Pro is for people who work with bigger files and several at a time: the same tool, with the limits lifted.",
   "ctas": [
     {
-      "label": "Get Pro — $1 first month",
-      "href": "/api/pay/checkout?plan=pro&offer=pro-first-month-1&moment=pricing",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro"
-    },
-    {
       "label": "Use the tool free",
       "href": "/",
-      "primary": false
+      "primary": true
     }
   ],
   "sections": [
@@ -22,20 +15,7 @@
       "id": "plans",
       "title": "Choose a plan",
       "body": "",
-      "items": [
-        {
-          "title": "Free",
-          "body": "Use the tool in your browser at no cost, at the free limits you see beside the tool."
-        },
-        {
-          "title": "Pro",
-          "body": "$6 a month. Your first month is $1 for new customers, then $6 a month. 10 files per task, files up to 5000 MB."
-        },
-        {
-          "title": "Pro",
-          "body": "$60 a year, which works out to $5 a month, a 17% saving against monthly billing. 10 files per task, files up to 5000 MB."
-        }
-      ]
+      "items": []
     },
     {
       "id": "compare",
@@ -85,7 +65,7 @@
     {
       "id": "trust",
       "title": "Trust",
-      "body": "Checkout runs through our payment provider's verified hosted page."
+      "body": "Buying is not open yet, so no plan card offers a purchase today. The free tool runs in your browser with no account, at the limits shown beside it."
     }
   ],
   "faq": [

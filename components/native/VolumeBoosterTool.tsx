@@ -403,7 +403,7 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
   return (
     <div
       className="console"
-      data-capability="boost-file"
+      data-capability="boost-gain"
       data-operation="file-transform"
       data-state={toolState}
     >
@@ -584,7 +584,6 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
               data-jtbd-action=""
               aria-busy={busy || undefined}
               data-busy={busy || undefined}
-              aria-disabled={!decoded || undefined}
               onClick={() => {
                 if (decoded) {
                   download("mp3");

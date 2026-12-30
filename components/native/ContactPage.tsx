@@ -3,6 +3,7 @@ import { md } from "@/components/site/md";
 import ContactForm from "./ContactForm";
 import { siteConfig } from "@/lib/site-config";
 import type { NativeRouteProps } from "./registry";
+import type { PageTable } from "../../lib/content";
 
 /** Contact: the form where the eye lands, the email beside it. */
 export default function ContactPage({ content }: NativeRouteProps) {
@@ -31,6 +32,7 @@ export default function ContactPage({ content }: NativeRouteProps) {
           <section key={section.id} id={section.id} aria-labelledby={`${section.id}-title`} className="section">
             <h2 id={`${section.id}-title`}>{section.title}</h2>
             {section.body ? <p className="prose-p">{md(section.body)}</p> : null}
+            {section.table ? <ContactTable table={section.table} /> : null}
             {section.items?.length ? (
               <ul className="point-list">
                 {section.items.map((item, index) => (
@@ -55,5 +57,44 @@ export default function ContactPage({ content }: NativeRouteProps) {
       </main>
       <SiteFooter />
     </>
+  );
+}
+
+// The "what helps most" table: shared table-wrap and ss-scroll classes, the
+// same markup shape the home page's ContentTable renders.
+function ContactTable({ table }: { table: PageTable }) {
+  const rows = (table.rows ?? []) as Array<{ cells?: string[] } | string[]>;
+  const cells = (row: { cells?: string[] } | string[]): string[] =>
+    Array.isArray(row) ? (row as string[]) : (row.cells ?? []);
+  return (
+    <figure className="table-wrap ss-scroll">
+      <table className="boost-table">
+        {table.caption ? <caption>{table.caption}</caption> : null}
+        {table.columns?.length ? (
+          <thead>
+            <tr>
+              {table.columns.map((column, i) => (
+                <th key={i} scope="col">
+                  {column}
+                </th>
+              ))}
+            </tr>
+          </thead>
+        ) : null}
+        <tbody>
+          {rows.map((row, i) => {
+            const cs = cells(row);
+            return (
+              <tr key={i}>
+                <th scope="row">{cs[0]}</th>
+                {cs.slice(1).map((cell, j) => (
+                  <td key={j}>{cell}</td>
+                ))}
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </figure>
   );
 }

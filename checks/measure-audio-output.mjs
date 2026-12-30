@@ -143,7 +143,7 @@ const M = (name, ok, value, unit, detail = "") => {
     { name: "loud 300%", file: LOUD, gain: 300 },
   ];
   await page.goto(BASE + "/", { waitUntil: "load", timeout: 60000 });
-  await page.locator('[data-capability="boost-file"]').waitFor({ state: "visible", timeout: 20000 });
+  await page.locator('[data-capability="boost-gain"]').waitFor({ state: "visible", timeout: 20000 });
   for (const c of cases) {
     const tag = c.name.replace(/\s+/g, "-");
     await page.setInputFiles('[data-tool-input="source"]', c.file);

@@ -18,8 +18,9 @@ import { PricingCards } from "./PricingCards";
  * are always visible. The figures are the contract's and equal
  * backend/plans.mjs — what checkout will charge when payment readiness
  * resumes. Until then checkout_hold (payment_review) closes every entrance:
- * the links below carry no funnel attributes and answer with the paused
- * state (checkout_paused), which the page's CheckoutNotice explains.
+ * no card carries a checkout link — the paid tiers show plain "Coming soon"
+ * text instead of an action, and the page's CheckoutNotice explains a paused
+ * return visit if one is still in the address bar.
  */
 
 const PRO_FEATURES: readonly string[] = [
@@ -40,10 +41,7 @@ const CARDS: readonly PricingCard[] = [
     period: "first month",
     terms: "Then $6/mo. Cancel anytime. New customers only.",
     features: PRO_FEATURES,
-    action: {
-      button: "Get Pro — $1 first month",
-      href: "/api/pay/checkout?plan=pro&offer=pro-first-month-1&moment=pricing",
-    },
+    comingSoon: "Coming soon",
   },
   {
     name: "Pro yearly",
@@ -53,10 +51,7 @@ const CARDS: readonly PricingCard[] = [
     terms: "Billed $60 a year. Cancel anytime.",
     save: "Save 17% vs monthly",
     features: PRO_FEATURES,
-    action: {
-      button: "Get Pro yearly — $60/yr",
-      href: "/api/pay/checkout?plan=pro-annual&moment=pricing",
-    },
+    comingSoon: "Coming soon",
   },
   {
     name: "Free",
@@ -133,12 +128,6 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                 <p className="plan-note">
                   <a href="/account/" data-shipsite-restore-purchase>
                     Already bought a plan? Sign in to restore it.
-                  </a>
-                </p>
-                <p className="plan-note">
-                  Already paying?{" "}
-                  <a href="/api/pay/portal" data-shipsite-billing-portal>
-                    Manage your subscription in the billing portal.
                   </a>
                 </p>
               </section>

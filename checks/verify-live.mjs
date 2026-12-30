@@ -127,7 +127,7 @@ const waitReady = (page) =>
 
 const waitSuccess = (page) =>
   page.waitForFunction(
-    () => document.querySelector('[data-capability="boost-file"]')?.getAttribute("data-state") === "success",
+    () => document.querySelector('[data-capability="boost-gain"]')?.getAttribute("data-state") === "success",
     null,
     { timeout: 120000 },
   );
@@ -192,13 +192,13 @@ async function coreFlow(type, label) {
   const url = (p) => BASE + p;
   try {
     await page.goto(url("/"), { waitUntil: "load", timeout: 60000 });
-    await page.locator('[data-capability="boost-file"]').waitFor({ state: "visible", timeout: 20000 });
+    await page.locator('[data-capability="boost-gain"]').waitFor({ state: "visible", timeout: 20000 });
     rec(`${label}: header + footer render`, (await page.locator("header").count()) > 0 && (await page.locator("footer").count()) > 0, "chrome");
     rec(`${label}: skip link to main`, (await page.locator('a.ss-skip[href="#main"]').count()) >= 1, "a.ss-skip");
     rec(`${label}: contact email in footer`, (await page.locator('footer a[href^="mailto:"]').count()) >= 1, "mailto link");
 
     const first = await page.evaluate(() => {
-      const t = document.querySelector('[data-capability="boost-file"]')?.getBoundingClientRect();
+      const t = document.querySelector('[data-capability="boost-gain"]')?.getBoundingClientRect();
       const p = document.querySelector("[data-tool-primary]")?.getBoundingClientRect();
       return { vh: window.innerHeight, toolTop: t ? Math.round(t.top) : -1, primaryBottom: p ? Math.round(p.bottom) : -1 };
     });
@@ -285,7 +285,7 @@ async function coreFlow(type, label) {
       await page.locator("[data-shipsite-example]").click();
       await page.waitForFunction(
         (prev) =>
-          /maple-leaf-rag/i.test(document.querySelector('[data-capability="boost-file"]')?.textContent || "") ||
+          /maple-leaf-rag/i.test(document.querySelector('[data-capability="boost-gain"]')?.textContent || "") ||
           (document.querySelector("div.wave") || {}).innerHTML !== prev,
         waveBefore,
         { timeout: 90000 },
@@ -299,7 +299,7 @@ async function coreFlow(type, label) {
     await page.setInputFiles('[data-tool-input="source"]', TXT_FIX);
     await page.waitForFunction(() => (((document.querySelector("p.error-line") || {}).textContent) || "").length > 3, null, { timeout: 20000 });
     const errText = (((await page.locator("p.error-line").textContent()) || "")).trim();
-    const errState = await page.locator('[data-capability="boost-file"]').getAttribute("data-state");
+    const errState = await page.locator('[data-capability="boost-gain"]').getAttribute("data-state");
     rec(`${label}: bad file → error by the control`, /MP3|WAV/i.test(errText) && errState === "runtime_error", `${errState}: ${errText.slice(0, 70)}`);
     await page.setInputFiles('[data-tool-input="source"]', WAV_FIX);
     await waitReady(page);
@@ -394,9 +394,9 @@ async function phoneFlow(type) {
   watch(page);
   try {
     await page.goto(BASE + "/", { waitUntil: "load", timeout: 60000 });
-    await page.locator('[data-capability="boost-file"]').waitFor({ state: "visible", timeout: 20000 });
+    await page.locator('[data-capability="boost-gain"]').waitFor({ state: "visible", timeout: 20000 });
     const m0 = await page.evaluate(() => {
-      const t = document.querySelector('[data-capability="boost-file"]').getBoundingClientRect();
+      const t = document.querySelector('[data-capability="boost-gain"]').getBoundingClientRect();
       const p = document.querySelector("[data-tool-primary]").getBoundingClientRect();
       return { vh: window.innerHeight, toolTop: Math.round(t.top), primaryBottom: Math.round(p.bottom) };
     });

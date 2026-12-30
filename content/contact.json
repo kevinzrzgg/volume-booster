@@ -8,21 +8,44 @@
     {
       "id": "what-to-write-about",
       "title": "What to write about",
-      "body": "Most messages fall into one of these, and each has what helps an answer arrive quickly.",
-      "items": [
-        {
-          "title": "A result that looks wrong",
-          "body": "Say the file type, the gain you set, and what you expected to hear. A file that came out distorted, silent or unchanged is a real bug report when it includes those three details."
-        },
-        {
-          "title": "A format that will not load",
-          "body": "Name the file type and roughly how it was made. MP3 and WAV are supported today; requests for other formats decide what gets built next."
-        },
-        {
-          "title": "A privacy or deletion request",
-          "body": "Say what you are asking about. Files never leave your device, but if you have a question about that, or about data a message you sent contains, ask and it will be answered plainly."
-        }
-      ]
+      "body": "Most messages fall into one of these. The table shows what helps an answer arrive quickly.",
+      "table": {
+        "caption": "What to include with each kind of message",
+        "columns": [
+          "Message",
+          "What helps most"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "A result that looks wrong",
+              "The file type, the gain you set, and what you expected to hear"
+            ],
+            "status": "working",
+            "recordKey": "contact-topics",
+            "observedAt": "2026-12-29"
+          },
+          {
+            "cells": [
+              "A format that will not load",
+              "The file type, and roughly how the file was made"
+            ],
+            "status": "working",
+            "recordKey": "contact-topics",
+            "observedAt": "2026-12-29"
+          },
+          {
+            "cells": [
+              "A privacy or deletion request",
+              "What you are asking about — files never leave your device"
+            ],
+            "status": "working",
+            "recordKey": "contact-topics",
+            "observedAt": "2026-12-29"
+          }
+        ],
+        "lastCheckedAt": "2026-12-29"
+      }
     },
     {
       "id": "what-we-cannot-help-with",
@@ -31,11 +54,11 @@
       "items": [
         {
           "title": "Copyright questions",
-          "body": "We cannot advise on the rights to music you did not make, and we cannot help extract audio from paid services or streams."
+          "body": "We cannot advise on rights to music you did not make, or help extract audio from paid services or streams."
         },
         {
           "title": "Repairing old damage",
-          "body": "A file that was clipped or noisy when it was created stays that way. Raising the level cannot restore what was never recorded, and we do not offer restoration work."
+          "body": "A file that was clipped or noisy when it was created stays that way — raising the level cannot restore what was never recorded."
         }
       ]
     }

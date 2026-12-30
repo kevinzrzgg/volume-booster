@@ -13,7 +13,7 @@
     {
       "id": "what-this-site-uses",
       "title": "What this site uses",
-      "body": "Volume Booster keeps it minimal. The tool on the home page does its work in your browser: when you raise the volume of an MP3 or WAV file, adjust its gain, or listen to the preview, the file itself never leaves your device, so no cookie is needed to hold it. The site may set a small number of cookies to remember choices you make and to keep a signed-in visitor signed in, so you do not have to pick them again on your next visit. These cookies hold no personal profile and are not used to track you across other websites. For how the site handles data more broadly, see the [privacy policy](/privacy/).",
+      "body": "Volume Booster keeps it minimal. The tool on the home page does its work in your browser: when you raise the volume of an MP3 or WAV file, adjust its gain, or listen to the preview, the file itself never leaves your device, so no cookie is needed to hold it. What the site does set is listed below. For how the site handles data more broadly, see the [privacy policy](/privacy/).",
       "items": [
         {
           "title": "One session cookie when you sign in",

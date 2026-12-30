@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { Section } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { md } from "@/components/site/md";
 import VolumeBoosterTool from "./VolumeBoosterTool";
@@ -41,33 +42,45 @@ export default function HomePage({ content }: NativeRouteProps) {
           </div>
           <p className="lede">{md(content.heroText)}</p>
         </div>
-        {body.map((section) => (
-          <section
-            key={section.id}
-            id={section.id}
-            className="section"
-            aria-labelledby={`${section.id}-title`}
-          >
-            <h2 id={`${section.id}-title`}>{section.title}</h2>
-            {section.body ? <p className="prose-p">{md(section.body)}</p> : null}
-            {section.id === "how-it-works" ? <BoostPathFigure /> : null}
-            {section.steps?.length ? (
-              <ol className="steps">
-                {section.steps.map((step, i) => (
-                  <li key={i}>
-                    <span className="step-num" aria-hidden="true">
-                      {i + 1}
-                    </span>
-                    <span>
-                      <strong>{step.title}</strong> — {md(step.body)}
-                    </span>
-                  </li>
-                ))}
-              </ol>
-            ) : null}
-            {section.table ? <ContentTable table={section.table} /> : null}
-          </section>
-        ))}
+        {body.map((section) =>
+          // "How it works" composes as a kit Section: its pipeline figure is
+          // the aside beside the prose, so no reading column stands alone.
+          section.id === "how-it-works" ? (
+            <Section
+              key={section.id}
+              id={section.id}
+              title={section.title}
+              aside={<BoostPathFigure />}
+            >
+              {section.body ? <p className="prose-p">{md(section.body)}</p> : null}
+              {section.steps?.length ? (
+                <ol className="steps">
+                  {section.steps.map((step, i) => (
+                    <li key={i}>
+                      <span className="step-num" aria-hidden="true">
+                        {i + 1}
+                      </span>
+                      <span>
+                        <strong>{step.title}</strong> — {md(step.body)}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              ) : null}
+            </Section>
+          ) : (
+            <section
+              key={section.id}
+              id={section.id}
+              className="section"
+              aria-labelledby={`${section.id}-title`}
+            >
+              <h2 id={`${section.id}-title`}>{section.title}</h2>
+              {section.body ? <p className="prose-p">{md(section.body)}</p> : null}
+              {section.table ? <ContentTable table={section.table} /> : null}
+            </section>
+          ),
+        )}
         {content.faq?.length ? (
           <section id="faq" className="section" aria-labelledby="faq-title">
             <h2 id="faq-title">{t.faqTitle}</h2>

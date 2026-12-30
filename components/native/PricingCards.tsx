@@ -25,7 +25,10 @@ export type PricingCard = {
   terms?: string;
   save?: string;
   features: readonly string[];
-  action: { button: string; href: string; secondary?: boolean };
+  /** The card's one action, as a link — only when buying is open for this tier. */
+  action?: { button: string; href: string; secondary?: boolean };
+  /** Shown instead of an action while buying is closed: plain text, never a control. */
+  comingSoon?: string;
 };
 
 function PlanCard({ card, labels }: { card: PricingCard; labels: PricingLabels }) {
@@ -56,12 +59,16 @@ function PlanCard({ card, labels }: { card: PricingCard; labels: PricingLabels }
         ))}
       </ul>
       <div className="plan-actions">
-        <a
-          href={card.action.href}
-          className={card.action.secondary ? "ss-secondary" : "ss-primary"}
-        >
-          {card.action.button}
-        </a>
+        {card.action ? (
+          <a
+            href={card.action.href}
+            className={card.action.secondary ? "ss-secondary" : "ss-primary"}
+          >
+            {card.action.button}
+          </a>
+        ) : (
+          <p className="plan-soon">{card.comingSoon ?? "Coming soon"}</p>
+        )}
       </div>
     </article>
   );

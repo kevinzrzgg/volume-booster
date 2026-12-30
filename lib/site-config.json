@@ -541,11 +541,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "live_keys_missing",
-    "deferred": [],
-    "reviewPricing": true
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -794,5 +789,20 @@
     }
   ],
   "contactEmail": "hello@volumebooster.shop",
-  "footerNote": "Volume Booster is an independent site run by its owner and is not affiliated with any software publisher named on these pages. Boosted audio is your own file; the site never uploads it."
+  "footerNote": "Volume Booster is an independent site run by its owner and is not affiliated with any software publisher named on these pages. Boosted audio is your own file; the site never uploads it.",
+  "freeFirstLaunch": {
+    "reason": "live_keys_missing",
+    "deferred": [],
+    "reviewPricing": true
+  },
+  "analyticsTags": {
+    "ga4": "G-42QTD6F8KX",
+    "clarity": "zwu068l2bb",
+    "gtm": "GTM-56TGNTKD",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "volumebooster.shop"
+    }
+  },
+  "googleSiteVerification": "gCZoNMdyz_qBT11sl64ptq5RiVT2wReKGsJ1CcSbej8"
 }
