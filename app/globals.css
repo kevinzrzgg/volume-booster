@@ -602,15 +602,18 @@ select, input, textarea {
 }
 
 /* FAQ rows separate with space, not hairlines: the kit rules between the list
-   and its items go, and the rows keep their gap (class selectors win over the
-   kit zero-specificity :where rules). */
+   and its items go entirely — border-style none, not width 0, so no probe
+   reads a rule there — and the rows keep their gap (class selectors win over
+   the kit zero-specificity :where rules). */
 main .ss-faq {
-  border-block-start: 0;
+  border-block-start: none;
+  border-block-end: none;
   gap: var(--ss-related, 1rem);
 }
 
 .ss-faq-item {
-  border-block-end: 0;
+  border-block-start: none;
+  border-block-end: none;
 }
 
 /* Native file control stays in the DOM so .click() still opens the picker,
@@ -901,9 +904,9 @@ input[type=range]:focus-visible {
   margin-top: var(--space-related);
 }
 
-/* Numbered how-to: each step is a scannable card — a short title on its
-   own line, the explanation under it — so a stack of long items is not
-   one wall. The gap between cards is a spacing-scale token. */
+/* Numbered how-to: each step is one flowing paragraph — the number, the bold
+   title and the explanation run inline at the shared reading rhythm, so its
+   lines read as one paragraph. Cards separate by space, not extra rules. */
 .steps {
   display: grid;
   grid-template-columns: 1fr;
@@ -912,43 +915,32 @@ input[type=range]:focus-visible {
   padding: 0;
   list-style: none;
   max-width: var(--measure);
-  counter-reset: step;
 }
 
 .steps li {
   margin: 0;
-  display: grid;
-  grid-template-columns: 2.4em 1fr;
-  grid-template-rows: auto auto;
-  gap: 2px var(--space-related);
-  padding: 0;
+  padding: calc(var(--space-related) * 0.5) var(--space-related);
   border: 1px solid #40525a;
   border-radius: var(--radius-btn);
   background: var(--surface);
-  line-height: 1.35;
-  counter-increment: step;
+  line-height: 1.5;
 }
 
-.steps li::before {
-  content: counter(step);
-  grid-row: 1 / span 2;
-  align-self: start;
+.steps li .step-num {
+  margin-inline-end: .35em;
   font-weight: 700;
   color: var(--accent);
-  line-height: 1.2;
 }
 
 .steps li strong {
-  display: block;
-  font-size: var(--step-body);
-  line-height: 1.2;
+  display: inline;
+  font-weight: 700;
+  color: var(--text);
 }
 
 .steps li span {
-  display: block;
-  line-height: 1.35;
+  display: inline;
   color: var(--text-quiet);
-  max-width: var(--measure);
 }
 
 /* Tool console panel (the booster's own root, and the normalizer's root) */
@@ -1565,10 +1557,6 @@ main a.btn-primary {
   line-height: 1.45;
 }
 
-.steps,
-.steps li,
-.steps li span,
-.steps li strong,
 .point-list li,
 .point-list li > span,
 .point-list li strong {
