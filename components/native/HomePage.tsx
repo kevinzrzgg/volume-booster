@@ -43,15 +43,16 @@ export default function HomePage({ content }: NativeRouteProps) {
           <p className="lede">{md(content.heroText)}</p>
         </div>
         {body.map((section) =>
-          // "How it works" composes as a kit Section: its pipeline figure is
-          // the aside beside the prose, so no reading column stands alone.
+          // "How it works" composes as a kit Section: its pipeline figure
+          // leads inside the reading column, above the prose and steps, so
+          // no mostly-empty aside column is set aside beside them.
           section.id === "how-it-works" ? (
             <Section
               key={section.id}
               id={section.id}
               title={section.title}
-              aside={<BoostPathFigure />}
             >
+              <BoostPathFigure />
               {section.body ? <p className="prose-p">{md(section.body)}</p> : null}
               {section.steps?.length ? (
                 <ol className="steps">

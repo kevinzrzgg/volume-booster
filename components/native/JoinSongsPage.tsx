@@ -44,13 +44,16 @@ export default function JoinSongsPage({ content }: NativeRouteProps) {
           <p className="lede">{md(content.heroText)}</p>
         </div>
         {body.map((section) =>
+          // The join figure leads inside the reading column, above the prose
+          // and steps, so no mostly-empty aside column is set aside beside
+          // them.
           section.id === "how-to-join" ? (
             <Section
               key={section.id}
               id={section.id}
               title={section.title}
-              aside={<JoinPathFigure />}
             >
+              <JoinPathFigure />
               {section.body ? <p className="prose-p">{md(section.body)}</p> : null}
               {section.steps?.length ? (
                 <ol className="steps">
