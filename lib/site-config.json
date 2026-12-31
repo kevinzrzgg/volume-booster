@@ -241,6 +241,17 @@
       "copyContractRef": "copy:c14b74a1edaf4a6cbbc6f22e12ed1b4abb01eadb49049e6318fb4523ca261bf0",
       "verdict": "not_applicable",
       "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/increase-mp3-volume/",
+      "contentKey": "increase-mp3-volume",
+      "role": "guide",
+      "title": "How to Increase MP3 Volume Online (Free, No Install)",
+      "description": "Learn how to increase MP3 volume online without installing anything: set the gain, preview with the limiter, avoid clipping, and export a louder MP3 or WAV.",
+      "index": true,
+      "navLabel": "Increase MP3 Volume",
+      "lastModified": "2026-12-31",
+      "canonical": "/increase-mp3-volume/"
     }
   ],
   "nav": [
@@ -794,6 +805,10 @@
         {
           "label": "Join 2 MP3 songs",
           "href": "/join-2-mp3-songs-online/"
+        },
+        {
+          "label": "Increase MP3 volume",
+          "href": "/increase-mp3-volume/"
         },
         {
           "label": "Pricing",
