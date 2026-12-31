@@ -44,6 +44,41 @@
       "lastModified": "2026-12-29"
     },
     {
+      "path": "/join-2-mp3-songs-online/",
+      "contentKey": "join-2-mp3-songs-online",
+      "title": "Join 2 MP3 Songs Online Free | Volume Booster",
+      "description": "Join two MP3 songs into one file free in your browser: pick both songs, add an optional one-second pause, listen to the preview and download the joined MP3 or WAV. Nothing is uploaded.",
+      "index": true,
+      "canonical": "/join-2-mp3-songs-online/",
+      "navLabel": "Join songs",
+      "coverageMode": "inherited_template",
+      "publicExposure": true,
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/join-2-mp3-songs-online/",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": null,
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    },
+    {
       "path": "/contact/",
       "contentKey": "contact",
       "title": "Contact Volume Booster",
@@ -755,6 +790,10 @@
         {
           "label": "Volume Booster",
           "href": "/"
+        },
+        {
+          "label": "Join 2 MP3 songs",
+          "href": "/join-2-mp3-songs-online/"
         },
         {
           "label": "Pricing",

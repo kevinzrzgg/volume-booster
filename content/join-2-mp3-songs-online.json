@@ -1,0 +1,118 @@
+{
+  "title": "Join 2 MP3 Songs Online Free | Volume Booster",
+  "description": "Join two MP3 songs into one file free in your browser: pick both songs, add an optional one-second pause, listen to the preview and download the joined MP3 or WAV. Nothing is uploaded.",
+  "h1": "Join 2 MP3 Songs Online",
+  "heroText": "Pick two MP3 or WAV files, choose whether to leave a pause between them, and download one combined track. The joiner runs entirely in your browser: your songs are never uploaded, no account is needed, and you hear the result before you save it.",
+  "ctas": [
+    {
+      "label": "Join two songs now",
+      "href": "/join-2-mp3-songs-online/#joiner",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-to-join",
+      "title": "How to join two songs in three steps",
+      "body": "Two files in, one file out. Choose whether the songs run back to back or with a one-second pause between them.",
+      "steps": [
+        {
+          "title": "Add the first song",
+          "body": "Choose the MP3 or WAV that should play first. It opens in your browser and stays on your device."
+        },
+        {
+          "title": "Add the second song",
+          "body": "Choose the track that follows. MP3 and WAV can be mixed, and files using different sample rates are converted so the result plays at one steady speed."
+        },
+        {
+          "title": "Join, listen, download",
+          "body": "Press Join the songs. Listen to the preview, then save the combined track as MP3 or as WAV."
+        }
+      ]
+    },
+    {
+      "id": "where-it-runs",
+      "title": "Where the join happens",
+      "body": "The joiner is a browser tool like the volume booster on this site: it works on your device, so your songs stay private.",
+      "table": {
+        "caption": "Formats, output and processing location",
+        "columns": [
+          "Setting",
+          "What it does"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Input formats",
+              "MP3 and WAV audio files, one per song slot"
+            ]
+          },
+          {
+            "cells": [
+              "Output formats",
+              "One MP3 or WAV file containing both songs"
+            ]
+          },
+          {
+            "cells": [
+              "Pause between songs",
+              "None by default; a 1-second pause is optional"
+            ]
+          },
+          {
+            "cells": [
+              "Processing location",
+              "Your own browser, on your device"
+            ]
+          },
+          {
+            "cells": [
+              "Uploads",
+              "None. Songs are never sent to a server"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "start",
+      "title": "Put two songs together now",
+      "body": "Scroll up to the joiner, add your two songs, and download the combined track. Once it is one file, make it louder with the [volume booster](/) on the homepage."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is joining two MP3 songs free?",
+      "answer": "Yes. The joiner runs in your browser with no account and no install, and each song can be up to 200 MB. Your files stay on your device the whole time."
+    },
+    {
+      "question": "Will the sound quality drop?",
+      "answer": "Both songs are decoded and the combined audio is written back once, so there is a single re-encode rather than one per save. If quality matters most, save the joined file as WAV."
+    },
+    {
+      "question": "Can I join songs that are different lengths or formats?",
+      "answer": "Yes. The two files do not need to match: an MP3 can follow a WAV, the lengths can differ freely, and files using different sample rates are converted to one rate."
+    },
+    {
+      "question": "How long can the songs be?",
+      "answer": "Each song can be up to 200 MB. The joiner works on your device, so very long files simply take a little longer to process."
+    },
+    {
+      "question": "Are my songs uploaded anywhere?",
+      "answer": "No. Both files are read in your browser and the joined file is created there too. Nothing is sent to a server, so there is no copy of your music anywhere else."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "MP3 Song Joiner",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any modern browser",
+    "description": "Browser-based tool that joins two MP3 or WAV songs into one file, with an optional pause between them and a preview before download.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+}
