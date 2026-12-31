@@ -16,7 +16,7 @@ import type { NativeRouteProps } from "./registry";
 
 type Item = { title?: string; body?: string };
 
-const itemsOf = (section: unknown): Item[] =>
+const itemsOf = (section: unknown): { title: string; body: string }[] =>
   ((section as { items?: Item[] }).items ?? []).filter(
     (item): item is { title: string; body: string } =>
       Boolean(item.title && item.body),
