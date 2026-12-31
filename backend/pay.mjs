@@ -338,6 +338,118 @@ function isPaidStatus(value) {
   return PAID_STATUSES.has(String(value ?? "").toLowerCase());
 }
 
+// Fulfillment for an ALREADY VERIFIED Stripe event. handleShipsiteRelay (the
+// platform's bridge, lib/shipsite-relay.mjs) is the only caller that hands
+// events over today, after its own signature, project and livemode checks —
+// nothing here re-verifies Stripe-Signature or OWNER_RELAY_SECRET. The mapping
+// mirrors the Waffo webhook below: one atomic grant per order (status
+// 'created' → 'granted', once), the charged amount and mode must match what
+// checkout stored, refunds and cancellations end the entitlement, and unrelated
+// notifications are acknowledged without side effects. Returns true or
+// {received: true} only after the DB writes commit; false or a throw on any
+// failure so the caller keeps the event unconfirmed.
+export async function fulfillStripeEvent(event, env) {
+  const obj = event?.data?.object;
+  const type = String(event?.type ?? "");
+  if (!obj || typeof obj !== "object") return { received: true, ignored: true };
+
+  const isCheckout = type === "checkout.session.completed" || type === "checkout.session.async_payment_succeeded";
+  const isRefund = type === "charge.refunded";
+  const isSubscriptionEnd = type === "customer.subscription.deleted" || type === "customer.subscription.canceled";
+  if (!isCheckout && !isRefund && !isSubscriptionEnd) return { received: true, ignored: true };
+  // An unpaid checkout session stays pending — nothing is granted yet.
+  if (isCheckout && String(obj.payment_status ?? "") !== "paid") return { received: true, pending: true };
+
+  // A project tag that names another site's checkout is never fulfilled here.
+  const tag = String(obj.metadata?.shipsite_project_id ?? "");
+  if (tag && tag !== String(env.SHIPSITE_PROJECT_ID ?? "")) return false;
+
+  if (!env.DB) return false;
+  const orderId = String(obj.metadata?.order_id ?? obj.metadata?.shipsite_order ?? "").slice(0, 64);
+  if (!orderId) return isRefund ? { received: true, ignored: true } : false;
+
+  // Dedupe by Stripe event id (refund events by their refund id) across the
+  // direct webhook and the relay, on top of the atomic grant below.
+  const dedupeId =
+    (isRefund ? String(obj.refunds?.data?.[0]?.id ?? "") : "") ||
+    String(event.id ?? "") ||
+    `${orderId}:${type}`;
+  try {
+    const res = await env.DB.prepare("INSERT OR IGNORE INTO webhook_events (id, kind, order_ref, received_at) VALUES (?, ?, ?, ?)")
+      .bind(dedupeId, type.slice(0, 64), orderId, Date.now())
+      .run();
+    if ((res.meta?.changes ?? 0) === 0) return { received: true, duplicate: true };
+  } catch {
+    /* best-effort; the atomic grant below still guards the business effect */
+  }
+
+  const orderRow = await env.DB.prepare("SELECT * FROM orders WHERE order_id = ?").bind(orderId).first();
+  if (!orderRow) return false;
+  if (isCheckout && orderRow.status === "granted") {
+    // The grant is atomic and one-off; a completed event for an already
+    // granted order is a duplicate delivery — acknowledge it, change nothing.
+    return { received: true, duplicate: true };
+  }
+  if (isCheckout && orderRow.status !== "created") {
+    // Refunded or ended wins over a late re-delivered completion.
+    return { received: true, ignored: true };
+  }
+
+  const cents = Number(obj.amount_total ?? NaN);
+
+  if (isCheckout) {
+    // The charged amount may not drift from the order checkout approved.
+    const expected = Math.round(Number(orderRow.amount_usd) * 100);
+    if (Number.isFinite(cents) && Number.isFinite(expected) && Math.abs(cents - expected) > 1) return false;
+    const mode = event.livemode === false ? "test" : "live";
+    if (orderRow.mode && orderRow.mode !== mode) return false;
+    const granted = await grantOrder(env, orderId, {
+      id: obj.id ?? null,
+      subscriptionId: obj.subscription ?? null,
+      status: obj.payment_status ?? "paid",
+      total: Number.isFinite(cents) ? cents / 100 : NaN,
+      livemode: event.livemode === true,
+    });
+    if (!granted) return false;
+    const props = {
+      plan: orderRow.plan_id,
+      amount_usd: Number.isFinite(cents) ? cents / 100 : Number(orderRow.amount_usd),
+      provider: "stripe",
+      // The same order_id digest checkout_started used for this session.
+      order_id: await orderRefFor(obj.id ?? ""),
+      offer_id: orderRow.offer_id ?? "",
+    };
+    if (mode === "test") props.test = true;
+    await writeEvent(env, "purchase", props);
+    return { received: true };
+  }
+
+  if (isRefund) {
+    const res = await env.DB.prepare(
+      "UPDATE orders SET status = 'refunded', ended_at = ?, updated_at = ? WHERE order_id = ? AND status = 'granted'"
+    )
+      .bind(Date.now(), Date.now(), orderId)
+      .run();
+    if ((res.meta?.changes ?? 0) > 0) {
+      const props = {
+        plan: orderRow.plan_id,
+        provider: "stripe",
+        order_id: await orderRefFor(obj.id ?? ""),
+      };
+      if (Number.isFinite(cents)) props.amount_usd = cents / 100;
+      if (event.livemode !== true) props.test = true;
+      await writeEvent(env, "refund", props);
+    }
+    return { received: true };
+  }
+
+  // A subscription the buyer cancelled ends the entitlement, never deletes it.
+  await env.DB.prepare("UPDATE orders SET status = 'ended', ended_at = ?, updated_at = ? WHERE order_id = ? AND status = 'granted'")
+    .bind(Date.now(), Date.now(), orderId)
+    .run();
+  return { received: true };
+}
+
 // Atomic, idempotent grant: only a 'created' order moves to 'granted', once.
 async function grantOrder(env, orderId, providerOrder) {
   const receipt = JSON.stringify({
@@ -345,6 +457,7 @@ async function grantOrder(env, orderId, providerOrder) {
     subscription_id: providerOrder?.subscriptionId ?? providerOrder?.subscription_id ?? null,
     status: providerOrder?.status ?? null,
     total: Number.isFinite(amountOf(providerOrder)) ? amountOf(providerOrder) : null,
+    livemode: providerOrder?.livemode ?? null,
     updated_at: new Date().toISOString(),
   });
   try {
@@ -454,8 +567,10 @@ async function checkout(request, env, url) {
 
   const metadata = {
     shipsite_plan: planId,
+    shipsite_tier_id: planId,
     shipsite_project_id: String(env.SHIPSITE_PROJECT_ID ?? ""),
     shipsite_order: orderId,
+    order_id: orderId,
   };
   if (from) metadata.shipsite_from = from;
   if (tags.sfr) metadata.shipsite_ref = tags.sfr;
