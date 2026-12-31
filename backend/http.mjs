@@ -1,16 +1,15 @@
 // backend/http.mjs — small shared helpers for the site's /api routes.
 
-export function json(data, status = 200) {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
-  });
+export function json(data, status = 200, cookies = []) {
+  const headers = new Headers({ "content-type": "application/json; charset=utf-8", "cache-control": "no-store" });
+  for (const cookie of cookies) headers.append("Set-Cookie", cookie);
+  return new Response(JSON.stringify(data), { status, headers });
 }
 
-export function redirect(location, cookies = []) {
+export function redirect(location, cookies = [], status = 302) {
   const headers = new Headers({ Location: location, "cache-control": "no-store" });
   for (const cookie of cookies) headers.append("Set-Cookie", cookie);
-  return new Response(null, { status: 302, headers });
+  return new Response(null, { status, headers });
 }
 
 export function cookieMap(request) {

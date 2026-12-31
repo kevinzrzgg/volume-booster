@@ -179,11 +179,15 @@ async function googleCallback(request, env, url) {
   ]);
 }
 
+// The account answer contract (owner-accounts.md, mirrored in AccountArea.tsx):
+// a session answers {"signedIn": true, "user": {"email","name","picture"},
+// "plan": "<tier>"|"free", "subscription": true|false}; no unexpired session
+// answers 401 {"signedIn": false}. Sessions live in shipsite_sessions, written
+// by this module and by the platform's auth module alike.
 async function me(request, env) {
   if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405);
-  const anonymous = { signedIn: false, plan: "free", limits: tierLimits("free") };
   const session = await getSession(request, env);
-  if (!session) return json(anonymous);
+  if (!session) return json({ signedIn: false }, 401);
   let user = null;
   try {
     user = await env.DB.prepare("SELECT email, name, picture FROM shipsite_users WHERE google_sub = ?")
@@ -194,20 +198,27 @@ async function me(request, env) {
   }
   let granted = [];
   try {
-    granted = (await env.DB.prepare("SELECT plan_id, status FROM orders WHERE session_google_sub = ?")
+    granted = (await env.DB.prepare("SELECT plan_id, status, billing_period FROM orders WHERE session_google_sub = ?")
       .bind(session.sub)
       .all()).results ?? [];
   } catch {
     granted = [];
   }
   const plan = effectiveTier(granted);
+  const active = granted.filter((row) => row?.status === "granted");
+  const recurring = active.some((row) => /month|year|week|annual/i.test(String(row?.billing_period ?? "")));
+  const oneTimeOnly =
+    active.length > 0 && active.every((row) => /one.?time|lifetime|credit|single|pack/i.test(String(row?.billing_period ?? "")));
+  const subscription = plan !== "free" && (recurring || !oneTimeOnly);
   return json({
     signedIn: true,
-    email: user?.email ?? session.email,
-    name: user?.name ?? "",
-    picture: user?.picture ?? "",
+    user: {
+      email: user?.email ?? session.email,
+      name: user?.name ?? "",
+      picture: user?.picture ?? "",
+    },
     plan,
-    limits: tierLimits(plan),
+    subscription,
   });
 }
 
@@ -222,7 +233,9 @@ async function logout(request, env) {
     }
   }
   const cleared = [clearCookie(SESSION_COOKIE), clearCookie(SESSION_HINT_COOKIE)];
-  if (request.method === "GET") return redirect("/", cleared);
+  // Browser navigation signs out with 303 (see-also, safe to follow); fetch
+  // callers get JSON.
+  if (request.method === "GET") return redirect("/", cleared, 303);
   return json({ ok: true }, 200, cleared);
 }
 

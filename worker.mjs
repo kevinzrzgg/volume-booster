@@ -20,7 +20,9 @@
 // script-src is sent for that response, with a console note so the gap is
 // observable.
 import { handleAuthRoutes } from "./backend/auth.mjs";
-import { handlePayRoutes } from "./backend/pay.mjs";
+import { handlePayRoutes, fulfillStripeEvent } from "./backend/pay.mjs";
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
 import { checkoutHandoff } from "./lib/shipsite-checkout.mjs";
 
 const cspManifestCache = new WeakMap();
@@ -307,6 +309,16 @@ function json(data, status) {
 async function handleFetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    // Platform-owned auth and Stripe relay kit: mounted before every other
+    // dispatch. handleShipsiteAuth owns the bridge sign-in routes when the
+    // bindings exist and returns null otherwise (the site's own Google
+    // handlers below then serve); handleShipsiteRelay verifies signed events
+    // at /api/pay/relay and calls fulfillStripeEvent — the same shared
+    // fulfillment the direct webhook route uses — only for verified events.
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return authResponse;
+    const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
+    if (relayResponse) return relayResponse;
     const requestUrl = new URL(request.url);
     if (requestUrl.pathname === "/api/_site/contact") return handleContact(request, env);
     if (requestUrl.pathname === "/api/_site/events") return handleEvents(request, env);
