@@ -102,6 +102,11 @@ export default function JoinSongsPage({ content }: NativeRouteProps) {
                 {cta.label}
               </Link>
             ) : null}
+            <p className="prose-p">
+              Joined your file and want it louder? Read{" "}
+              <Link href="/increase-mp3-volume/">how to increase MP3 volume</Link>{" "}
+              next.
+            </p>
           </section>
         ) : null}
       </main>
