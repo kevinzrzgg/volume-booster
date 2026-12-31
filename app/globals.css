@@ -67,6 +67,9 @@
   --accent-deep: #d98d24;
   --safe: #7dd8a2;
   --edge: #556066;
+  /* Stronger hairline for controls that must read as controls (3.9:1 on the
+     console surface --edge alone is only 2.5:1 there). */
+  --line-strong: #75828a;
   --ink: #2a1a05;
   --on-accent: #2a1a05;
   --radius-chip: 4px;
@@ -655,11 +658,11 @@ main .ss-faq {
   cursor: pointer;
 }
 .choose-file:hover {
-  border-color: var(--amber);
-  color: var(--amber);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 .choose-file:focus-visible {
-  outline: 2px solid var(--amber);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 .file-input::file-selector-button {
@@ -971,6 +974,57 @@ input[type=range]:focus-visible {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+}
+
+/* Phone: the console reads in the order it is used — the file input and its
+   notes, the gain fader, then start (with the play and download controls
+   beside it), and the result — meter, waveform, readouts, its own audio —
+   after. The left and right groups release their boxes so one flex column
+   can order the parts without duplicating layout rules. */
+@media (max-width: 640px) {
+  .console-grid {
+    display: flex;
+    flex-direction: column;
+  }
+  .console-left,
+  .console-right {
+    display: contents;
+  }
+  .console-left > *,
+  .console-right > * {
+    margin-block-start: var(--space-related);
+  }
+  .dropzone {
+    order: 1;
+  }
+  .limits-line,
+  .error-line,
+  .limit-line {
+    order: 2;
+  }
+  .gain-row {
+    order: 3;
+  }
+  .actions-row {
+    order: 4;
+  }
+  .meter-block {
+    order: 5;
+  }
+  .wave {
+    order: 6;
+  }
+  .readouts {
+    order: 7;
+  }
+  .hot-line {
+    order: 8;
+  }
+  .dl-note,
+  .result-audio,
+  .upnext {
+    order: 9;
+  }
 }
 
 .field-label {
@@ -1826,6 +1880,9 @@ main a.btn-primary {
 
 .plan-card[data-featured] {
   border: 2px solid var(--accent);
+  /* Featured is separated by its border tone, not a glow: the kit's ring
+     shadow made the card read as a floating surface at rest. */
+  box-shadow: none;
 }
 
 .plan-top {

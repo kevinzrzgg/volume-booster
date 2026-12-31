@@ -513,22 +513,9 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
               className="fader"
             />
             <span className="gain-db">{`${dbStr(gainToDb(gain))} dB gain · ${t.limiterOn}`}</span>
-            <div className="presets" role="group" aria-label={t.gainLabel}>
-              {PRESETS.map((p) => (
-                <button
-                  key={p.pct}
-                  type="button"
-                  className="preset"
-                  aria-pressed={gain === p.pct || undefined}
-                  onClick={() => setGainPct(p.pct)}
-                >
-                  {t[p.key]}
-                </button>
-              ))}
-            </div>
           </div>
 
-          <div>
+          <div className="meter-block">
             <p className="meter-label" id="meter-label">
               {t.meterLabel}
             </p>
@@ -628,6 +615,22 @@ export default function VolumeBoosterTool({ t }: { t: UiStrings }) {
         onToggle={(e) => setMoreOpen((e.target as HTMLDetailsElement).open)}
       >
         <summary>{t.moreOptions}</summary>
+        {/* The gain presets live behind the one collapsed group: they repeat
+            the fader, so they are not part of the first screen. They stay in
+            the DOM unconditionally so the picker keeps working while closed. */}
+        <div className="presets" role="group" aria-label={t.gainLabel}>
+          {PRESETS.map((p) => (
+            <button
+              key={p.pct}
+              type="button"
+              className="preset"
+              aria-pressed={gain === p.pct || undefined}
+              onClick={() => setGainPct(p.pct)}
+            >
+              {t[p.key]}
+            </button>
+          ))}
+        </div>
         {moreOpen ? (
           <div className="more-body">
             <div className="quality-row">
