@@ -978,9 +978,10 @@ input[type=range]:focus-visible {
 
 /* Phone: the console reads in the order it is used — the file input and its
    notes, the gain fader, then start (with the play and download controls
-   beside it), and the result — meter, waveform, readouts, its own audio —
-   after. The left and right groups release their boxes so one flex column
-   can order the parts without duplicating layout rules. */
+   beside it), and directly under start the result: its readouts, note and
+   preview audio. The live meter, waveform, warnings and next step follow.
+   The left and right groups release their boxes so one flex column can
+   order the parts without duplicating layout rules. */
 @media (max-width: 640px) {
   .console-grid {
     display: flex;
@@ -1008,22 +1009,20 @@ input[type=range]:focus-visible {
   .actions-row {
     order: 4;
   }
-  .meter-block {
+  .readouts,
+  .dl-note,
+  .result-audio {
     order: 5;
   }
-  .wave {
+  .meter-block {
     order: 6;
   }
-  .readouts {
+  .wave {
     order: 7;
   }
-  .hot-line {
-    order: 8;
-  }
-  .dl-note,
-  .result-audio,
+  .hot-line,
   .upnext {
-    order: 9;
+    order: 8;
   }
 }
 
