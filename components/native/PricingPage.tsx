@@ -30,6 +30,14 @@ const PRO_FEATURES: readonly string[] = [
   "Everything in Free, with the limits lifted",
 ];
 
+/* The yearly card points at the monthly card for its limits instead of
+   repeating them, so each fact is stated once on the page. */
+const YEARLY_FEATURES: readonly string[] = [
+  "Everything in Pro monthly",
+  "One payment covers the year",
+  "No monthly renewal to track",
+];
+
 const CARDS: readonly PricingCard[] = [
   {
     name: "Pro",
@@ -39,7 +47,7 @@ const CARDS: readonly PricingCard[] = [
     amount: "$1",
     was: "$6",
     period: "first month",
-    terms: "Then $6/mo. Cancel anytime. New customers only.",
+    terms: "Then the regular price. Cancel anytime. New customers only.",
     features: PRO_FEATURES,
     comingSoon: "Coming soon",
   },
@@ -50,7 +58,7 @@ const CARDS: readonly PricingCard[] = [
     period: "/mo",
     terms: "Billed $60 a year. Cancel anytime.",
     save: "Save 17% vs monthly",
-    features: PRO_FEATURES,
+    features: YEARLY_FEATURES,
     comingSoon: "Coming soon",
   },
   {
@@ -73,13 +81,6 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language ?? "en");
   const labels = { mostPopular: t.planChipPopular };
   const table = content.sections.find((section) => section.id === "compare")?.table;
-  const checkedAt = table?.lastCheckedAt ?? "2026-12-29";
-  const checkedLabel = new Date(`${checkedAt}T00:00:00Z`).toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  });
 
   return (
     <>
@@ -167,9 +168,6 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                         </tbody>
                       </table>
                     </div>
-                    <p className="table-note">
-                      Checked against checkout on <time dateTime={checkedAt}>{checkedLabel}</time>.
-                    </p>
                   </>
                 ) : null}
               </section>
