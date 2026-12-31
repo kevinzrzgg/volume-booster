@@ -18,7 +18,8 @@ type Item = { title?: string; body?: string };
 
 const itemsOf = (section: unknown): Item[] =>
   ((section as { items?: Item[] }).items ?? []).filter(
-    (item) => item.title || item.body,
+    (item): item is { title: string; body: string } =>
+      Boolean(item.title && item.body),
   );
 
 function paragraphs(body: string | undefined): string[] {
