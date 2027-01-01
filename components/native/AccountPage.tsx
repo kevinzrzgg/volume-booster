@@ -31,7 +31,7 @@ export default function AccountPage({ content, config }: NativeRouteProps) {
         </div>
 
         <section className="section account-section" id="account-state" aria-labelledby="account-state-title">
-          <h2 id="account-state-title">Your account</h2>
+          <h2 id="account-state-title">Plan and limits</h2>
           <div className="account-grid">
             <div className="account-side">
               <AccountArea layout="list" className="account-area" planName={PLAN_NAMES} />
