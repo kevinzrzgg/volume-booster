@@ -2,7 +2,7 @@
   "title": "Privacy Policy | Volume Booster",
   "description": "What Volume Booster collects, what stays on your device, and how to reach us about your data.",
   "h1": "Privacy policy",
-  "heroText": "This site is run by its owner as an independent service. We collect as little as possible: the tool works in your browser, and we do not sell or share personal data.",
+  "heroText": "This site is run by its owner as an independent service. We collect as little as possible: the tool works in your browser, and we do not sell or share personal data. Last updated 2026-12-29.",
   "ctas": [],
   "sections": [
     {
@@ -25,6 +25,7 @@
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Privacy policy",
+    "dateModified": "2026-12-29",
     "publisher": {
       "@type": "Organization",
       "name": "Volume Booster",

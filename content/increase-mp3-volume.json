@@ -22,8 +22,8 @@
     },
     {
       "id": "what-a-boost-does",
-      "title": "What a boost around 200% does to a quiet MP3",
-      "body": "Around 200% is where most quiet files come back to life. A file sitting low has room to climb, and doubling its level is usually enough to lift it from barely audible on a small speaker to comfortable. That is the job: not studio loudness, just a usable file you can actually listen to.\n\nThe gain slider is where you set this. For a file that is only slightly too quiet, start around 150–200% and listen to the preview. If the first value leaves it faint, move up; if the preview sounds strained or the loudest moments slam into a flat ceiling, move down. Larger boosts — a very quiet voice memo pushed well past 200%, for example — need a careful ear rather than a rule of thumb, because how much a file can take depends entirely on how much room it started with.\n\nThe goal is a file you can use, not the loudest file possible. A lecture you can hear on a bus, a recording your students can follow on laptop speakers, a podcast voice that no longer makes listeners reach for the volume control — those are the outcomes that matter. To increase MP3 volume by an amount you can predict, work in percentages and let the preview confirm the choice, rather than pushing blindly for maximum loudness. Boosting well past the point where the file is comfortable buys nothing except a higher risk of distortion, which the next sections show you how to avoid."
+      "title": "What a modest boost does to a quiet MP3",
+      "body": "A file sitting low has room to climb, and a modest lift is usually enough to take it from barely audible on a small speaker to comfortable. That is the job: not studio loudness, just a usable file you can actually listen to.\n\nThe gain slider is where you set this. For a file that is only slightly too quiet, start low and listen to the preview. If the first value leaves it faint, move up; if the preview sounds strained or the loudest moments slam into a flat ceiling, move down. Larger boosts — a very quiet voice memo that needs more than a small lift, for example — need a careful ear rather than a rule of thumb, because how much a file can take depends entirely on how much room it started with.\n\nThe goal is a file you can use, not the loudest file possible. A lecture you can hear on a bus, a recording your students can follow on laptop speakers, a podcast voice that no longer makes listeners reach for the volume control — those are the outcomes that matter. To increase MP3 volume by an amount you can predict, work in percentages and let the preview confirm the choice, rather than pushing blindly for maximum loudness. Boosting well past the point where the file is comfortable buys nothing except a higher risk of distortion, which the next sections show you how to avoid."
     },
     {
       "id": "steps",
@@ -36,7 +36,7 @@
         },
         {
           "title": "Step 2: Set the gain as a percentage",
-          "body": "The gain slider works in percentages, so the amount means the same thing no matter which file you loaded. A slightly quiet recording usually lands between 150% and 200%. Move the slider, and the value shown is exactly what will be applied to the audio — no guessing what a vague label like 'a bit louder' might turn out to mean."
+          "body": "The gain slider works in percentages, so the amount means the same thing no matter which file you loaded. A slightly quiet recording usually wants a modest lift rather than the maximum the slider allows — the worked example below shows one concrete setting on a lecture that was barely audible at full system volume. Move the slider, and the value shown is exactly what will be applied to the audio — no guessing what a vague label like 'a bit louder' might turn out to mean."
         },
         {
           "title": "Step 3: Preview the boosted result before download",
@@ -54,8 +54,8 @@
           "body": "A lecture recorded on a phone and saved as MP3. Played on a laptop it is barely audible even at full system volume, and the waveform sits far below the top of the meter. Nothing is corrupted — this is ordinary headroom, exactly as described in the first section above."
         },
         {
-          "title": "Setting: gain at 200%",
-          "body": "To increase MP3 volume on a file like this, 200% is the starting point, not a rule. The slider goes to 200% and the preview plays immediately at that setting: the voice sits comfortably on the laptop's small speakers, and the loudest moments come close to the ceiling without flattening into it. That last part is the check that matters most — the next section explains what it means."
+          "title": "Setting: the starting gain",
+          "body": "To increase MP3 volume on a file like this, start the slider around 200% and treat that as a starting point, not a rule. The preview plays immediately: the voice sits comfortably on the laptop's small speakers, and the loudest moments come close to the ceiling without flattening into it. That last part is the check that matters most — the next section explains what it means."
         },
         {
           "title": "Result and verification",
@@ -71,7 +71,7 @@
     {
       "id": "one-pass",
       "title": "Boost once, in a single pass",
-      "body": "Every guide on how to increase MP3 volume should say this plainly: boost once. MP3 is a compressed format, so every time the file is decoded and written back it is re-encoded, and each re-save costs a little quality even at a high bitrate. A single boost-and-export is one re-encode, which is barely noticeable on ordinary material. Boosting the same file repeatedly — saving it, loading the copy again, raising the gain further — stacks several re-encodes on top of each other and on top of the limiter's work, and that stacking is where quality visibly degrades.\n\nSo decide the amount once, preview it, and export. If the result turns out not loud enough, go back to the original file and boost it to the final amount in one pass, rather than re-boosting the already-boosted copy.\n\nWhen quality matters more than file size, export as WAV instead. WAV stores the audio uncompressed, so the export skips the re-encode entirely — you get the boosted audio exactly as the preview produced it, at the cost of a much larger file. For archiving a recording, or for a file that will be edited further downstream, WAV is the safer choice; for a voice note to send someone or a track to load on a phone, MP3 remains the practical pick."
+      "body": "Every guide on how to increase MP3 volume should say this plainly: boost once. MP3 is a compressed format, so every time the file is decoded and written back it is re-encoded, and each re-save costs a little quality even at a high bitrate. A single boost-and-export is one re-encode, which is barely noticeable on ordinary material. Boosting the same file repeatedly — saving it, loading the copy again, raising the gain further — stacks several re-encodes on top of each other and on top of the limiter's work, and that stacking is where quality visibly degrades.\n\nSo decide the amount once, preview it, and export. If the result turns out not loud enough, go back to the original file and boost it to the final amount in one pass, rather than re-boosting the already-boosted copy.\n\nWAV stores the audio uncompressed, so that export keeps the boosted audio exactly as the preview produced it, at the cost of a much larger file. For archiving a recording, or for a file that will be edited further downstream, the larger file is the safer choice; for a voice note to send someone or a track to load on a phone, MP3 remains the practical pick. The FAQ below is where that choice is stated once, next to the quality question."
     },
     {
       "id": "verify",
@@ -99,7 +99,7 @@
     },
     {
       "question": "Does boosting change the quality of my MP3?",
-      "answer": "The export is one re-encode of a decoded file, which carries a small cost on any MP3. Keeping the boost to a single pass keeps that cost negligible for ordinary listening. If quality matters more than file size, export as WAV, which skips the re-encode."
+      "answer": "The export is one re-encode of a decoded file, which carries a small cost on any MP3. Keeping the boost to a single pass keeps that cost negligible for ordinary listening. If quality matters more than file size, export as WAV, which skips the re-encode. If the result still sounds thin, start again from the original file at a lower gain rather than stacking a second export on the copy you already saved."
     }
   ]
 }

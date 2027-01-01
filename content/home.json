@@ -2,7 +2,7 @@
   "title": "Volume Booster – Make MP3 & WAV Files Louder Online",
   "description": "Make quiet MP3 and WAV files louder free in your browser. No install, no upload, a preview before download, and a limiter that keeps clipping under control.",
   "h1": "Volume Booster",
-  "heroText": "Drop in a quiet MP3 or WAV, choose how much audio gain you need, and download a louder file. Volume Booster runs entirely in your browser: nothing is uploaded, no account is needed, and you hear a preview before download.",
+  "heroText": "This volume booster online raises a quiet file in the browser you already have. Drop in a quiet MP3 or WAV, choose how much audio gain you need in decibels or as a percentage, and download a louder file. Nothing is uploaded, no account is needed, and you hear a preview before download. Page checked 2026-12-29.",
   "ctas": [
     {
       "label": "Boost a file now",
@@ -14,7 +14,7 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Four steps, about a minute from quiet file to louder download. The [increase mp3 volume](/increase-mp3-volume/) guide explains each step in more detail, with worked gain numbers to start from.",
+      "body": "Four steps, about a minute from quiet file to louder download. The [increase mp3 volume](/increase-mp3-volume/) guide explains each step in more detail, with worked gain numbers to start from.\n\nIf you came to make mp3 louder, an mp3 volume booster is the whole tool: pick the file, set the gain, preview, and save. The same control can boost video volume on a clip whose soundtrack is faint, and it applies loudness normalization so one quiet take and the next sit at a usable level instead of jumping. The CDC treats long exposure to loud sound as a real hearing risk, which is why the preview starts quiet and you raise playback only as far as you need ([Noise and hearing loss](https://www.cdc.gov/niosh/noise/about/noise.html)).",
       "steps": [
         {
           "title": "Add your file",
@@ -37,7 +37,7 @@
     {
       "id": "formats-and-limits",
       "title": "Formats and limits",
-      "body": "What the tool takes in, gives back, and where the work happens.",
+      "body": "What the tool takes in, gives back, and where the work happens. Hearing safety still sits with you: a louder file is not a reason to turn the speakers up past a comfortable level, and the CDC's guidance on how loud is too loud is the reference when a long listening session is the plan ([How loud is too loud?](https://www.cdc.gov/niosh/noise/prevent/loud.html)).",
       "table": {
         "caption": "Formats, output and processing location",
         "columns": [
@@ -81,19 +81,20 @@
             "recordKey": "home-uploads",
             "observedAt": "2026-12-29"
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-12-29"
       }
     },
     {
       "id": "start",
       "title": "Make a quiet file louder now",
-      "body": "Scroll up, add your MP3 or WAV, and hear the difference for yourself. Need to put two tracks together first? [Join two MP3 songs online](/join-2-mp3-songs-online/) free in your browser, then boost the result."
+      "body": "Scroll up, add your MP3 or WAV, and hear the difference for yourself. Need to put two tracks together first? [Join two MP3 songs online](/join-2-mp3-songs-online/) free in your browser, then boost the result.\n\nA quiet lecture, a voice memo and a podcast intro all want the same first move: open the file, set a modest gain, and listen before you save. If the preview is already comfortable on the speaker you will actually use, stop. Pushing further only raises the chance of a hard peak, and a slightly quieter clean file is easier to live with than a louder distorted one. When the soundtrack of a short clip is the problem, boost video volume on that file the same way, then play it back once at a normal listening level before you send it on.\n\nLoudness normalization is the name for making successive takes sit at a similar level so a playlist does not jump. This page's slider does that job one file at a time: you pick the gain in decibels of headroom or as a percentage, the limiter holds the peaks, and the download is the file you put in, only louder. Hearing safety stays with the listener. Keep the preview modest, raise playback only as far as the room needs, and treat a long session the way the CDC describes rather than chasing the highest number the slider allows. Last updated 2026-12-29."
     }
   ],
   "faq": [
     {
       "question": "Is this volume booster free to use?",
-      "answer": "Yes. The tool runs in your browser with no account and no install. You can boost one file per task, files up to 200 MB, and your files stay on your device the whole time."
+      "answer": "Yes. The tool runs in your browser with no account and no install. You can boost one file per task, files up to 200 MB, and your files stay on your device the whole time. Searchers looking for a volume booster online, an MP3 volume booster, or a way to make an MP3 louder land on the same control."
     },
     {
       "question": "Are my files uploaded anywhere?",
@@ -101,7 +102,7 @@
     },
     {
       "question": "How far can I raise the volume before it distorts?",
-      "answer": "It depends on how close the source already is to full level. A limiter holds the peaks in check, but pushed far enough every file starts clipping. Try a modest gain, preview it, and step down if the sound hardens."
+      "answer": "It depends on how close the source already is to full level, which you can read in decibels of headroom as well as on the percentage slider. A limiter holds the peaks in check, but pushed far enough every file starts clipping. Try a modest gain, preview it, and step down if the sound hardens. Hearing safety comes before a bigger number: if the preview is already comfortable, stop there."
     },
     {
       "question": "Will boosting change the sound quality?",
@@ -111,6 +112,7 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
+    "dateModified": "2026-12-29",
     "name": "Volume Booster",
     "url": "https://volumebooster.shop/",
     "applicationCategory": "MultimediaApplication",
