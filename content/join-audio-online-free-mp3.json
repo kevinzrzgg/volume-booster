@@ -1,0 +1,139 @@
+{
+  "title": "Join Audio Online Free MP3 | Volume Booster",
+  "description": "Join audio online free MP3: add two or more tracks in your browser, order them, preview the combined file and download one MP3 or WAV. Nothing is uploaded and nothing installs.",
+  "h1": "Join Audio Online Free MP3",
+  "heroText": "This page shows you how to join audio online free, saving the result as MP3, using the tool on the homepage. Add two or more files, put them in the order you want, hear the combined track before you save it, and download one file. Everything runs in the browser you already have: your audio never travels to a server, there is no install, and you hear the result before you commit to it.",
+  "ctas": [
+    {
+      "label": "Join your audio now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Joining exactly two songs?",
+      "href": "/join-2-mp3-songs-online/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-to-join",
+      "title": "How to join audio files in four steps",
+      "body": "The whole job is four moves: load the files, order them, combine, save. Two files in, one file out — and any number beyond two works the same way, because you keep adding slots until the list is complete.",
+      "steps": [
+        {
+          "title": "Add the first file",
+          "body": "Pick the MP3 or WAV that should play first. It opens inside your browser and stays on your device — nothing is sent anywhere.",
+          "bodyExtra": null
+        },
+        {
+          "title": "Add the rest, in order",
+          "body": "Keep adding tracks until every part is loaded, then arrange them so the list matches the order you want to hear. An MP3 can follow a WAV, and files recorded at different sample rates are converted so the joined track plays at one steady speed instead of alternating pitch.",
+          "bodyExtra": null
+        },
+        {
+          "title": "Join and listen",
+          "body": "Start the join, then play the preview. The preview applies the exact processing the download will, so what you hear is what you get. If a seam sounds abrupt, reorder or swap a file before saving.",
+          "bodyExtra": null
+        },
+        {
+          "title": "Download the combined track",
+          "body": "Save the result as MP3 for a file that plays everywhere, or as WAV when quality matters more than size. The export is one file containing everything you added, in the order you set.",
+          "bodyExtra": null
+        }
+      ]
+    },
+    {
+      "id": "join-mp3-for-free",
+      "title": "Join MP3 for free, with nothing to install",
+      "body": "Joining MP3 for free here means exactly that: the tool runs in your browser like any web page, so opening the site is the entire setup. There is nothing to download onto your computer, nothing to update, and the same tool works the same way on a phone, a Windows laptop or a Mac. Each file can be up to 200 MB, which covers a full-length podcast episode or a long lecture with room to spare.
+
+Free does not mean a stripped-down preview with the real join held back. The file you preview is the file you download — the combined track is produced in full, on your device, before you decide to save it. If you want the step-by-step version of this for the specific case of two songs, the [join two MP3 songs](/join-2-mp3-songs-online/) walkthrough covers that exact flow slot by slot."
+    },
+    {
+      "id": "mix-mp3-app",
+      "title": "Looking for a mix MP3 app? Your browser is one",
+      "body": "Most searches for a mix MP3 app end at a mobile download that wants storage space, permissions and an update cycle. The homepage tool is the same job without the app: it mixes and combines audio files on your device, in the tab you are reading this in. For back-to-back joining — one track after another, optionally with a short pause between them — it does what a joiner app does. For layering two sounds on top of each other, a full editor is still the right tool; this engine joins sequences, it does not overlap them.
+
+The practical difference is that a browser tool has nothing to install, works on any device with a modern browser, and never uploads your audio. If your mix is really a playlist — intro, main track, outro — order the files, join them once, and you have a single MP3 to share. Then make it louder in one pass with the [increase mp3 volume](/increase-mp3-volume/) guide, which explains how far a quiet file can be pushed before distortion sets in."
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example: three voice memos into one track",
+      "body": "Here is the whole flow with real values, so you can check your own files against it. The example is three voice memos recorded across one morning — field notes for a project — that needed to arrive as a single playable file.",
+      "items": [
+        {
+          "title": "Input: three memos, two formats",
+          "body": "Memo one and three were MP3, the middle recording came out as WAV. Different lengths (2 minutes, 5 minutes, 1 minute) and different sample rates — the tool converts the rates so the joined track plays evenly instead of speeding up mid-file."
+        },
+        {
+          "title": "Order and join",
+          "body": "The files were added chronologically and joined with no pause between them. The preview ran on the phone the memos were recorded on, so the listening check happened on the speaker the file would actually be played on — that is the honest test, because a comfortable level on headphones can still be faint on a small speaker."
+        },
+        {
+          "title": "Result: one MP3, 8 minutes",
+          "body": "The download was one MP3 about 8 minutes long, saved to the same device, with nothing uploaded at any point. The joined file then went through a single boost on the homepage rather than three separate ones — boosting once, after joining, means the finished track is only ever processed one extra time."
+        }
+      ]
+    },
+    {
+      "id": "tips",
+      "title": "Tips for a clean joined MP3",
+      "body": "A few habits separate a joined file that sounds intentional from one that sounds stitched.",
+      "items": [
+        {
+          "title": "Match loudness before joining",
+          "body": "Tracks recorded at very different levels will jump at every seam. Quiet files are easiest to even out after joining: combine first, then run one boost on the whole track with the homepage tool, instead of boosting each part separately and stacking re-encodes."
+        },
+        {
+          "title": "Join once, export once",
+          "body": "MP3 is compressed, so every decode-and-save costs a little quality. Produce the joined track in a single pass rather than saving, reloading and appending to the copy — if a track is missing, start again from the originals."
+        },
+        {
+          "title": "Preview on the speaker you will use",
+          "body": "The preview is the quality gate. Listen at the volume and on the device the final file will meet, and check each seam once at normal speed rather than only the start of the track."
+        },
+        {
+          "title": "Keep WAV as the output for editing",
+          "body": "If the joined file is going into another tool afterwards, export as WAV. It skips the re-encode entirely and hands the next step the cleanest possible input, at the cost of a much larger file."
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "title": "Join your audio now",
+      "body": "The tool that does all of this is on the homepage. Open the [volume booster](/), add the first file, and follow the four steps above — add, order, join, download. If you are working through the whole pipeline, put the files together first, then raise the level of the combined track in one pass so it only ever goes through one export.
+
+For the two-song case specifically, the [MP3 song joiner](/join-2-mp3-songs-online/) page walks through slot-by-slot with the optional one-second pause, and the [MP3 volume guide](/increase-mp3-volume/) covers everything about making the finished file louder without distortion."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I really join audio online free, without paying anything?",
+      "answer": "Yes. The tool runs in your browser with no install and each file can be up to 200 MB. The combined track is produced in full and previewed before you save it, and your files stay on your device the whole time."
+    },
+    {
+      "question": "How do I join MP3 for free on a phone?",
+      "answer": "The same way as on a computer: open the site in the phone's browser, add the files from your device, order them and download the joined track. Nothing installs and nothing is uploaded, so it works identically on Android and iPhone browsers."
+    },
+    {
+      "question": "Is this a mix MP3 app?",
+      "answer": "It does the joining-and-ordering job a mix app does, in your browser instead of as an install. One track after another, with an optional pause between files, combined into a single MP3 or WAV. Layering two sounds on top of each other is a full editor's job, but for sequencing tracks this replaces the app entirely."
+    },
+    {
+      "question": "Will the joined file lose quality?",
+      "answer": "The audio is decoded and written back once, so there is a single re-encode rather than one per track. On ordinary material that cost is barely noticeable, and exporting as WAV skips it entirely. Joining once and exporting once keeps the cost at its minimum."
+    },
+    {
+      "question": "Are my files uploaded anywhere?",
+      "answer": "No. Every file is read in your browser and the joined file is created there too. Nothing is sent to a server, so there is no copy of your audio anywhere else."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Online Audio Joiner",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any modern browser",
+    "description": "Browser-based tool that joins two or more MP3 or WAV audio files into one track, in the order you choose, with a preview before download."
+  }
+}
